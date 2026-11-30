@@ -21,7 +21,7 @@ import {
   Check,
 } from "lucide-react";
 import { PageHero, FeatureGrid, FAQ, CTASection, FeatureStatusBadge } from "@/components/marketing/ui";
-import { Browser, InvoiceMock, LeadRecordMock } from "@/components/mocks/Mocks";
+import { Browser } from "@/components/mocks/Mocks";
 import s from "./features.module.css";
 
 export const metadata: Metadata = {
@@ -135,7 +135,7 @@ export default function FeaturesPage() {
             </ul>
           </div>
           <div data-reveal="scale">
-            <LeadRecordMock service="Any workspace" fields={["Contact", "Requested service", "Address", "Photos", "Source", "Assigned to"]} />
+            <CrmScreen screen="leads" />
           </div>
         </div>
       </section>
@@ -197,7 +197,7 @@ export default function FeaturesPage() {
           <div className={s.quoteStack} data-reveal="scale">
             <CrmScreen screen="quote" />
             <div className={s.quoteStackBack}>
-              <InvoiceMock />
+              <CrmScreen screen="invoice" />
             </div>
           </div>
         </div>

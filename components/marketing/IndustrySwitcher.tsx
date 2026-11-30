@@ -11,7 +11,8 @@ import gsap from "gsap";
 import { ArrowRight } from "lucide-react";
 import { industries } from "@/content/industries";
 import { NavIcon } from "./NavIcon";
-import { LeadRecordMock, TimelineMock, PreviewLabel } from "@/components/mocks/Mocks";
+import { PreviewLabel } from "@/components/mocks/Mocks";
+import { CrmScreen, industryScreen } from "./CrmScreen";
 import { prefersReducedMotion } from "@/lib/motion";
 import s from "./IndustrySwitcher.module.css";
 
@@ -96,15 +97,8 @@ export function IndustrySwitcher() {
         <div className={s.visual}>
           <div className={s.servicePhoto}><Image key={ind.slug} src={`/images/industries/${ind.slug}.svg`} alt={`${ind.name} service work`} width={800} height={500} sizes="(max-width: 960px) 90vw, 520px" /></div>
           <div className={`${s.visualInner} ${s.anim}`}>
-            <PreviewLabel>Same CRM, configured for {ind.navName}</PreviewLabel>
-            <div className={s.stack}>
-              <div className={s.stackBack}>
-                <TimelineMock stages={ind.stages.slice(0, 5)} done={2} example={ind.stagesAreExamples} />
-              </div>
-              <div className={s.stackFront}>
-                <LeadRecordMock service={ind.name} fields={ind.formFields} />
-              </div>
-            </div>
+            <PreviewLabel>Real SideKick screen</PreviewLabel>
+            <CrmScreen screen={industryScreen[ind.slug]} />
           </div>
         </div>
       </div>

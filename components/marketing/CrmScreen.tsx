@@ -1,22 +1,39 @@
 import Image from "next/image";
+import type { IndustrySlug } from "@/content/industries";
 
 const screens = {
-  dashboard: ["01-dashboard", "Star Services dashboard with lead counts, won work and quote acceptance"],
-  leads: ["02-leads", "Pressure Washing lead inbox with stages and team assignments"],
-  request: ["04-form-progress", "Star Services request form showing the six steps from contact details to agreement"],
-  quote: ["05-quote-editor", "Driveway cleaning quote with quantities, rates and a $183.60 total"],
-  jobs: ["07-jobs", "Jobs board with scheduled work, work in progress and completed jobs"],
-  schedule: ["09-schedule", "Weekly crew calendar with the Thursday driveway and sidewalk visit"],
-  proposal: ["16-proposal-designer", "Proposal designer showing the branded driveway and walkway cleaning cover"],
-  builder: ["19-builder", "Website builder with the Star Services home page and its finished driveway hero photo"],
-  assistant: ["21-ai-assistant", "SideKick AI summarizing the five newest leads for the Pressure Washing workspace"],
-  permissions: ["28-role-permissions", "CRM permissions for the Field crew role"],
+  dashboard: ["web-01-dashboard", 2880, 1800, "Star Services dashboard with lead counts, won work and quote acceptance"],
+  leads: ["web-02-leads", 2880, 1800, "Pressure Washing lead inbox with stages and team assignments"],
+  request: ["web-04-form-progress", 2210, 725, "Star Services request form showing the six steps from contact details to agreement"],
+  quote: ["web-05-quote-editor", 2880, 1800, "Driveway cleaning quote with quantities, rates and a $183.60 total"],
+  jobs: ["web-07-jobs", 2880, 1800, "Jobs board with scheduled work, work in progress and completed jobs"],
+  jobSteps: ["web-08-job-steps", 1364, 468, "Job steps with the driveway and sidewalk cleaning step marked done"],
+  schedule: ["web-09-schedule", 2880, 1800, "Weekly crew calendar with the Thursday driveway and sidewalk visit"],
+  evidenceBefore: ["web-11-job-evidence-before", 1364, 786, "Before photos of the driveway and walkway attached to the job"],
+  evidenceAfter: ["web-11-job-evidence-after", 1364, 786, "After photos of the cleaned driveway and walkway attached to the job"],
+  invoice: ["web-12-invoice-issued", 2880, 1800, "Issued $183.60 invoice with amount due and a Stripe payment page link"],
+  proposal: ["web-16-proposal-designer", 2880, 1800, "Proposal designer showing the branded driveway and walkway cleaning cover"],
+  builder: ["web-19-builder", 2880, 1800, "Website builder with the Star Services home page and its finished driveway hero photo"],
+  assistant: ["web-21-ai-assistant", 2880, 1800, "SideKick AI ready for a new question, with suggested prompts for leads, visits and quotes"],
+  suggestions: ["web-22-ai-suggestions", 2880, 1800, "AI service suggestions waiting for the owner to set each price and add them as drafts"],
+  permissions: ["web-28-role-permissions", 2880, 1800, "CRM permissions for the Field crew role"],
+  concrete: ["industry-concrete-sealing-dashboard", 2880, 1800, "Concrete Sealing workspace dashboard with leads, jobs and won work"],
 } as const;
 
-export function CrmScreen({ screen, preload = false }: { screen: keyof typeof screens; preload?: boolean }) {
-  const [file, alt] = screens[screen];
-  return <Image src={`/images/crm/web-${file}.webp`} alt={alt}
-    width={screen === "request" ? 2210 : 2880} height={screen === "request" ? 725 : 1800}
+export type CrmScreenName = keyof typeof screens;
+
+/** Real screens per industry. Only Pressure Washing and Concrete Sealing have their own demo workspace. */
+export const industryScreen: Record<IndustrySlug, CrmScreenName> = {
+  "pressure-washing": "quote",
+  "concrete-sealing": "concrete",
+  "junk-removal": "jobs",
+  towing: "schedule",
+  painting: "proposal",
+};
+
+export function CrmScreen({ screen, preload = false }: { screen: CrmScreenName; preload?: boolean }) {
+  const [file, width, height, alt] = screens[screen];
+  return <Image src={`/images/crm/${file}.webp`} alt={alt} width={width} height={height}
     sizes="(max-width: 760px) 94vw, 55vw" preload={preload}
     style={{ display: "block", width: "100%", height: "auto", borderRadius: 12 }} />;
 }

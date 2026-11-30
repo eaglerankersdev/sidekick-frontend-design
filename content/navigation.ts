@@ -14,8 +14,8 @@ export const industryNav: NavLink[] = [
   { label: "All Industries", href: "/industries", description: "Find your service-business setup", icon: "layout-grid" },
   { label: "Pressure Washing", href: "/industries/pressure-washing", description: "From property details to paid jobs", icon: "droplets" },
   { label: "Concrete Sealing", href: "/industries/concrete-sealing", description: "Keep every project stage in view", icon: "layers" },
-  { label: "Towing Services", href: "/industries/towing", description: "Bring drivers, trucks and jobs together", icon: "truck" },
   { label: "Junk Removal", href: "/industries/junk-removal", description: "Turn removal requests into a clear plan", icon: "package-open" },
+  { label: "Towing Services", href: "/industries/towing", description: "Bring drivers, trucks and jobs together", icon: "truck" },
   { label: "Painting", href: "/industries/painting", description: "Keep proposals and crews coordinated", icon: "paintbrush" },
 ];
 
