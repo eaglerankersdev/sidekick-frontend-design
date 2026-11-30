@@ -40,7 +40,7 @@ function Visual({ k }: { k: string }) {
     case "invoice":
       return <CrmScreen screen="invoice" />;
     default:
-      return <CrmScreen screen="invoice" />;
+      return <CrmScreen screen="payments" />;
   }
 }
 
