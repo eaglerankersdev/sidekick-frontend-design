@@ -12,6 +12,7 @@ const screens = {
   evidenceBefore: ["web-11-job-evidence-before", 1364, 786, "Before photos of the driveway and walkway attached to the job"],
   evidenceAfter: ["web-11-job-evidence-after", 1364, 786, "After photos of the cleaned driveway and walkway attached to the job"],
   invoice: ["web-12-invoice-issued", 2880, 1800, "Issued $183.60 invoice with amount due and a Stripe payment page link"],
+  payments: ["web-13-payments", 2880, 1800, "Stripe card payments ready for Star Services, with payouts to the business bank account"],
   proposal: ["web-16-proposal-designer", 2880, 1800, "Proposal designer showing the branded driveway and walkway cleaning cover"],
   builder: ["web-19-builder", 2880, 1800, "Website builder with the Star Services home page and its finished driveway hero photo"],
   assistant: ["web-21-ai-assistant", 2880, 1800, "SideKick AI ready for a new question, with suggested prompts for leads, visits and quotes"],
