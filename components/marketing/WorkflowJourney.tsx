@@ -6,11 +6,12 @@
  * as the user scrolls. Mobile uses a measured horizontal story driven by normal
  * page scrolling. Reduced motion and short viewports retain the readable list.
  */
+import { CrmScreen } from "@/components/marketing/CrmScreen";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Inbox, Users, FileText, Briefcase, CalendarDays, Receipt, CreditCard } from "lucide-react";
-import { LeadRecordMock, QuoteMock, TimelineMock, InvoiceMock, DispatchMock, PreviewLabel } from "@/components/mocks/Mocks";
+import { InvoiceMock, PreviewLabel } from "@/components/mocks/Mocks";
 import { REDUCED } from "@/lib/motion";
 import s from "./WorkflowJourney.module.css";
 
@@ -27,23 +28,15 @@ const steps = [
 function Visual({ k }: { k: string }) {
   switch (k) {
     case "request":
-      return <LeadRecordMock service="Pressure Washing" fields={["Contact", "Service", "Address", "Photos"]} />;
+      return <CrmScreen screen="request" />;
     case "lead":
-      return <LeadRecordMock service="Pressure Washing" fields={["Status: New", "Assigned to", "Source", "Notes"]} />;
+      return <CrmScreen screen="leads" />;
     case "quote":
-      return (
-        <QuoteMock
-          lines={[
-            ["Driveway clean", "Approx. 900 sq ft"],
-            ["Walkway clean", "Approx. 120 sq ft"],
-            ["Price rule", "Provider-approved"],
-          ]}
-        />
-      );
+      return <CrmScreen screen="quote" />;
     case "job":
-      return <TimelineMock stages={["Quote accepted", "Job created", "Crew assigned", "Completed"]} done={2} />;
+      return <CrmScreen screen="jobs" />;
     case "schedule":
-      return <DispatchMock />;
+      return <CrmScreen screen="schedule" />;
     case "invoice":
       return <InvoiceMock />;
     default:

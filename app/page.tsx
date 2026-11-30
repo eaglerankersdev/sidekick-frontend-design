@@ -1,8 +1,9 @@
+import { CrmScreen } from "@/components/marketing/CrmScreen";
 import { ResponsiveCarousel } from "@/components/marketing/ResponsiveCarousel";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Users, ShieldCheck, Sparkles, Globe, FileSignature, Check, BriefcaseBusiness, Palette, Play, CalendarCheck, Inbox } from "lucide-react";
+import { ArrowRight, Users, ShieldCheck, Sparkles, Globe, Check, BriefcaseBusiness, Palette, Play, CalendarCheck, Inbox } from "lucide-react";
 import { MCPConnections } from "@/components/marketing/MCPConnections";
 import { HeroParallax } from "@/components/marketing/HeroParallax";
 import { HeroField } from "@/components/marketing/HeroField";
@@ -10,7 +11,7 @@ import { HeroMascot } from "@/components/marketing/HeroMascot";
 import { WorkflowJourney } from "@/components/marketing/WorkflowJourney";
 import { IndustrySwitcher } from "@/components/marketing/IndustrySwitcher";
 import { CTASection, FeatureStatusBadge } from "@/components/marketing/ui";
-import { Browser, Phone, DashboardMock, JobPhoneMock, AISuggestionMock, BuilderMock, ProposalMock, PreviewLabel } from "@/components/mocks/Mocks";
+import { Browser, Phone, JobPhoneMock, PreviewLabel } from "@/components/mocks/Mocks";
 import { industries } from "@/content/industries";
 import { IndustryMarquee } from "@/components/marketing/IndustryMarquee";
 import { Testimonials } from "@/components/marketing/Testimonials";
@@ -53,7 +54,7 @@ export default function HomePage() {
             <div className={s.heroOrbit} data-hero-layer="backdrop" aria-hidden />
             <div className={s.heroBrowser} data-hero-layer="workspace">
               <HeroMascot className={s.mascot} />
-              <Browser url="Your SideKick workspace"><DashboardMock mobilePreview /></Browser>
+              <Browser url="Your SideKick workspace"><CrmScreen screen="dashboard" preload /></Browser>
             </div>
             <div className={s.heroPhone} data-hero-layer="phone"><Phone><JobPhoneMock /></Phone></div>
             <div className={s.heroState} data-hero-layer="status"><span><CalendarCheck aria-hidden /></span><div><strong>Next stop: a job well done.</strong><small>From request to scheduled work</small></div></div>
@@ -129,7 +130,7 @@ export default function HomePage() {
           <div data-reveal="scale">
             <div className={s.leadVisual} data-scroll-visual>
               <Browser url="app.sidekickcrm.com/leads">
-                <DashboardMock compact />
+                <CrmScreen screen="leads" />
               </Browser>
               <div className={s.floatCard}>
                 <Users aria-hidden />
@@ -160,7 +161,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div data-reveal="scale">
-            <AISuggestionMock />
+            <CrmScreen screen="assistant" />
           </div>
         </div>
       </section>
@@ -241,7 +242,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div data-reveal="scale">
-            <BuilderMock />
+            <CrmScreen screen="builder" />
           </div>
         </div>
       </section>
@@ -255,13 +256,10 @@ export default function HomePage() {
             </span>
             <h2>Proposals that fit your business.</h2>
             <p className="lead">
-              An editable proposal preview with your branding, a private signing link for the customer and an invoice link when the work
+              Create a proposal with your branding and send a private link for your customer to review and accept it. Send an invoice when the work
               is done. No customer account needed.
             </p>
             <div className={s.badges}>
-              <span>
-                <FileSignature aria-hidden /> E-signature <FeatureStatusBadge feature="eSignature" />
-              </span>
               <span>
                 <Globe aria-hidden /> Private document links
               </span>
@@ -271,7 +269,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div data-reveal="scale">
-            <ProposalMock />
+            <CrmScreen screen="proposal" />
           </div>
         </div>
       </section>
