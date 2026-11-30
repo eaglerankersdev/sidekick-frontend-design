@@ -1,3 +1,4 @@
+import { CrmScreen } from "@/components/marketing/CrmScreen";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -20,7 +21,7 @@ import {
   Check,
 } from "lucide-react";
 import { PageHero, FeatureGrid, FAQ, CTASection, FeatureStatusBadge } from "@/components/marketing/ui";
-import { Browser, DashboardMock, QuoteMock, InvoiceMock, LeadRecordMock, PreviewLabel } from "@/components/mocks/Mocks";
+import { Browser, InvoiceMock, LeadRecordMock } from "@/components/mocks/Mocks";
 import s from "./features.module.css";
 
 export const metadata: Metadata = {
@@ -83,7 +84,7 @@ export default function FeaturesPage() {
         }
       >
         <Browser>
-          <DashboardMock />
+          <CrmScreen screen="dashboard" preload />
         </Browser>
       </PageHero>
 
@@ -194,13 +195,7 @@ export default function FeaturesPage() {
             </div>
           </div>
           <div className={s.quoteStack} data-reveal="scale">
-            <QuoteMock
-              lines={[
-                ["Service line 1", "Qty 1"],
-                ["Service line 2", "Qty 2"],
-                ["Manual override", "Allowed"],
-              ]}
-            />
+            <CrmScreen screen="quote" />
             <div className={s.quoteStackBack}>
               <InvoiceMock />
             </div>
@@ -231,22 +226,7 @@ export default function FeaturesPage() {
             </ul>
           </div>
           <div className={s.roles} data-reveal="scale">
-            <PreviewLabel>Role setup · sample</PreviewLabel>
-            {[
-              ["Owner", "All access", 3],
-              ["Manager", "Team access", 2],
-              ["Crew member", "Assigned only", 1],
-            ].map(([r, a, n]) => (
-              <div key={r as string} className={s.roleRow}>
-                <strong>{r}</strong>
-                <span>{a}</span>
-                <i className={s.roleDots} data-n={n}>
-                  <b />
-                  <b />
-                  <b />
-                </i>
-              </div>
-            ))}
+            <CrmScreen screen="permissions" />
           </div>
         </div>
       </section>

@@ -51,3 +51,17 @@ test("contact shows friendly API errors and keeps the typed values", async ({ pa
   await expect(page.getByText("Please enter a valid work email.")).toBeVisible();
   await expect(page.getByLabel("Work email")).toHaveAttribute("aria-invalid", "true");
 });
+
+test("CRM screenshots load on the home and feature pages", async ({ page }) => {
+  for (const route of ["/", "/features", "/features/quotes-proposals", "/features/website-builder", "/features/jobs-scheduling", "/features/ai-mcp"]) {
+    await page.goto(route);
+    const screenshots = page.locator('img[src*="images%2Fcrm"], img[src*="/images/crm"]');
+    await expect(screenshots.first()).toBeAttached();
+    for (const image of await screenshots.all()) {
+      if (!await image.isVisible()) continue;
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await expect(image).toHaveAttribute("alt", /\S/);
+    }
+  }
+});

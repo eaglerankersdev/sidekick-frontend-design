@@ -1,28 +1,22 @@
+import { CrmScreen } from "@/components/marketing/CrmScreen";
 import Link from "next/link";
 import { MCPConnections } from "./MCPConnections";
 import { ArrowRight } from "lucide-react";
 import { featurePages } from "@/content/feature-pages";
 import { PageHero, SectionList, CTASection, Guardrail, FeatureStatusBadge } from "./ui";
-import { AISuggestionMock, BuilderMock, ProposalMock, DispatchMock, TimelineMock, Phone, JobPhoneMock, Browser, PreviewLabel } from "@/components/mocks/Mocks";
+import { TimelineMock, Phone, JobPhoneMock, Browser, PreviewLabel } from "@/components/mocks/Mocks";
 import s from "./FeatureDetailPage.module.css";
 
 function Visual({ kind }: { kind: string }) {
   switch (kind) {
     case "ai":
-      return <AISuggestionMock />;
+      return <CrmScreen screen="assistant" />;
     case "builder":
-      return <BuilderMock />;
+      return <CrmScreen screen="builder" />;
     case "proposal":
-      return <ProposalMock />;
+      return <CrmScreen screen="proposal" />;
     case "schedule":
-      return (
-        <div className={s.schedule}>
-          <DispatchMock />
-          <div className={s.scheduleFront}>
-            <TimelineMock stages={["Scheduled", "On site", "In progress", "Complete"]} done={2} />
-          </div>
-        </div>
-      );
+      return <CrmScreen screen="schedule" />;
     case "mobile":
       return (
         <div className={s.mobile}>
@@ -65,7 +59,7 @@ export function FeatureDetailPage({ slug }: { slug: keyof typeof featurePages })
         }
       >
         <div className={s.visual}>
-          <PreviewLabel>{f.visual === "ai" || f.visual === "proposal" || f.visual === "builder" ? "Concept preview · sample data" : "Product preview · sample data"}</PreviewLabel>
+          <PreviewLabel>{"Product preview · sample data"}</PreviewLabel>
           <Visual kind={f.visual} />
         </div>
       </PageHero>
