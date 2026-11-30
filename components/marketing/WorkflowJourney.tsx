@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Inbox, Users, FileText, Briefcase, CalendarDays, Receipt, CreditCard } from "lucide-react";
-import { InvoiceMock, PreviewLabel } from "@/components/mocks/Mocks";
+import { PreviewLabel } from "@/components/mocks/Mocks";
 import { REDUCED } from "@/lib/motion";
 import s from "./WorkflowJourney.module.css";
 
@@ -38,9 +38,9 @@ function Visual({ k }: { k: string }) {
     case "schedule":
       return <CrmScreen screen="schedule" />;
     case "invoice":
-      return <InvoiceMock />;
+      return <CrmScreen screen="invoice" />;
     default:
-      return <InvoiceMock />;
+      return <CrmScreen screen="invoice" />;
   }
 }
 

@@ -140,56 +140,6 @@ export const industries: Industry[] = [
     guardrail: "SideKick does not make automatic weather or curing decisions or supply material formulas.",
   },
   {
-    slug: "towing",
-    name: "Towing Services",
-    navName: "Towing",
-    icon: "truck",
-    seoTitle: "Towing Services CRM | SideKick CRM",
-    seoDescription:
-      "Organize towing inquiries, assign available drivers and trucks, and keep work status visible from dispatch to completion.",
-    heroTitle: "From incoming request",
-    heroAccent: "to assigned tow.",
-    intro:
-      "Organize towing inquiries, assign available people and vehicles, and keep work status visible from dispatch to completion.",
-    cardBlurb: "Requests, drivers and trucks on one shared board.",
-    formFields: ["Contact", "Pickup location", "Drop-off location", "Vehicle details"],
-    stages: ["New", "Assigned", "En route", "In progress", "Completed"],
-    sample: { title: "Sedan tow request", service: "Towing", detail: "Driver + truck assigned", crew: "Truck 2" },
-    visual: "dispatch",
-    sections: [
-      {
-        title: "Request intake",
-        body: "Capture contact details, pickup and drop-off information and the vehicle details your team needs.",
-      },
-      {
-        title: "Towing lead queue",
-        body: "Authorized staff see new, assigned and in-progress requests at a glance.",
-        status: "leads",
-      },
-      {
-        title: "Dispatch workflow",
-        body: "Assign a driver and a truck from the shared resource model so the same truck is never double-booked.",
-        status: "dispatchBoard",
-      },
-      {
-        title: "Work progress",
-        body: "Status updates, notes and attachments stay on the job record.",
-      },
-      {
-        title: "Quote and invoice",
-        body: "You control pricing, and invoices are created in the CRM first.",
-        status: "invoices",
-      },
-      {
-        title: "Mobile visibility",
-        body: "Drivers see their assigned work and update the statuses they are permitted to change.",
-        status: "mobileApp",
-      },
-    ],
-    cta: "Explore Towing Workflow",
-    guardrail: "GPS tracking, route optimization, impound management and emergency dispatch guarantees are not offered.",
-  },
-  {
     slug: "junk-removal",
     name: "Junk Removal",
     navName: "Junk Removal",
@@ -240,6 +190,56 @@ export const industries: Industry[] = [
     ],
     cta: "See Junk Removal Demo",
     guardrail: "SideKick does not price jobs from uploaded photos.",
+  },
+  {
+    slug: "towing",
+    name: "Towing Services",
+    navName: "Towing",
+    icon: "truck",
+    seoTitle: "Towing Services CRM | SideKick CRM",
+    seoDescription:
+      "Organize towing inquiries, assign available drivers and trucks, and keep work status visible from dispatch to completion.",
+    heroTitle: "From incoming request",
+    heroAccent: "to assigned tow.",
+    intro:
+      "Organize towing inquiries, assign available people and vehicles, and keep work status visible from dispatch to completion.",
+    cardBlurb: "Requests, drivers and trucks on one shared board.",
+    formFields: ["Contact", "Pickup location", "Drop-off location", "Vehicle details"],
+    stages: ["New", "Assigned", "En route", "In progress", "Completed"],
+    sample: { title: "Sedan tow request", service: "Towing", detail: "Driver + truck assigned", crew: "Truck 2" },
+    visual: "dispatch",
+    sections: [
+      {
+        title: "Request intake",
+        body: "Capture contact details, pickup and drop-off information and the vehicle details your team needs.",
+      },
+      {
+        title: "Towing lead queue",
+        body: "Authorized staff see new, assigned and in-progress requests at a glance.",
+        status: "leads",
+      },
+      {
+        title: "Dispatch workflow",
+        body: "Assign a driver and a truck from the shared resource model so the same truck is never double-booked.",
+        status: "dispatchBoard",
+      },
+      {
+        title: "Work progress",
+        body: "Status updates, notes and attachments stay on the job record.",
+      },
+      {
+        title: "Quote and invoice",
+        body: "You control pricing, and invoices are created in the CRM first.",
+        status: "invoices",
+      },
+      {
+        title: "Mobile visibility",
+        body: "Drivers see their assigned work and update the statuses they are permitted to change.",
+        status: "mobileApp",
+      },
+    ],
+    cta: "Explore Towing Workflow",
+    guardrail: "GPS tracking, route optimization, impound management and emergency dispatch guarantees are not offered.",
   },
   {
     slug: "painting",

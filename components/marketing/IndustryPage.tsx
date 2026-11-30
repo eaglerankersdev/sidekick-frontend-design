@@ -3,79 +3,16 @@ import { ArrowRight } from "lucide-react";
 import { industries, industryBySlug, type IndustrySlug } from "@/content/industries";
 import { PageHero, SectionList, CTASection, Guardrail } from "./ui";
 import { NavIcon } from "./NavIcon";
-import {
-  Browser,
-  Phone,
-  LeadRecordMock,
-  QuoteMock,
-  TimelineMock,
-  DispatchMock,
-  BeforeAfterMock,
-  ProposalMock,
-  JobPhoneMock,
-  DashboardMock,
-  PreviewLabel,
-} from "@/components/mocks/Mocks";
+import { Browser, PreviewLabel } from "@/components/mocks/Mocks";
+import { CrmScreen, industryScreen } from "./CrmScreen";
 import s from "./IndustryPage.module.css";
 
 function HeroVisual({ slug }: { slug: IndustrySlug }) {
-  const ind = industryBySlug(slug);
-  switch (ind.visual) {
-    case "estimate":
-      return (
-        <div className={s.stack}>
-          <LeadRecordMock service={ind.name} fields={ind.formFields} />
-          <div className={s.stackFront}>
-            <QuoteMock
-              title="Estimate"
-              lines={[
-                ["Driveway", "Approx. 900 sq ft (manual)"],
-                ["Walkway", "Approx. 120 sq ft (manual)"],
-                ["Price rule", "Provider-approved"],
-              ]}
-            />
-          </div>
-        </div>
-      );
-    case "timeline":
-      return (
-        <div className={s.stack}>
-          <TimelineMock stages={ind.stages} done={3} example />
-          <div className={s.stackFrontSm}>
-            <LeadRecordMock service={ind.name} fields={ind.formFields.slice(0, 2)} />
-          </div>
-        </div>
-      );
-    case "dispatch":
-      return (
-        <div className={s.stackWide}>
-          <DispatchMock />
-          <div className={s.phoneCorner}>
-            <Phone>
-              <JobPhoneMock title="Sedan tow · Main St" stage="Assigned" crew="Truck 2" />
-            </Phone>
-          </div>
-        </div>
-      );
-    case "beforeAfter":
-      return (
-        <div className={s.stack}>
-          <BeforeAfterMock />
-          <div className={s.stackFrontSm}>
-            <TimelineMock stages={ind.stages.slice(0, 4)} done={2} />
-          </div>
-        </div>
-      );
-    case "proposal":
-      return (
-        <div className={s.stack}>
-          <ProposalMock />
-          <div className={s.stackFrontSm}>
-            <TimelineMock stages={["Planned", "Prep", "Painting", "Walkthrough"]} done={1} />
-          </div>
-        </div>
-      );
-  }
+  return (
+    <Browser url={`app.sidekickcrm.com/${slug}`}>
+      <CrmScreen screen={industryScreen[slug]} preload />
+    </Browser>
+  );
 }
 
 export function IndustryPage({ slug }: { slug: IndustrySlug }) {
@@ -101,7 +38,7 @@ export function IndustryPage({ slug }: { slug: IndustrySlug }) {
         }
       >
         <div className={s.heroVisual}>
-          <PreviewLabel />
+          <PreviewLabel>{slug === "pressure-washing" || slug === "concrete-sealing" ? `Real screen · ${ind.name} demo workspace` : "Real SideKick screen · demo workspace"}</PreviewLabel>
           <HeroVisual slug={slug} />
         </div>
       </PageHero>
@@ -118,7 +55,7 @@ export function IndustryPage({ slug }: { slug: IndustrySlug }) {
               <div className={s.asideCard}>
                 <PreviewLabel>Workspace preview</PreviewLabel>
                 <Browser url={`app.sidekickcrm.com/${ind.slug}`}>
-                  <DashboardMock compact />
+                  <CrmScreen screen={slug === "concrete-sealing" ? "evidenceAfter" : "dashboard"} />
                 </Browser>
                 <Guardrail>{ind.guardrail}</Guardrail>
               </div>
