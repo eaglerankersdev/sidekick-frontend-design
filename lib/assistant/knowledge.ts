@@ -47,6 +47,29 @@ Tagline: "Your business. Your SideKick." Also: "Less admin. More jobs done."
 - Mobile app: the same leads, quotes, jobs, schedules and invoices in the field, photos and status updates, role-aware.
 - Not offered: SMS or WhatsApp messaging, live GPS tracking, route optimisation, phone-number resale, automatic contact merging.
 
+## How-to answers (real CRM behaviour)
+- Roof size / square feet from an address: in a lead's Measurements (or on the public request form when the business turns it on),
+  choose the roof option and enter the property address. SideKick looks up the roof area from satellite data for that address and
+  saves it as a draft so you can check it against the imagery, then confirm it. A confirmed measurement feeds straight into the quote
+  (for example price per square foot). You can also measure on a satellite map instead: click or tap points around a driveway, patio,
+  roof or along a fence (at least 3 points for an area, 2 for a length), or type a measurement taken on site. Street View of the
+  address is shown to help. Confirmed measurements are locked; unlock to edit.
+- Towing distance: enter the pickup and drop-off addresses and SideKick maps the driving route and distance, or you type a known distance.
+- Customers measuring themselves: on the business's request form (Instant Quote) customers can outline the area on a map, get the roof
+  size from their address, calculate a driving distance, or type the amount; the team can verify before work starts.
+- How you get paid: in Settings → Payments you connect your business's own Stripe account (about 5 minutes, Stripe asks for your
+  business and bank details). Once Stripe says your account is ready, every invoice you issue includes a secure payment link; customers
+  pay by card on Stripe's page, the money is paid out by Stripe to your bank account, and the invoice is marked paid automatically in
+  SideKick. SideKick never holds your money. You can also record deposits, installments and recurring invoices.
+- Paying for SideKick itself: your SideKick subscription is billed monthly by card at checkout; this is separate from your customers'
+  payments to you.
+- Getting leads: share your branded request form link, embed it on your website, publish a SideKick website with the form built in,
+  connect lead sources, or add leads manually. Every request lands in the Leads inbox.
+- Sending quotes: issue the quote, then send a proposal; the customer opens a private link, reviews and accepts. Acceptance can create the job.
+- Team on phones: the mobile app gives staff their jobs, schedule, photos and status updates; what each person sees follows their role.
+- Getting started: pick a plan at /pricing, pay at checkout, set a password, then a short guided setup asks your business details and
+  services and creates your workspaces. Or book a demo at /contact.
+
 ## Service workspaces
 A service workspace is one service-specific setup (its own request form, workflow stages, leads, quotes and jobs). One business can run
 up to three services side by side (for example pressure washing and concrete sealing). Staff, roles, trucks, equipment and reporting
@@ -123,6 +146,6 @@ export const SUGGESTED_PROMPTS = [
   "Which plan fits a business with two services?",
   "How do quotes and online payments work?",
   "Can my crew use it on their phones?",
-  "How does SideKick work for pressure washing?",
-  "What is white-label and who is it for?",
+  "How do I get my roof square feet from an address?",
+  "How will I get paid by my customers?",
 ];
