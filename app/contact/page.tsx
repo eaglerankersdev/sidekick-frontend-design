@@ -44,7 +44,7 @@ const notes = [
   },
 ];
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ audience?: string; industry?: string; plan?: string | string[] }> }) {
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ audience?: string; industry?: string; plan?: string | string[]; topic?: string }> }) {
   const sp = await searchParams;
   return (
     <>
@@ -62,6 +62,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               defaultAudience={sp.audience === "reseller" ? "reseller" : "provider"}
               defaultIndustry={sp.industry}
               defaultPlan={parsePlanKey(sp.plan)}
+              defaultMessage={sp.topic === "referral" ? "We are an existing SideKick CRM customer and would like to ask about referring another service business." : undefined}
               idempotencyKey={randomUUID()}
             />
           </div>

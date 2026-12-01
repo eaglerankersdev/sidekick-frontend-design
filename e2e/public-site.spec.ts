@@ -65,3 +65,17 @@ test("CRM screenshots load on the home and feature pages", async ({ page }) => {
     }
   }
 });
+
+test("referrals page is customer-only, routes to a real inquiry and opens its FAQ", async ({ page }) => {
+  await page.goto("/referrals");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Refer businesses.");
+  await expect(page.getByText("Available exclusively to service-provider businesses that are existing SideKick CRM customers.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Ask about referrals" }).first()).toHaveAttribute("href", "/contact?topic=referral");
+  const faq = page.getByText("Who can participate?");
+  await faq.click();
+  await expect(page.getByText("not open to the general public or independent affiliates")).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+  await page.goto("/contact?topic=referral");
+  await expect(page.getByLabel("What would you like to manage better?")).toHaveValue(/referring another service business/);
+});

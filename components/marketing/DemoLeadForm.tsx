@@ -29,11 +29,13 @@ export function DemoLeadForm({
   defaultAudience = "provider",
   defaultIndustry,
   defaultPlan,
+  defaultMessage,
   idempotencyKey,
 }: {
   defaultAudience?: "provider" | "reseller";
   defaultIndustry?: string;
   defaultPlan?: PlanKey | null;
+  defaultMessage?: string;
   idempotencyKey: string;
 }) {
   const [state, action, pending] = useActionState(submitLead, initial);
@@ -165,7 +167,7 @@ export function DemoLeadForm({
           <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" inputMode="tel" maxLength={40} aria-invalid={!!err("phone")} aria-describedby={describe("phone")} className={input} />
         </Field>
         <Field id={`${id}-message`} label="What would you like to manage better?" error={err("message")} full>
-          <textarea id={`${id}-message`} name="message" rows={4} maxLength={1200} aria-invalid={!!err("message")} aria-describedby={describe("message")} className={`${input} min-h-[120px] resize-y`} />
+          <textarea id={`${id}-message`} name="message" defaultValue={defaultMessage} rows={4} maxLength={1200} aria-invalid={!!err("message")} aria-describedby={describe("message")} className={`${input} min-h-[120px] resize-y`} />
         </Field>
       </div>
 

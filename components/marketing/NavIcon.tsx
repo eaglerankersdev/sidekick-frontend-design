@@ -12,6 +12,7 @@ import {
   Paintbrush,
   BriefcaseBusiness,
   Palette,
+  Gift,
   type LucideProps,
 } from "lucide-react";
 
@@ -40,6 +41,7 @@ const map: Record<string, React.ComponentType<LucideProps>> = {
   paintbrush: Paintbrush,
   "briefcase-business": BriefcaseBusiness,
   palette: Palette,
+  gift: Gift,
 };
 
 export function NavIcon({ name, ...rest }: { name?: string } & LucideProps) {
