@@ -21,6 +21,7 @@ export const industryNav: NavLink[] = [
 
 export const mainNav: NavLink[] = [
   { label: "Pricing", href: "/pricing" },
+  { label: "Referrals", href: "/referrals" },
 ];
 
 export const solutionNav: NavLink[] = [
@@ -42,8 +43,11 @@ export const footerNav = {
   Company: [
     { label: "About SideKick", href: "/about" },
     { label: "Pricing", href: "/pricing" },
-    { label: "Customer referrals", href: "/referrals" },
     { label: "Contact / Book a Demo", href: "/contact" },
+  ],
+  Referrals: [
+    { label: "Refer a business", href: "/referrals" },
+    { label: "Ask about referrals", href: "/contact?topic=referral" },
   ],
   Legal: [
     { label: "Privacy Policy", href: "/privacy" },

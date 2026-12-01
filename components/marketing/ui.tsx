@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, Check, Info, ChevronRight } from "lucide-react";
-import { STATUS_LABEL, statusOf, type FeatureKey, type FeatureStatus } from "@/content/feature-availability";
+import type { FeatureKey, FeatureStatus } from "@/content/feature-availability";
 import styles from "./ui.module.css";
 
 /* ---------- FeatureStatus badge (reads from the central availability file) ---------- */
-export function FeatureStatusBadge({ feature, status }: { feature?: FeatureKey; status?: FeatureStatus | "concept" }) {
-  const s = status ?? (feature ? statusOf(feature) : "available");
-  const label = s === "concept" ? "Concept preview" : STATUS_LABEL[s];
-  return <span className={`status status--${s}`}>{label}</span>;
+// Owner decision 2026-12-01: no public availability labels. Kept as a no-op so call sites stay unchanged.
+export function FeatureStatusBadge(_props: { feature?: FeatureKey; status?: FeatureStatus | "concept" }) {
+  return null;
 }
 
 /* ---------- Page hero (used by every inner page) ---------- */

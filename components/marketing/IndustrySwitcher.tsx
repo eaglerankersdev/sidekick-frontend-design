@@ -18,7 +18,7 @@ import s from "./IndustrySwitcher.module.css";
 
 type Tab = {
   key: string; navName: string; icon: string; eyebrow: string; title: string; accent: string; blurb: string;
-  facts: [string, string][]; href: string; cta: string; photo: string; screen: CrmScreenName;
+  facts: [string, string][]; href: string; cta: string; photo: string; screen: CrmScreenName | null;
 };
 
 const tabs: Tab[] = [
@@ -32,7 +32,7 @@ const tabs: Tab[] = [
     key: "other", navName: "Other services", icon: "sparkles", eyebrow: "Any service business", title: "Your services,", accent: "set up with you.",
     blurb: "Describe what you do and SideKick suggests services and how to measure them, built from the same CRM blocks. You review every suggestion.",
     facts: [["How it starts", "Describe your services in a sentence or two"], ["You stay in control", "Every suggestion needs your price before it is added as a draft"]],
-    href: "/contact", cta: "Talk to us", photo: "/images/industries/other-services.svg", screen: "suggestions",
+    href: "/contact", cta: "Talk to us", photo: "/images/industries/other-services.svg", screen: "otherJobs",
   },
 ];
 
@@ -113,11 +113,14 @@ export function IndustrySwitcher() {
           </Link>
         </div>
         <div className={s.visual}>
-          <div className={s.servicePhoto}><Image key={t.key} src={t.photo} alt={`${t.navName} service work`} width={800} height={500} sizes="(max-width: 960px) 90vw, 520px" /></div>
-          <div className={`${s.visualInner} ${s.anim}`}>
-            <PreviewLabel>Real SideKick screen</PreviewLabel>
-            <CrmScreen screen={t.screen} />
-          </div>
+          {t.screen ? (
+            <div className={`${s.visualInner} ${s.anim}`}>
+              <PreviewLabel>Real SideKick screen</PreviewLabel>
+              <CrmScreen key={t.key} screen={t.screen} />
+            </div>
+          ) : (
+            <div className={s.servicePhoto}><Image key={t.key} src={t.photo} alt={`${t.navName} service work`} width={800} height={500} sizes="(max-width: 960px) 90vw, 520px" /></div>
+          )}
         </div>
       </div>
     </div>

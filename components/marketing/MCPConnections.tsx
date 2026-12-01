@@ -219,7 +219,7 @@ export function MCPConnections() {
             </Link>
           </div>
         </div>
-        <p className={s.note}>MCP connections are in development. Ask during your demo when they open for your account.</p>
+        <p className={s.note}>Ask us to show you MCP connections during your demo.</p>
       </div>
     </section>
   );

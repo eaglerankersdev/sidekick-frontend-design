@@ -175,7 +175,7 @@ export default function HomePage() {
             <span className="eyebrow">Office to field</span>
             <h2>The same job, on every screen.</h2>
             <p className="lead">
-              Keep the office and the crew working from the same job record. The mobile app is in development; this preview shows how the same work carries across screens.
+              Keep the office and the crew working from the same job record.
             </p>
             <ul role="list" className="check-list">
               <li>
