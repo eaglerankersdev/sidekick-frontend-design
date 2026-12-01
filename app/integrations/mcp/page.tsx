@@ -79,7 +79,7 @@ const cannot = [
 const faqs = [
   {
     q: "Is this available on my account?",
-    a: "MCP connections are in development. When they open for your account, you’ll find the address and this guide in your CRM under Settings, then AI connections. Ask during your demo for the current status.",
+    a: "You’ll find the address and this guide in your CRM under Settings, then AI connections.",
   },
   {
     q: "Which AI apps can connect?",

@@ -18,18 +18,20 @@ const screens = {
   assistant: ["web-21-ai-assistant", 2880, 1800, "SideKick AI ready for a new question, with suggested prompts for leads, visits and quotes"],
   suggestions: ["web-22-ai-suggestions", 2880, 1800, "AI service suggestions waiting for the owner to set each price and add them as drafts"],
   permissions: ["web-28-role-permissions", 2880, 1800, "CRM permissions for the Field crew role"],
+  concreteJobs: ["industry-cs-jobs", 2880, 1800, "Concrete Sealing jobs board with patio reseal, driveway sealing and finished jobs"],
+  otherJobs: ["industry-gw-jobs", 2880, 1800, "Gutter and window cleaning jobs board with booked and finished jobs"],
   concrete: ["industry-concrete-sealing-dashboard", 2880, 1800, "Concrete Sealing workspace dashboard with leads, jobs and won work"],
 } as const;
 
 export type CrmScreenName = keyof typeof screens;
 
-/** Real screens per industry. Only Pressure Washing and Concrete Sealing have their own demo workspace. */
-export const industryScreen: Record<IndustrySlug, CrmScreenName> = {
+/** Real screens per industry, each from that industry's own demo workspace. Null until that workspace has demo data. */
+export const industryScreen: Record<IndustrySlug, CrmScreenName | null> = {
   "pressure-washing": "quote",
-  "concrete-sealing": "concrete",
-  "junk-removal": "jobs",
-  towing: "schedule",
-  painting: "proposal",
+  "concrete-sealing": "concreteJobs",
+  "junk-removal": null,
+  towing: null,
+  painting: null,
 };
 
 export function CrmScreen({ screen, preload = false }: { screen: CrmScreenName; preload?: boolean }) {

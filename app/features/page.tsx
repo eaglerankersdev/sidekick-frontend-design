@@ -237,7 +237,6 @@ export default function FeaturesPage() {
           <div className="section-head">
             <span className="eyebrow">More capabilities</span>
             <h2>Growing with the platform.</h2>
-            <p>Status labels come from one central availability file and reflect the current release state.</p>
           </div>
           <FeatureGrid items={more} columns={3} />
         </div>

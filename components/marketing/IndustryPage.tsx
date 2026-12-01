@@ -4,13 +4,24 @@ import { industries, industryBySlug, type IndustrySlug } from "@/content/industr
 import { PageHero, SectionList, CTASection, Guardrail } from "./ui";
 import { NavIcon } from "./NavIcon";
 import { Browser, PreviewLabel } from "@/components/mocks/Mocks";
-import { CrmScreen, industryScreen } from "./CrmScreen";
+import Image from "next/image";
+import { CrmScreen, industryScreen, type CrmScreenName } from "./CrmScreen";
 import s from "./IndustryPage.module.css";
 
+/** Second real screen per industry for the "how it works" aside, from the same workspace as the hero. */
+const asideScreen: Partial<Record<IndustrySlug, CrmScreenName>> = {
+  "pressure-washing": "dashboard",
+  "concrete-sealing": "concrete",
+};
+
 function HeroVisual({ slug }: { slug: IndustrySlug }) {
+  const screen = industryScreen[slug];
+  if (!screen) {
+    return <Image src={`/images/industries/${slug}.svg`} alt="" width={800} height={500} preload sizes="(max-width: 960px) 92vw, 620px" className="block h-auto w-full rounded-[28px]" />;
+  }
   return (
     <Browser url={`app.sidekickcrm.com/${slug}`}>
-      <CrmScreen screen={industryScreen[slug]} preload />
+      <CrmScreen screen={screen} preload />
     </Browser>
   );
 }
@@ -38,7 +49,7 @@ export function IndustryPage({ slug }: { slug: IndustrySlug }) {
         }
       >
         <div className={s.heroVisual}>
-          <PreviewLabel>{slug === "pressure-washing" || slug === "concrete-sealing" ? `Real screen · ${ind.name} demo workspace` : "Real SideKick screen · demo workspace"}</PreviewLabel>
+          {industryScreen[slug] && <PreviewLabel>{`Real screen · ${ind.name} demo workspace`}</PreviewLabel>}
           <HeroVisual slug={slug} />
         </div>
       </PageHero>
@@ -53,10 +64,14 @@ export function IndustryPage({ slug }: { slug: IndustrySlug }) {
             <SectionList items={ind.sections} />
             <aside className={s.aside}>
               <div className={s.asideCard}>
-                <PreviewLabel>Workspace preview</PreviewLabel>
-                <Browser url={`app.sidekickcrm.com/${ind.slug}`}>
-                  <CrmScreen screen={slug === "concrete-sealing" ? "evidenceAfter" : "dashboard"} />
-                </Browser>
+                {asideScreen[slug] && (
+                  <>
+                    <PreviewLabel>Workspace preview</PreviewLabel>
+                    <Browser url={`app.sidekickcrm.com/${ind.slug}`}>
+                      <CrmScreen screen={asideScreen[slug]!} />
+                    </Browser>
+                  </>
+                )}
                 <Guardrail>{ind.guardrail}</Guardrail>
               </div>
             </aside>

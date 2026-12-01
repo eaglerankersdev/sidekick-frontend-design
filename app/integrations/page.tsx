@@ -3,7 +3,7 @@ import Link from "next/link";
 import { MCPConnections } from "@/components/marketing/MCPConnections";
 import { ArrowRight, Inbox, Check, Info } from "lucide-react";
 import { PageHero, CTASection, FeatureStatusBadge } from "@/components/marketing/ui";
-import { statusOf, STATUS_LABEL, type FeatureKey } from "@/content/feature-availability";
+import { statusOf, type FeatureKey } from "@/content/feature-availability";
 import s from "./integrations.module.css";
 import { BrandLogo, BrandBadge, type Brand } from "@/components/marketing/BrandLogo";
 
@@ -73,14 +73,6 @@ export default function IntegrationsPage() {
 
       <section className="section section--white" style={{ paddingTop: 40 }}>
         <div className="container">
-          <div className={s.legend} data-reveal>
-            {(["pending-review", "in-development", "planned"] as const).map((st) => (
-              <span key={st} className={`status status--${st}`}>
-                {STATUS_LABEL[st]}
-              </span>
-            ))}
-            <span className="muted">Explore the roadmap. Confirm current availability with us during your demo.</span>
-          </div>
           <div className={s.cards} data-reveal-stagger>
             {cards.map((c) => (
               <article key={c.title} className={`card card--hover ${s.card} ${c.brands ? s.leadCard : ""}`}>
@@ -121,7 +113,7 @@ export default function IntegrationsPage() {
 
       <MCPConnections />
 
-      <CTASection title="Need a specific integration?" body="Tell us what you use and we will say plainly what is available, in development or planned." primary={{ label: "Ask About an Integration", href: "/contact" }} />
+      <CTASection title="Need a specific integration?" body="Tell us what you use and we will show you how it connects to SideKick." primary={{ label: "Ask About an Integration", href: "/contact" }} />
     </>
   );
 }
