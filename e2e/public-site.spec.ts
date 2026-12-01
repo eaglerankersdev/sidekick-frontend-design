@@ -79,3 +79,13 @@ test("referrals page is customer-only, routes to a real inquiry and opens its FA
   await page.goto("/contact?topic=referral");
   await expect(page.getByLabel("What would you like to manage better?")).toHaveValue(/referring another service business/);
 });
+
+test("the mascot opens the SideKick assistant with suggested prompts", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Ask SideKick AI" }).click();
+  const dialog = page.getByRole("dialog", { name: "Ask SideKick" });
+  await expect(dialog.getByText("Hi, I'm SideKick.")).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "What does SideKick CRM do?" })).toBeVisible();
+  await dialog.getByRole("button", { name: "Close" }).click();
+  await expect(dialog).toBeHidden();
+});

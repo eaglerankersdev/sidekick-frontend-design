@@ -11,7 +11,7 @@
 .demo { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 48px; margin-top: 24px; padding: 12px 18px; border: 1px solid #6f94c5; border-radius: 12px; font-size: .88rem; font-weight: 700; transition: background .2s, border-color .2s; }
 .demo:hover { background: #163665; border-color: var(--light-blue); }
 .demo svg { flex: none; width: 18px; height: 18px; }
-.cols { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr 1fr 1fr; gap: 28px; }
+.cols { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px; }
 .cols > div { min-width: 0; }
 .colTitle { font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; color: var(--light-blue); margin-bottom: 14px; }
 .cols ul { display: grid; gap: 2px; }

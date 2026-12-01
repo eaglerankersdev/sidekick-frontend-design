@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import styles from "./SideKickPet.module.css";
+import { OPEN_ASSISTANT } from "./Assistant";
 
 type Pose = "idle" | "wave";
 const HIDDEN_KEY = "sidekick-pet-hidden";
@@ -103,8 +104,8 @@ export function SideKickPet() {
       hidden={obstructed}
       onKeyDown={event => { if (event.key === "Escape") dismiss(); }}
     >
-      <button className={styles.character} type="button" aria-label="Say hello to SideKick"
-        title="Drag to move SideKick. Arrow keys also move it."
+      <button className={styles.character} type="button" aria-label="Ask SideKick AI"
+        title="Ask SideKick about the CRM. Drag to move."
         onPointerEnter={event => {
           if (event.pointerType === "mouse" && !drag.current) react("wave");
         }}
@@ -139,14 +140,14 @@ export function SideKickPet() {
         }}
         onClick={event => {
           if (dragged.current && event.detail !== 0) { dragged.current = false; return; }
-          event.currentTarget.focus({preventScroll: true});
           react("wave");
+          window.dispatchEvent(new Event(OPEN_ASSISTANT));
         }}>
         <span className={styles.bounce} aria-hidden="true">
           <span className={styles.sprite} data-pet-sprite />
         </span>
         <span className={styles.shadow} aria-hidden="true" />
-        {reaction === "wave" && <span className={styles.greeting} role="status">Hi!</span>}
+        {reaction === "wave" && <span className={styles.greeting} role="status">Ask me!</span>}
       </button>
       <div className={styles.controls} role="group" aria-label="SideKick companion controls">
         <button type="button" aria-label="Hide SideKick for this visit" title="Hide for this visit" onClick={dismiss}>
