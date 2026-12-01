@@ -37,24 +37,29 @@ export async function POST(req: Request) {
   const parsed = body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return text("Please send a shorter question.", 400);
 
-  const key = process.env.OPENAI_API_KEY;
-  if (!key) return text("The SideKick assistant is resting right now. You can still book a demo at /contact.", 503);
+  const instructions = assistantInstructions(await getPricing());
+  const input = parsed.data.messages.map((m) => ({ role: m.role, content: m.content }));
+  const openaiKey = process.env.OPENAI_API_KEY || process.env.OPENAI_KEY;
+  // Fallback: Vercel AI Gateway, authenticated by the deployment's own OIDC token (no key to manage).
+  const gatewayToken = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || req.headers.get("x-vercel-oidc-token");
+  if (!openaiKey && !gatewayToken) return text("The SideKick assistant is resting right now. You can still book a demo at /contact.", 503);
 
-  const upstream = await fetch("https://api.openai.com/v1/responses", {
-    method: "POST",
-    headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({
-      model: process.env.ASSISTANT_MODEL || "gpt-6-luna",
-      instructions: assistantInstructions(await getPricing()),
-      input: parsed.data.messages.map((m) => ({ role: m.role, content: m.content })),
-      max_output_tokens: 700,
-      reasoning: { effort: "none" },
-      store: false,
-      stream: true,
-    }),
-    cache: "no-store",
-    signal: AbortSignal.timeout(45_000),
-  }).catch(() => null);
+  const upstream = await (openaiKey
+    ? fetch("https://api.openai.com/v1/responses", {
+        method: "POST",
+        headers: { authorization: `Bearer ${openaiKey}`, "content-type": "application/json" },
+        body: JSON.stringify({ model: process.env.ASSISTANT_MODEL || "gpt-6-luna", instructions, input, max_output_tokens: 700, reasoning: { effort: "none" }, store: false, stream: true }),
+        cache: "no-store",
+        signal: AbortSignal.timeout(45_000),
+      })
+    : fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
+        method: "POST",
+        headers: { authorization: `Bearer ${gatewayToken}`, "content-type": "application/json" },
+        body: JSON.stringify({ model: process.env.ASSISTANT_GATEWAY_MODEL || "anthropic/claude-haiku-5.5", messages: [{ role: "system", content: instructions }, ...input], max_tokens: 700, stream: true }),
+        cache: "no-store",
+        signal: AbortSignal.timeout(45_000),
+      })
+  ).catch(() => null);
   if (!upstream?.ok || !upstream.body) return text("Sorry, I couldn't answer just now. Please try again in a moment.", 502);
 
   // Re-stream only the answer text; raw provider events never reach the browser.
@@ -81,9 +86,10 @@ export async function POST(req: Request) {
           const data = event.split(/\r?\n/).find((l) => l.startsWith("data:"))?.slice(5).trim();
           if (!data || data === "[DONE]") continue;
           try {
-            const e = JSON.parse(data) as { type?: string; delta?: unknown };
-            if (e.type === "response.output_text.delta" && typeof e.delta === "string" && e.delta) {
-              controller.enqueue(encoder.encode(e.delta));
+            const e = JSON.parse(data) as { type?: string; delta?: unknown; choices?: { delta?: { content?: unknown } }[] };
+            const piece = e.type === "response.output_text.delta" ? e.delta : e.choices?.[0]?.delta?.content;
+            if (typeof piece === "string" && piece) {
+              controller.enqueue(encoder.encode(piece));
               sent = true;
             }
           } catch {

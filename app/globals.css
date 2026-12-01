@@ -717,3 +717,5 @@ button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
     color: var(--navy);
   }
 }
+
+@keyframes sk-offcanvas { from { transform: translateX(100%); } to { transform: translateX(0); } }

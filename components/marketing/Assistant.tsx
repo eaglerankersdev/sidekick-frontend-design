@@ -102,20 +102,21 @@ export function Assistant() {
       ref={dialog}
       aria-label="Ask SideKick"
       onCancel={() => abort.current?.abort()}
-      className="m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-canvas p-0 outline-none text-navy backdrop:bg-navy/40 open:flex open:flex-col"
+      onClick={(e) => { if (e.target === e.currentTarget) close(); }}
+      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[460px] border-0 bg-canvas p-0 text-navy shadow-[-24px_0_60px_-20px_rgb(0_32_82/.35)] outline-none backdrop:bg-navy/35 backdrop:backdrop-blur-[2px] open:flex open:flex-col open:animate-[sk-offcanvas_.32s_cubic-bezier(.16,1,.3,1)] motion-reduce:open:animate-none"
     >
-      <header className="flex items-center justify-between gap-4 border-b border-ice bg-white px-4 py-3 sm:px-8">
+      <header className="flex items-center justify-between gap-3 border-b border-ice bg-white px-4 py-3">
         <div className="flex items-center gap-3">
           <Image src="/illustrations/sidekick-companion.webp" alt="" width={44} height={44} className="size-11 object-contain" />
           <div>
             <p className="m-0 text-lg font-bold leading-tight">Ask SideKick</p>
-            <p className="m-0 text-[0.85rem] text-muted">Answers about SideKick CRM, its features and plans</p>
+            <p className="m-0 text-[0.85rem] text-muted">Your guide to SideKick CRM</p>
           </div>
         </div>
         <div className="flex items-center gap-1">
           {messages.length > 0 && (
-            <button type="button" onClick={() => { abort.current?.abort(); setMessages([]); input.current?.focus(); }} className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-[0.9rem] font-bold text-muted hover:bg-ice hover:text-navy">
-              <RotateCcw aria-hidden className="size-4" /> <span className="max-sm:sr-only">New chat</span>
+            <button type="button" onClick={() => { abort.current?.abort(); setMessages([]); input.current?.focus(); }} title="New chat" className="grid size-11 place-items-center rounded-xl text-muted hover:bg-ice hover:text-navy">
+              <RotateCcw aria-hidden className="size-4" /> <span className="sr-only">New chat</span>
             </button>
           )}
           <button type="button" onClick={close} aria-label="Close" className="grid size-11 place-items-center rounded-xl text-navy hover:bg-ice">
@@ -125,18 +126,18 @@ export function Assistant() {
       </header>
 
       <div className="flex-1 overflow-y-auto">
-        <div className="mx-auto grid w-full max-w-[760px] gap-6 px-4 py-8 sm:px-6">
+        <div className="grid w-full gap-5 px-4 py-6">
           {messages.length === 0 ? (
-            <div className="grid justify-items-center gap-6 pt-[6vh] text-center">
-              <Image src="/illustrations/sidekick-companion.webp" alt="" width={120} height={120} className="size-28 object-contain" priority />
+            <div className="grid justify-items-center gap-5 pt-4 text-center">
+              <Image src="/illustrations/sidekick-companion.webp" alt="" width={120} height={120} className="size-24 object-contain" priority />
               <div>
-                <h2 className="m-0 text-[clamp(1.75rem,4vw,2.5rem)] leading-tight">Hi, I&apos;m SideKick.</h2>
-                <p className="mx-auto mt-3 max-w-[46ch] text-lg text-muted">Ask me anything about SideKick CRM: features, plans, industries or how to get started.</p>
+                <h2 className="m-0 text-[1.75rem] leading-tight">Hi, I&apos;m SideKick.</h2>
+                <p className="mx-auto mt-2 max-w-[34ch] text-base text-muted">Ask me anything about SideKick CRM: features, plans, industries or how to get started.</p>
               </div>
-              <ul role="list" className="grid w-full gap-3 sm:grid-cols-2">
+              <ul role="list" className="grid w-full gap-2.5">
                 {SUGGESTED_PROMPTS.map((p) => (
                   <li key={p}>
-                    <button type="button" onClick={() => void ask(p)} className="flex min-h-14 w-full items-center rounded-2xl border border-ice bg-white px-5 py-3 text-left font-bold text-navy shadow-[0_6px_18px_-14px_rgb(0_32_82/.5)] transition hover:-translate-y-0.5 hover:border-light-blue focus-visible:outline-2 focus-visible:outline-cobalt">
+                    <button type="button" onClick={() => void ask(p)} className="flex min-h-12 w-full items-center rounded-2xl border border-ice bg-white px-4 py-3 text-left text-[0.95rem] font-bold text-navy shadow-[0_6px_18px_-14px_rgb(0_32_82/.5)] transition hover:-translate-y-0.5 hover:border-light-blue focus-visible:outline-2 focus-visible:outline-cobalt">
                       {p}
                     </button>
                   </li>
@@ -146,11 +147,11 @@ export function Assistant() {
           ) : (
             messages.map((m, i) =>
               m.role === "user" ? (
-                <div key={i} className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-cobalt px-5 py-3 text-white">{m.content}</div>
+                <div key={i} className="ml-auto max-w-[88%] rounded-2xl rounded-br-md bg-cobalt px-5 py-3 text-white">{m.content}</div>
               ) : (
-                <div key={i} className="flex max-w-[92%] gap-3">
-                  <Image src="/illustrations/sidekick-companion.webp" alt="" width={36} height={36} className="mt-1 size-9 shrink-0 object-contain" />
-                  <div className="min-w-0 rounded-2xl rounded-tl-md bg-white px-5 py-4 leading-relaxed shadow-[0_6px_18px_-14px_rgb(0_32_82/.5)]" aria-live={i === messages.length - 1 ? "polite" : undefined}>
+                <div key={i} className="flex max-w-full gap-2.5">
+                  <Image src="/illustrations/sidekick-companion.webp" alt="" width={36} height={36} className="mt-1 size-8 shrink-0 object-contain" />
+                  <div className="min-w-0 rounded-2xl rounded-tl-md bg-white px-4 py-3.5 leading-relaxed shadow-[0_6px_18px_-14px_rgb(0_32_82/.5)]" aria-live={i === messages.length - 1 ? "polite" : undefined}>
                     {m.content ? <Answer text={m.content} onNavigate={close} /> : <span className="inline-flex gap-1.5 py-2" aria-label="SideKick is typing">{[0, 1, 2].map((d) => <span key={d} className="size-2 animate-bounce rounded-full bg-light-blue" style={{ animationDelay: `${d * 120}ms` }} />)}</span>}
                   </div>
                 </div>
@@ -163,9 +164,9 @@ export function Assistant() {
 
       <form
         onSubmit={(e) => { e.preventDefault(); void ask(draft); }}
-        className="border-t border-ice bg-white px-4 py-4 sm:px-6"
+        className="border-t border-ice bg-white px-4 py-3"
       >
-        <div className="mx-auto flex w-full max-w-[760px] items-end gap-3 rounded-2xl border border-ice bg-canvas p-2 focus-within:border-cobalt">
+        <div className="flex w-full items-end gap-2 rounded-2xl border border-ice bg-canvas p-2 focus-within:border-cobalt">
           <label htmlFor="assistant-input" className="sr-only">Ask SideKick a question</label>
           <textarea
             id="assistant-input"
@@ -182,7 +183,7 @@ export function Assistant() {
             <ArrowUp aria-hidden className="size-5" />
           </button>
         </div>
-        <p className="mx-auto mt-2 max-w-[760px] text-center text-[0.8rem] text-muted">Answers come from SideKick product information. It can&apos;t see any account.</p>
+        <p className="mt-2 text-center text-[0.8rem] text-muted">Answers come from SideKick product information. It can&apos;t see any account.</p>
       </form>
     </dialog>
   );
