@@ -8,7 +8,7 @@ Tailwind CSS 4 for new and rewritten UI (pricing, contact, checkout). See "Styli
 | Command | What it does |
 |---|---|
 | `npm run dev` | Local dev server |
-| `npm run build` / `npm start` | Production build and server |
+| `npm run build` / `npm start` | Production build and server  |
 | `npm run lint` | Type check (`tsc --noEmit`) |
 | `npm test` | Unit tests (Vitest): money formatting, plan parsing, pricing contract, contact action, checkout action and add-ons, order summary math, upgrade code actions, status routes, redirect and Stripe-invoice URL safety |
 | `npm run test:e2e` | Playwright against a production build and `e2e/mock-api.mjs` (a stand-in for the SideKick API) |
