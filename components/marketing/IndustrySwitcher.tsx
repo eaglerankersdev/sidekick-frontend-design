@@ -12,9 +12,29 @@ import { ArrowRight } from "lucide-react";
 import { industries } from "@/content/industries";
 import { NavIcon } from "./NavIcon";
 import { PreviewLabel } from "@/components/mocks/Mocks";
-import { CrmScreen, industryScreen } from "./CrmScreen";
+import { CrmScreen, industryScreen, type CrmScreenName } from "./CrmScreen";
 import { prefersReducedMotion } from "@/lib/motion";
 import s from "./IndustrySwitcher.module.css";
+
+type Tab = {
+  key: string; navName: string; icon: string; eyebrow: string; title: string; accent: string; blurb: string;
+  facts: [string, string][]; href: string; cta: string; photo: string; screen: CrmScreenName;
+};
+
+const tabs: Tab[] = [
+  ...industries.map((ind) => ({
+    key: ind.slug, navName: ind.navName, icon: ind.icon, eyebrow: `${ind.name} CRM`, title: ind.heroTitle, accent: ind.heroAccent,
+    blurb: ind.cardBlurb,
+    facts: [["Request form asks for", ind.formFields.join(" · ")], [ind.stagesAreExamples ? "Example stages" : "Workflow stages", ind.stages.join(" → ")]] as [string, string][],
+    href: `/industries/${ind.slug}`, cta: `See ${ind.navName} CRM`, photo: `/images/industries/${ind.slug}.svg`, screen: industryScreen[ind.slug],
+  })),
+  {
+    key: "other", navName: "Other services", icon: "sparkles", eyebrow: "Any service business", title: "Your services,", accent: "set up with you.",
+    blurb: "Describe what you do and SideKick suggests services and how to measure them, built from the same CRM blocks. You review every suggestion.",
+    facts: [["How it starts", "Describe your services in a sentence or two"], ["You stay in control", "Every suggestion needs your price before it is added as a draft"]],
+    href: "/contact", cta: "Talk to us", photo: "/images/industries/other-services.svg", screen: "suggestions",
+  },
+];
 
 export function IndustrySwitcher() {
   const [idx, setIdx] = useState(0);
@@ -35,7 +55,7 @@ export function IndustrySwitcher() {
   }, [idx]);
 
   const onKey = (e: React.KeyboardEvent) => {
-    const n = industries.length;
+    const n = tabs.length;
     let next = idx;
     if (e.key === "ArrowRight") next = (idx + 1) % n;
     else if (e.key === "ArrowLeft") next = (idx - 1 + n) % n;
@@ -47,14 +67,14 @@ export function IndustrySwitcher() {
     tabRefs.current[next]?.focus();
   };
 
-  const ind = industries[idx];
+  const t = tabs[idx];
 
   return (
     <div className={s.wrap}>
       <div role="tablist" aria-label="Industries" className={`${s.tabs} no-scrollbar`} onKeyDown={onKey}>
-        {industries.map((it, i) => (
+        {tabs.map((it, i) => (
           <button
-            key={it.slug}
+            key={it.key}
             ref={(el) => {
               tabRefs.current[i] = el;
             }}
@@ -75,30 +95,28 @@ export function IndustrySwitcher() {
 
       <div ref={panel} id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${idx}`} className={s.panel}>
         <div className={s.copy}>
-          <span className={`eyebrow ${s.anim}`}>{ind.name} CRM</span>
+          <span className={`eyebrow ${s.anim}`}>{t.eyebrow}</span>
           <h3 className={s.anim}>
-            {ind.heroTitle} <span className="grad-text">{ind.heroAccent}</span>
+            {t.title} <span className="grad-text">{t.accent}</span>
           </h3>
-          <p className={`lead ${s.anim}`}>{ind.cardBlurb}</p>
+          <p className={`lead ${s.anim}`}>{t.blurb}</p>
           <ul role="list" className={`${s.facts} ${s.anim}`}>
-            <li>
-              <strong>Request form asks for</strong>
-              <span>{ind.formFields.join(" · ")}</span>
-            </li>
-            <li>
-              <strong>{ind.stagesAreExamples ? "Example stages" : "Workflow stages"}</strong>
-              <span>{ind.stages.join(" → ")}</span>
-            </li>
+            {t.facts.map(([label, text]) => (
+              <li key={label}>
+                <strong>{label}</strong>
+                <span>{text}</span>
+              </li>
+            ))}
           </ul>
-          <Link href={`/industries/${ind.slug}`} className={`btn btn--primary ${s.anim}`}>
-            See {ind.navName} CRM <ArrowRight aria-hidden />
+          <Link href={t.href} className={`btn btn--primary ${s.anim}`}>
+            {t.cta} <ArrowRight aria-hidden />
           </Link>
         </div>
         <div className={s.visual}>
-          <div className={s.servicePhoto}><Image key={ind.slug} src={`/images/industries/${ind.slug}.svg`} alt={`${ind.name} service work`} width={800} height={500} sizes="(max-width: 960px) 90vw, 520px" /></div>
+          <div className={s.servicePhoto}><Image key={t.key} src={t.photo} alt={`${t.navName} service work`} width={800} height={500} sizes="(max-width: 960px) 90vw, 520px" /></div>
           <div className={`${s.visualInner} ${s.anim}`}>
             <PreviewLabel>Real SideKick screen</PreviewLabel>
-            <CrmScreen screen={industryScreen[ind.slug]} />
+            <CrmScreen screen={t.screen} />
           </div>
         </div>
       </div>
