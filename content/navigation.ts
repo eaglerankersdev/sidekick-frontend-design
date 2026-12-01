@@ -27,7 +27,6 @@ export const mainNav: NavLink[] = [
 export const solutionNav: NavLink[] = [
   { label: "For service businesses", href: "/features", description: "One place to run your day", icon: "briefcase-business" },
   { label: "For white-label partners", href: "/white-label", description: "Your brand. Your own CRM offering.", icon: "palette" },
-  { label: "Customer referrals", href: "/referrals", description: "Refer a business, earn eligible rewards", icon: "gift" },
 ];
 
 /** Keep login out of navigation until the real CRM entry URL is configured. */
