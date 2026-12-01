@@ -20,18 +20,24 @@ const screens = {
   permissions: ["web-28-role-permissions", 2880, 1800, "CRM permissions for the Field crew role"],
   concreteJobs: ["industry-cs-jobs", 2880, 1800, "Concrete Sealing jobs board with patio reseal, driveway sealing and finished jobs"],
   otherJobs: ["industry-gw-jobs", 2880, 1800, "Gutter and window cleaning jobs board with booked and finished jobs"],
+  junkJobs: ["industry-junk-jobs", 2880, 1800, "Junk Removal jobs board with booked pickups and finished cleanouts"],
+  junkSchedule: ["industry-junk-schedule", 2880, 1800, "Junk Removal week calendar with pickups booked on trucks and trailers"],
+  towJobs: ["industry-tow-jobs", 2880, 1800, "Towing jobs board with booked tows and completed recoveries"],
+  towSchedule: ["industry-tow-schedule", 2880, 1800, "Towing week calendar with tows booked on Flatbed 1, Wrecker 2 and Tow truck 3"],
+  paintJobs: ["industry-paint-jobs", 2880, 1800, "Painting jobs board with booked interior and exterior projects"],
+  paintSchedule: ["industry-paint-schedule", 2880, 1800, "Painting week calendar with crews, van and sprayer booked"],
   concrete: ["industry-concrete-sealing-dashboard", 2880, 1800, "Concrete Sealing workspace dashboard with leads, jobs and won work"],
 } as const;
 
 export type CrmScreenName = keyof typeof screens;
 
-/** Real screens per industry, each from that industry's own demo workspace. Null until that workspace has demo data. */
+/** Real screens per industry, each from that industry's own demo workspace.  */
 export const industryScreen: Record<IndustrySlug, CrmScreenName | null> = {
   "pressure-washing": "quote",
   "concrete-sealing": "concreteJobs",
-  "junk-removal": null,
-  towing: null,
-  painting: null,
+  "junk-removal": "junkJobs",
+  towing: "towSchedule",
+  painting: "paintJobs",
 };
 
 export function CrmScreen({ screen, preload = false }: { screen: CrmScreenName; preload?: boolean }) {

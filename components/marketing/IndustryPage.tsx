@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { industries, industryBySlug, type IndustrySlug } from "@/content/industries";
-import { PageHero, SectionList, CTASection, Guardrail } from "./ui";
+import { PageHero, SectionList, CTASection } from "./ui";
 import { NavIcon } from "./NavIcon";
 import { Browser, PreviewLabel } from "@/components/mocks/Mocks";
 import Image from "next/image";
@@ -12,6 +12,9 @@ import s from "./IndustryPage.module.css";
 const asideScreen: Partial<Record<IndustrySlug, CrmScreenName>> = {
   "pressure-washing": "dashboard",
   "concrete-sealing": "concrete",
+  "junk-removal": "junkSchedule",
+  towing: "towJobs",
+  painting: "paintSchedule",
 };
 
 function HeroVisual({ slug }: { slug: IndustrySlug }) {
@@ -72,7 +75,6 @@ export function IndustryPage({ slug }: { slug: IndustrySlug }) {
                     </Browser>
                   </>
                 )}
-                <Guardrail>{ind.guardrail}</Guardrail>
               </div>
             </aside>
           </div>
