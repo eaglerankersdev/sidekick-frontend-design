@@ -7,7 +7,7 @@ import { BrandLogo } from "@/components/marketing/BrandLogo";
 import { AddOns, CompareTable, PlanCards } from "@/components/marketing/PricingPlans";
 import { btnGhost, btnPrimary, section, wrap } from "@/components/marketing/tw";
 import { pricingFaqs } from "@/content/pricing";
-import { getPricing } from "@/lib/pricing";
+import { getPricing, pricingVisible } from "@/lib/pricing";
 
 export const revalidate = 300;
 
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
 const fine = "mt-7 flex max-w-[820px] items-start gap-2.5 text-[0.9rem] text-muted [&_svg]:mt-0.5 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:text-cobalt";
 
 export default async function PricingPage() {
+  if (!pricingVisible()) return <PricingSoon />;
   const pricing = await getPricing();
 
   return (
@@ -160,6 +161,47 @@ export default async function PricingPage() {
         body="Tell us which services you run and we will map them to workspaces."
         primary={{ label: "Talk to sales", href: "/contact" }}
       />
+    </>
+  );
+}
+
+/** Production view until plans are public: no plan cards, prices or checkout links. */
+function PricingSoon() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Pricing"
+        title="Pricing is"
+        accent="coming soon."
+        intro="Plans and prices aren't available on the website right now. Tell us about your business and we'll walk you through the options."
+        align="center"
+        actions={
+          <>
+            <Link href="/contact" className={btnPrimary}>
+              Talk to sales <ArrowRight aria-hidden />
+            </Link>
+            <Link href="/features" className={btnGhost}>
+              Explore features
+            </Link>
+          </>
+        }
+      />
+      <section className={`${section} bg-white pt-10!`} aria-label="Pricing availability">
+        <div className={wrap}>
+          <div className="mx-auto grid max-w-[720px] justify-items-center gap-4 rounded-[28px] bg-canvas px-6 py-12 text-center sm:px-12" role="status">
+            <span className="grid size-14 place-items-center rounded-2xl bg-ice text-cobalt [&_svg]:size-7">
+              <Info aria-hidden />
+            </span>
+            <h2 className="text-[clamp(1.5rem,3vw,2rem)] leading-tight">Pricing isn&apos;t available right now</h2>
+            <p className="max-w-[52ch] text-lead leading-[1.55]">
+              We&apos;re finalising our plans. Book a demo and we&apos;ll show you SideKick with your services and share pricing with you directly.
+            </p>
+            <Link href="/contact" className={`${btnPrimary} mt-2`}>
+              Book a demo <ArrowRight aria-hidden />
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

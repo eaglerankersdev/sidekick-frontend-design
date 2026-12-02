@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { getPricing } from "@/lib/pricing";
 import { assistantInstructions } from "@/lib/assistant/knowledge";
 
 export const runtime = "nodejs";
@@ -37,7 +36,7 @@ export async function POST(req: Request) {
   const parsed = body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return text("Please send a shorter question.", 400);
 
-  const instructions = assistantInstructions(await getPricing());
+  const instructions = assistantInstructions();
   const input = parsed.data.messages.map((m) => ({ role: m.role, content: m.content }));
   const openaiKey = process.env.OPENAI_API_KEY || process.env.OPENAI_KEY;
   // Fallback: Vercel AI Gateway, authenticated by the deployment's own OIDC token (no key to manage).

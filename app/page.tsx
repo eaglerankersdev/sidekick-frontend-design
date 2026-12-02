@@ -17,6 +17,7 @@ import { IndustryMarquee } from "@/components/marketing/IndustryMarquee";
 import { Testimonials } from "@/components/marketing/Testimonials";
 import { demoTestimonials } from "@/content/testimonials";
 import { planCopy as plans } from "@/content/pricing";
+import { pricingVisible } from "@/lib/pricing";
 import s from "./home.module.css";
 
 export const metadata: Metadata = {
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const showPlans = pricingVisible();
   return (
     <>
       <HeroParallax className={s.hero}>
@@ -276,7 +278,8 @@ export default function HomePage() {
 
       <Testimonials items={demoTestimonials} preview />
 
-      {/* 9. Plans for 1, 2 or 3 services */}
+      {/* 9. Plans for 1, 2 or 3 services (hidden while pricing is not public) */}
+      {showPlans && (
       <section className="section">
         <div className="container">
           <div className="section-head section-head--center">
@@ -314,6 +317,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 10. Final navy CTA */}
       <CTASection

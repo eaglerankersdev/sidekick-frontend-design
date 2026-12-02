@@ -57,6 +57,16 @@ export function parsePricing(body: unknown): Pricing | null {
   return { ...parsed.data, plans };
 }
 
+/**
+ * Server-only: whether plans and prices are public. Production (main) hides them until launch; staging and previews show them.
+ * SIDEKICK_SHOW_PRICING=true|false overrides the default.
+ */
+export function pricingVisible() {
+  const flag = process.env.SIDEKICK_SHOW_PRICING;
+  if (flag === "true" || flag === "false") return flag === "true";
+  return process.env.VERCEL_ENV !== "production";
+}
+
 /** Server-only: live plans, cached for 5 minutes. Null when the API is missing, down or wrong. */
 export async function getPricing(): Promise<Pricing | null> {
   const base = process.env.SIDEKICK_API_URL;
