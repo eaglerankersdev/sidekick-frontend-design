@@ -75,7 +75,7 @@ export async function getPricing(): Promise<Pricing | null> {
     const res = await fetch(`${base.replace(/\/+$/, "")}/v1/public/pricing`, {
       headers: { accept: "application/json" },
       next: { revalidate: 300 },
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) return null;
     return parsePricing(await res.json());

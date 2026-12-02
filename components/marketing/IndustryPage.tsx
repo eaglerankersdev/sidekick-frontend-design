@@ -23,7 +23,7 @@ function HeroVisual({ slug }: { slug: IndustrySlug }) {
     return <Image src={`/images/industries/${slug}.svg`} alt="" width={800} height={500} preload sizes="(max-width: 960px) 92vw, 620px" className="block h-auto w-full rounded-[28px]" />;
   }
   return (
-    <Browser url={`app.sidekickcrm.com/${slug}`}>
+    <Browser url={`crm.sidekickgrp.com/${slug}`}>
       <CrmScreen screen={screen} preload />
     </Browser>
   );
@@ -70,7 +70,7 @@ export function IndustryPage({ slug }: { slug: IndustrySlug }) {
                 {asideScreen[slug] && (
                   <>
                     <PreviewLabel>Workspace preview</PreviewLabel>
-                    <Browser url={`app.sidekickcrm.com/${ind.slug}`}>
+                    <Browser url={`crm.sidekickgrp.com/${ind.slug}`}>
                       <CrmScreen screen={asideScreen[slug]!} />
                     </Browser>
                   </>

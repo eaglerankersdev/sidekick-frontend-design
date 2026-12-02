@@ -9,7 +9,8 @@ import { btnGhost, btnPrimary, section, wrap } from "@/components/marketing/tw";
 import { pricingFaqs } from "@/content/pricing";
 import { getPricing, pricingVisible } from "@/lib/pricing";
 
-export const revalidate = 300;
+// Always render on request: a build-time API hiccup must not freeze "prices unavailable" into the page.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "SideKick CRM Pricing | Plans for Your Service Business",
