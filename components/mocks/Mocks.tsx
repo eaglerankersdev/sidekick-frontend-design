@@ -38,7 +38,7 @@ export function PreviewLabel({ children = "Product preview · sample data" }: { 
 }
 
 /* ---------- Browser frame ---------- */
-export function Browser({ children, url = "app.sidekickcrm.com", className = "" }: { children: React.ReactNode; url?: string; className?: string }) {
+export function Browser({ children, url = "crm.sidekickgrp.com", className = "" }: { children: React.ReactNode; url?: string; className?: string }) {
   return (
     <div data-ui className={`${s.browser} ${className}`}>
       <div className={s.browserBar}>

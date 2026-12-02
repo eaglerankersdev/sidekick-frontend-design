@@ -21,7 +21,7 @@ function Visual({ kind }: { kind: string }) {
       return (
         <div className={s.mobile}>
           <div className={s.mobileBrowser}>
-            <Browser url="app.sidekickcrm.com/jobs">
+            <Browser url="crm.sidekickgrp.com/jobs">
               <div className={s.mobileSummary}><span>Job SK-1042 · Crew A</span><strong>Driveway + walkway clean</strong><p>The same job, from office to field.</p><TimelineMock stages={["Scheduled", "On site", "In progress", "Complete"]} done={2} /></div>
             </Browser>
           </div>

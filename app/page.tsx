@@ -131,7 +131,7 @@ export default function HomePage() {
           </div>
           <div data-reveal="scale">
             <div className={s.leadVisual} data-scroll-visual>
-              <Browser url="app.sidekickcrm.com/leads">
+              <Browser url="crm.sidekickgrp.com/leads">
                 <CrmScreen screen="leads" />
               </Browser>
               <div className={s.floatCard}>
@@ -202,7 +202,7 @@ export default function HomePage() {
           </div>
           <div className={s.parity} data-reveal="scale">
             <div className={s.parityBrowser}>
-              <Browser url="app.sidekickcrm.com/jobs/driveway-clean">
+              <Browser url="crm.sidekickgrp.com/jobs/driveway-clean">
                 <div className={s.parityJob}>
                   <span className={s.parityKicker}>Job SK-1042 · Pressure Washing</span>
                   <strong>Driveway + walkway clean</strong>
