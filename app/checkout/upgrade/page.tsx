@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { UpgradeFlow } from "@/components/marketing/UpgradeFlow";
 import { btnGhost, btnPrimary, section, textLink, wrap } from "@/components/marketing/tw";
-import { getPricing, isPurchasable, parsePlanKey } from "@/lib/pricing";
+import { redirect } from "next/navigation";
+import { getPricing, isPurchasable, parsePlanKey, pricingVisible } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Upgrade your plan | SideKick CRM",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default async function UpgradePage({ searchParams }: { searchParams: Promise<{ plan?: string | string[] }> }) {
+  if (!pricingVisible()) redirect("/pricing");
   const wanted = parsePlanKey((await searchParams).plan);
   const pricing = await getPricing();
   const plans = pricing?.plans.filter(isPurchasable) ?? [];

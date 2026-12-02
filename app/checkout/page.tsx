@@ -9,7 +9,7 @@ import { WorkspaceBlocks } from "@/components/marketing/PricingPlans";
 import { btnGhost, btnPrimary, section, textLink, wrap } from "@/components/marketing/tw";
 import { planCopyByKey } from "@/content/pricing";
 import { addonPrices } from "@/lib/addons";
-import { formatMoney, getPricing, isPurchasable, parsePlanKey, planFacts, type LivePlan } from "@/lib/pricing";
+import { formatMoney, getPricing, isPurchasable, parsePlanKey, planFacts, pricingVisible, type LivePlan } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Checkout | SideKick CRM",
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 const h1 = "text-h2 text-balance max-sm:text-[clamp(1.85rem,7.8vw,2.4rem)] max-sm:leading-[1.15]";
 
 export default async function CheckoutPage({ searchParams }: { searchParams: Promise<{ plan?: string | string[]; cancelled?: string | string[] }> }) {
+  if (!pricingVisible()) redirect("/pricing");
   const sp = await searchParams;
   const key = parsePlanKey(sp.plan);
   if (!key) redirect("/pricing#plans");
