@@ -7,6 +7,7 @@ import { MotionProvider } from "@/lib/motion";
 import { FocusModality } from "@/lib/focus-modality";
 import { SideKickPet } from "@/components/marketing/SideKickPet";
 import { Assistant } from "@/components/marketing/Assistant";
+import { SiteEntrance } from "@/components/marketing/SiteEntrance";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sidekickcrm.example";
 
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" style={{ ["--font-sans" as string]: "'Quicksand Variable'" }}>
       <body>
+        <SiteEntrance />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

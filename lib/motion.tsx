@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,9 +15,17 @@ export function prefersReducedMotion() {
 /** Route-scoped motion; content stays visible without JS or when motion is reduced. */
 export function MotionProvider() {
   const pathname = usePathname();
+  const [readyTick, setReadyTick] = useState(0);
 
   useEffect(() => {
     const root = document.documentElement;
+    // On a full load, scroll reveals start once the site entrance has opened, so the first screen animates in view.
+    if (root.dataset.ready !== "true" && document.querySelector(".se-entrance")) {
+      let cancelled = false;
+      const start = () => { if (!cancelled) setReadyTick((n) => n + 1); };
+      window.addEventListener("sidekick:ready", start, { once: true });
+      return () => { cancelled = true; window.removeEventListener("sidekick:ready", start); };
+    }
     const media = gsap.matchMedia();
     let mounted = true;
     media.add({
@@ -83,7 +91,7 @@ export function MotionProvider() {
       media.revert();
       root.classList.remove("motion-ok");
     };
-  }, [pathname]);
+  }, [pathname, readyTick]);
 
   return null;
 }
