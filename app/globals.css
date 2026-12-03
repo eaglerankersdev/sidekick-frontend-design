@@ -719,3 +719,51 @@ button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
 }
 
 @keyframes sk-offcanvas { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+/* ─── Site entrance (components/marketing/SiteEntrance.tsx): logo + real load progress, then the doors part. ─── */
+.se-entrance { position: fixed; inset: 0; z-index: 1000; pointer-events: none; }
+.se-entrance[data-state="loading"] { pointer-events: auto; }
+.se-entrance[data-state="done"] { display: none; }
+html:has(.se-entrance[data-state="loading"]) { overflow: hidden; }
+.se-door { position: absolute; inset: 0; background: var(--canvas, #f6f9fe); }
+/* The left half reaches 1px past the middle so no hairline of the page shows at fractional widths. */
+.se-door-left { clip-path: inset(0 calc(50% - 1px) 0 0); }
+.se-door-right { clip-path: inset(0 0 0 50%); }
+.se-center { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 28px; }
+.se-mark { display: block; width: min(250px, 58vw); }
+.se-mark img { display: block; width: 100%; height: auto; }
+/* Faded logo that fills with colour from the left, then empties back, until the page is ready. */
+.se-mark img {
+  mask-image: linear-gradient(90deg, #000 44%, rgb(0 0 0 / 0.18) 56%);
+  mask-size: 230% 100%;
+  mask-repeat: no-repeat;
+  mask-position: 100% 0;
+  animation: se-sweep 1.1s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+@keyframes se-sweep { to { mask-position: 0 0; } }
+.se-track { position: relative; display: block; width: min(168px, 40vw); height: 3px; overflow: hidden; border-radius: 999px; background: var(--ice, #e6f0ff); }
+.se-bar { position: absolute; inset: 0; display: block; height: 100%; border-radius: inherit; background: var(--cobalt, #0062fd); transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.se-creep { animation: se-creep 5s cubic-bezier(0.1, 0.7, 0.2, 1) forwards; }
+@keyframes se-creep { from { transform: scaleX(0.05); } to { transform: scaleX(0.88); } }
+.se-entrance[data-state="open"] .se-creep { animation: none; transform: scaleX(1); }
+/* Ready: the logo settles full colour and lifts away, then the halves part onto the page. */
+.se-entrance[data-state="open"] .se-mark img { animation: none; mask-image: none; }
+.se-entrance[data-state="open"] .se-center { animation: se-lift 0.42s cubic-bezier(0.55, 0, 0.1, 1) 0.12s forwards; }
+.se-entrance[data-state="open"] .se-door-left { animation: se-door-left 0.95s cubic-bezier(0.76, 0, 0.24, 1) 0.32s forwards; }
+.se-entrance[data-state="open"] .se-door-right { animation: se-door-right 0.95s cubic-bezier(0.76, 0, 0.24, 1) 0.32s forwards; }
+.se-entrance[data-state="open"] { animation: se-gone 0s linear 1.3s forwards; }
+@keyframes se-lift { to { opacity: 0; transform: translateY(-14px) scale(0.97); } }
+@keyframes se-door-left { to { transform: translateX(-50%); } }
+@keyframes se-door-right { to { transform: translateX(50%); } }
+@keyframes se-gone { to { visibility: hidden; } }
+/* Failsafe if scripts never run: the page still appears. */
+.se-entrance[data-state="loading"] { animation: se-gone 0s linear 9s forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .se-mark img { animation: none; mask-image: none; }
+  .se-creep { animation: none; transform: scaleX(0.5); }
+  .se-entrance[data-state="open"] .se-center,
+  .se-entrance[data-state="open"] .se-door-left,
+  .se-entrance[data-state="open"] .se-door-right { animation: none; }
+  .se-entrance[data-state="open"] { animation: se-fade 0.25s ease-out forwards; }
+  @keyframes se-fade { to { opacity: 0; visibility: hidden; } }
+}
