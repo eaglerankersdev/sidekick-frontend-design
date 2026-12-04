@@ -180,25 +180,47 @@ export default function FeaturesPage() {
       </section>
 
       {/* 4. Quoting and invoicing */}
-      <section className="section">
-        <div className="container split split--flip">
-          <div data-reveal>
-            <span className="eyebrow">Quoting and invoicing</span>
-            <h2>You control the quote. The CRM creates the invoice.</h2>
-            <p className="lead">
-              A submitted form never sends a price on its own. You build the quote, decide when to send it and, when the work is done,
-              create the invoice in the CRM. Payment runs through your own Stripe account.
-            </p>
-            <div className="btn-row" style={{ marginTop: 24 }}>
-              <FeatureStatusBadge feature="quotes" />
-              <FeatureStatusBadge feature="stripeInvoices" />
+      <section className={`section ${s.billing}`}>
+        <div className="container">
+          <div className={s.billingHead}>
+            <div data-reveal>
+              <span className="eyebrow">Quoting and invoicing</span>
+              <h2>You control the quote. The CRM creates the invoice.</h2>
+            </div>
+            <div data-reveal>
+              <p className="lead">A submitted form never sends a price on its own. You build the quote and decide when to send it.</p>
+              <div className={s.billingBadges}>
+                <FeatureStatusBadge feature="quotes" />
+                <FeatureStatusBadge feature="stripeInvoices" />
+              </div>
             </div>
           </div>
-          <div className={s.quoteStack} data-reveal="scale">
-            <CrmScreen screen="quote" />
-            <div className={s.quoteStackBack}>
-              <CrmScreen screen="invoice" />
-            </div>
+
+          <div className={s.billingGrid}>
+            <figure className={s.quoteCard} data-reveal="scale">
+              <div className={s.shotFrame}>
+                <CrmScreen screen="quote" className={s.shotImg} sizes="(max-width: 960px) 190vw, 1000px" />
+              </div>
+              <figcaption className={s.notch}>
+                <FileText aria-hidden />
+                Quote editor
+              </figcaption>
+            </figure>
+
+            <article className={s.invoiceCol} data-reveal>
+              <div className={s.invoiceCard}>
+                <div className={s.shotFrame}>
+                  <CrmScreen screen="invoice" className={s.shotImg} sizes="(max-width: 960px) 190vw, 640px" />
+                </div>
+              </div>
+              <h3>Invoice from the accepted quote</h3>
+              <p>
+                When the work is done, create the invoice in the CRM. Payment runs through your own Stripe account.
+              </p>
+              <Link href="/features/quotes-proposals" className={s.detailLink}>
+                See quotes and proposals <ArrowRight aria-hidden />
+              </Link>
+            </article>
           </div>
         </div>
       </section>

@@ -40,9 +40,15 @@ export const industryScreen: Record<IndustrySlug, CrmScreenName | null> = {
   painting: "paintJobs",
 };
 
-export function CrmScreen({ screen, preload = false }: { screen: CrmScreenName; preload?: boolean }) {
+export function CrmScreen({ screen, preload = false, className, sizes = "(max-width: 760px) 94vw, 55vw" }: {
+  screen: CrmScreenName;
+  preload?: boolean;
+  /** Replaces the default full-width style, for layouts that crop the screen. */
+  className?: string;
+  sizes?: string;
+}) {
   const [file, width, height, alt] = screens[screen];
   return <Image src={`/images/crm/${file}.webp`} alt={alt} width={width} height={height}
-    sizes="(max-width: 760px) 94vw, 55vw" preload={preload}
-    style={{ display: "block", width: "100%", height: "auto", borderRadius: 12 }} />;
+    sizes={sizes} preload={preload} className={className}
+    style={className ? undefined : { display: "block", width: "100%", height: "auto", borderRadius: 12 }} />;
 }
