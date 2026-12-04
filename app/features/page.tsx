@@ -1,26 +1,8 @@
 import { CrmScreen } from "@/components/marketing/CrmScreen";
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Users,
-  FileText,
-  Briefcase,
-  CalendarDays,
-  Receipt,
-  ShieldCheck,
-  BarChart3,
-  Globe,
-  PenLine,
-  Link2,
-  Layers3,
-  Sparkles,
-  PanelsTopLeft,
-  Smartphone,
-  Plug,
-  Check,
-} from "lucide-react";
-import { PageHero, FeatureGrid, FAQ, CTASection, FeatureStatusBadge } from "@/components/marketing/ui";
+import { ArrowRight, Check } from "lucide-react";
+import { PageHero, FAQ, CTASection } from "@/components/marketing/ui";
 import { Browser } from "@/components/mocks/Mocks";
 import s from "./features.module.css";
 
@@ -31,22 +13,27 @@ export const metadata: Metadata = {
   alternates: { canonical: "/features" },
 };
 
-const modules = [
-  { icon: <Users />, title: "Leads", body: "Every inquiry becomes a record your team can assign, track and act on.", feature: "leads" as const },
-  { icon: <FileText />, title: "Quotes", body: "Build the quote with your price rules and send it when you decide.", feature: "quotes" as const },
-  { icon: <Briefcase />, title: "Jobs", body: "Turn an accepted quote into a job with service-specific stages.", feature: "jobs" as const },
-  { icon: <CalendarDays />, title: "Scheduling", body: "Put the right crew, truck and equipment on the right day.", feature: "scheduling" as const },
-  { icon: <Receipt />, title: "Invoices", body: "Create invoices in the CRM and collect through your Stripe account.", feature: "invoices" as const },
-  { icon: <ShieldCheck />, title: "Employees & roles", body: "Custom roles with assigned, team or all access.", feature: "rbac" as const },
-  { icon: <BarChart3 />, title: "Reporting", body: "Authorized reporting across leads, jobs and payments.", feature: "reporting" as const },
+/* The five modules in the order work moves through them. */
+const flow = [
+  { title: "Leads", body: "Every inquiry becomes a record your team can assign, track and act on." },
+  { title: "Quotes", body: "Build the quote with your price rules and send it when you decide." },
+  { title: "Jobs", body: "Turn an accepted quote into a job with service-specific stages." },
+  { title: "Scheduling", body: "Put the right crew, truck and equipment on the right day." },
+  { title: "Invoices", body: "Create invoices in the CRM and collect through your Stripe account." },
+];
+
+/* The two modules that sit across every step. */
+const across = [
+  { title: "Employees & roles", body: "Custom roles with assigned, team or all access." },
+  { title: "Reporting", body: "Authorized reporting across leads, jobs and payments." },
 ];
 
 const more = [
-  { icon: <Sparkles />, title: "AI & MCP", body: "Suggestions you review, accept or ignore.", feature: "aiSuggestions" as const, href: "/features/ai-mcp" },
-  { icon: <PenLine />, title: "Proposal editor", body: "Branded, editable proposals with signing links.", feature: "proposalEditor" as const, href: "/features/quotes-proposals" },
-  { icon: <PanelsTopLeft />, title: "Website builder", body: "A guided site with a connected quote form.", feature: "websiteBuilder" as const, href: "/features/website-builder" },
-  { icon: <Smartphone />, title: "Mobile app", body: "Same records, in the field.", feature: "mobileApp" as const, href: "/features/mobile-app" },
-  { icon: <Plug />, title: "Integrations", body: "Your Stripe, your email sender and approved lead sources.", feature: "emailSender" as const, href: "/integrations" },
+  { title: "AI & MCP", body: "Suggestions you review, accept or ignore.", href: "/features/ai-mcp" },
+  { title: "Proposal editor", body: "Branded, editable proposals with signing links.", href: "/features/quotes-proposals" },
+  { title: "Website builder", body: "A guided site with a connected quote form.", href: "/features/website-builder" },
+  { title: "Mobile app", body: "Same records, in the field.", href: "/features/mobile-app" },
+  { title: "Integrations", body: "Your Stripe, your email sender and approved lead sources.", href: "/integrations" },
 ];
 
 const faqs = [
@@ -96,7 +83,22 @@ export default function FeaturesPage() {
             <h2>Seven modules. One record of the work.</h2>
             <p>Each module does one job well and hands the next one what it needs.</p>
           </div>
-          <FeatureGrid items={modules} columns={4} />
+          <ol role="list" className={s.flow} data-reveal-stagger>
+            {flow.map((m) => (
+              <li key={m.title}>
+                <h3>{m.title}</h3>
+                <p>{m.body}</p>
+              </li>
+            ))}
+          </ol>
+          <div className={s.across} data-reveal>
+            {across.map((m) => (
+              <div key={m.title}>
+                <h3>{m.title}</h3>
+                <p>{m.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -152,29 +154,28 @@ export default function FeaturesPage() {
             </p>
           </div>
           <div className={s.workspaces} data-reveal-stagger>
-            {[
-              ["Basic", 1],
-              ["Middle plan", 2],
-              ["Highest plan", 3],
-            ].map(([name, n]) => (
-              <div key={name as string} className={`card ${s.wsCard}`}>
-                <span className={s.wsNum}>{n}</span>
+            {(
+              [
+                ["Basic", 1],
+                ["Middle plan", 2],
+                ["Highest plan", 3],
+              ] as const
+            ).map(([name, n]) => (
+              <div key={name} className={s.wsCard}>
+                <p className={s.wsPlan}>{name}</p>
                 <h3>
-                  {n} workspace{(n as number) > 1 ? "s" : ""}
+                  {n} workspace{n > 1 ? "s" : ""}
                 </h3>
-                <p>{name}</p>
-                <div className={s.wsRow} aria-hidden>
-                  {Array.from({ length: n as number }).map((_, i) => (
-                    <span key={i}>
-                      <Layers3 />
-                    </span>
+                <div className={s.wsSlots} role="img" aria-label={`${n} of 3 workspaces`}>
+                  {[1, 2, 3].map((i) => (
+                    <span key={i} data-on={i <= n || undefined} />
                   ))}
                 </div>
               </div>
             ))}
           </div>
           <p className={s.shared} data-reveal>
-            <ShieldCheck aria-hidden /> Shared across every workspace: employees, roles, trucks, equipment and reporting.
+            Shared across every workspace: employees, roles, trucks, equipment and reporting.
           </p>
         </div>
       </section>
@@ -189,29 +190,18 @@ export default function FeaturesPage() {
             </div>
             <div data-reveal>
               <p className="lead">A submitted form never sends a price on its own. You build the quote and decide when to send it.</p>
-              <div className={s.billingBadges}>
-                <FeatureStatusBadge feature="quotes" />
-                <FeatureStatusBadge feature="stripeInvoices" />
-              </div>
             </div>
           </div>
 
           <div className={s.billingGrid}>
             <figure className={s.quoteCard} data-reveal="scale">
-              <div className={s.shotFrame}>
-                <CrmScreen screen="quote" className={s.shotImg} sizes="(max-width: 960px) 190vw, 1000px" />
-              </div>
-              <figcaption className={s.notch}>
-                <FileText aria-hidden />
-                Quote editor
-              </figcaption>
+              <CrmScreen screen="quote" className={s.shot} sizes="(max-width: 960px) 92vw, 760px" />
+              <figcaption className={s.notch}>Quote editor</figcaption>
             </figure>
 
             <article className={s.invoiceCol} data-reveal>
               <div className={s.invoiceCard}>
-                <div className={s.shotFrame}>
-                  <CrmScreen screen="invoice" className={s.shotImg} sizes="(max-width: 960px) 190vw, 640px" />
-                </div>
+                <CrmScreen screen="invoice" className={s.shot} sizes="(max-width: 960px) 92vw, 460px" />
               </div>
               <h3>Invoice from the accepted quote</h3>
               <p>
@@ -260,7 +250,17 @@ export default function FeaturesPage() {
             <span className="eyebrow">More capabilities</span>
             <h2>Growing with the platform.</h2>
           </div>
-          <FeatureGrid items={more} columns={3} />
+          <ul role="list" className={s.more} data-reveal-stagger>
+            {more.map((m) => (
+              <li key={m.title}>
+                <Link href={m.href} className={s.moreRow}>
+                  <h3>{m.title}</h3>
+                  <p>{m.body}</p>
+                  <ArrowRight aria-hidden className={s.moreArrow} />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -274,10 +274,6 @@ export default function FeaturesPage() {
         primary={{ label: "Book a Demo", href: "/contact" }}
         secondary={{ label: "Explore Industries", href: "/industries" }}
       />
-      <span hidden>
-        <Globe />
-        <Link2 />
-      </span>
     </>
   );
 }
