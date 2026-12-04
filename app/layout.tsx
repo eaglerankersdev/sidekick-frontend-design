@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     siteName: "SideKick CRM",
     images: [{ url: "/brand/sidekick-crm-logo.png", width: 2048, height: 778, alt: "SideKick CRM" }],
   },
-  icons: { icon: "/brand/favicon.svg" },
+  icons: { icon: "/favicon.ico", apple: "/brand/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {
