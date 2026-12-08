@@ -6,7 +6,7 @@ import s from "./Testimonials.module.css";
 
 export type Testimonial = { id: string; quote: string; name: string; role: string; company: string; portrait?: string };
 
-export function Testimonials({ items, preview = false }: { items: Testimonial[]; preview?: boolean }) {
+export function Testimonials({ items, heading, preview = false }: { items: Testimonial[]; heading: { title?: string | null; note?: string | null }; preview?: boolean }) {
   const [selected, setSelected] = useState(0);
   const [groupSize, setGroupSize] = useState(3);
   const [pageHidden, setPageHidden] = useState(false);
@@ -53,8 +53,8 @@ export function Testimonials({ items, preview = false }: { items: Testimonial[];
   return <section className={`section ${s.section}`} aria-labelledby={`${id}-title`} data-testimonials ref={root} onFocusCapture={event => setKeyboardFocused(event.target.matches(":focus-visible"))} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setKeyboardFocused(false); }}>
     <div className={`container ${s.layout}`}>
       <div className={s.heading}>
-        <h2 id={`${id}-title`}>In their own words.</h2>
-        {preview && <p className={s.notice}>Demo testimonials · fictional people and illustrative quotes, not customer endorsements.</p>}
+        <h2 id={`${id}-title`}>{heading.title}</h2>
+        {preview && heading.note && <p className={s.notice}>{heading.note}</p>}
       </div>
       <div className={s.stage} onTouchStart={event => { const point = event.touches[0]; touch.current = { x: point.clientX, y: point.clientY }; }} onTouchCancel={() => { touch.current = null; }} onTouchEnd={event => {
         if (!touch.current) return;

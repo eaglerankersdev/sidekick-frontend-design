@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check, X } from "lucide-react";
-import { PageHero, FAQ, CTASection, FeatureStatusBadge } from "@/components/marketing/ui";
+import { PageHero, FAQ, CTASection, FeatureStatusBadge, ctaProps } from "@/components/marketing/ui";
 import { BrandLogo, type Brand } from "@/components/marketing/BrandLogo";
+import { getPage } from "@/lib/cms";
+import { content, faqItems, type Section } from "@/lib/cms-section";
+import { pageMetadata } from "@/lib/seo";
 import s from "./mcp.module.css";
 
-export const metadata: Metadata = {
-  title: "Connect an AI App to SideKick CRM | MCP Connection Guide",
-  description:
-    "How to connect Claude, ChatGPT, Claude Code or Cursor to your SideKick CRM over MCP, what the app can and can’t do, and how to disconnect it.",
-  alternates: { canonical: "/integrations/mcp" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata((await getPage("mcpGuide")).meta, "/integrations/mcp");
+}
 
 // The public half of P4-AI09: a guide only. The address, the connection list and Disconnect live in the CRM
 // (Settings → AI connections); the steps below match that screen word for word.
 const ADDRESS = "https://<your CRM address>/api/mcp";
 
+/** Short labels for the on-page contents; the full headings are edited in the CMS. */
 const toc = [
   { id: "before", label: "Before you start" },
   { id: "connect", label: "Connect your app" },
@@ -64,49 +65,22 @@ const apps: { name: string; brand: Brand; steps: { text: string; code?: string }
   },
 ];
 
-const can = [
-  "Read leads, quotes, jobs and the calendar you can already see, in the workspaces you ticked",
-  "Prepare changes, only if you allowed it. Each one waits for your approval in SideKick",
-];
-const cannot = [
-  "See or store your SideKick password",
-  "Reach another business, or a workspace you didn’t tick",
-  "Do anything your own role in SideKick doesn’t allow",
-  "Send, charge or refund money on its own",
-  "Query the database directly",
-];
+/** Shows `/api/mcp` in the editor's text as inline code, as it was coded. */
+function withCode(text: string) {
+  const parts = text.split("/api/mcp");
+  return parts.flatMap((p, i) => (i === 0 ? [p] : [<code key={i}>/api/mcp</code>, p]));
+}
 
-const faqs = [
-  {
-    q: "Is this available on my account?",
-    a: "You’ll find the address and this guide in your CRM under Settings, then AI connections.",
-  },
-  {
-    q: "Which AI apps can connect?",
-    a: "Any app that can add a remote MCP server and sign in with OAuth. Claude, ChatGPT, Claude Code and Cursor are covered step by step above. Menu names in those apps change between versions, so look for the nearest match.",
-  },
-  {
-    q: "Can everyone on my team connect their own app?",
-    a: "Yes. Each person connects with their own SideKick sign-in, and their app only sees what their role and workspace access allow. Nobody can connect an app on someone else’s behalf.",
-  },
-  {
-    q: "The app says it can’t connect. What should I check?",
-    a: "Copy the address again from Settings, then AI connections, and make sure it ends in /api/mcp. Sign in with the account you use for that CRM. If your business doesn’t appear, or appears greyed out, its plan has ended or your access is paused.",
-  },
-  {
-    q: "Why do I have to connect again?",
-    a: "A connection ends when you disconnect it, when the business’s plan ends, or when you leave the business. After the plan is renewed, connect again from your AI app and choose your workspaces once more.",
-  },
-];
-
-export default function McpGuidePage() {
+export default async function McpGuidePage() {
+  const c = content(await getPage("mcpGuide"), "mcpGuide");
+  const { hero, before, connect, choose, can, cannot, lasts, disconnect, cta } = c as unknown as Record<string, Section>;
   return (
     <>
       <PageHero
         breadcrumbs={[{ label: "Integrations", href: "/integrations" }, { label: "MCP connection guide" }]}
-        eyebrow="MCP connection guide"
-        title="Connect your AI app to SideKick."
-        intro="Add one address to Claude, ChatGPT, Claude Code or Cursor, sign in on your own SideKick page and choose what the app can use. Your permissions still decide everything."
+        eyebrow={hero.eyebrow ?? undefined}
+        title={hero.title ?? ""}
+        intro={hero.body ?? ""}
       />
 
       <section className="section section--white" style={{ paddingTop: 40 }}>
@@ -125,28 +99,20 @@ export default function McpGuidePage() {
 
           <div className={s.body}>
             <section id="before" className={s.block} aria-labelledby="before-h">
-              <h2 id="before-h">Before you start</h2>
+              <h2 id="before-h">{before.title}</h2>
               <ul role="list" className={s.needs}>
-                <li>
-                  <b>A SideKick sign-in</b>
-                  <span>For a business whose plan is active, with at least one workspace you can open.</span>
-                </li>
-                <li>
-                  <b>Your address</b>
-                  <span>
-                    In your CRM, open Settings, then AI connections, and copy it. It ends in <code>/api/mcp</code>.
-                  </span>
-                </li>
-                <li>
-                  <b>An AI app</b>
-                  <span>One that can add a remote MCP server and sign in with OAuth.</span>
-                </li>
+                {before.items?.map((it) => (
+                  <li key={it.title}>
+                    <b>{it.title}</b>
+                    <span>{withCode(it.body ?? "")}</span>
+                  </li>
+                ))}
               </ul>
             </section>
 
             <section id="connect" className={s.block} aria-labelledby="connect-h">
-              <h2 id="connect-h">Connect your app</h2>
-              <p className={s.lead}>Replace the address below with the one from your Settings. Every app ends on the same SideKick page.</p>
+              <h2 id="connect-h">{connect.title}</h2>
+              <p className={s.lead}>{connect.body}</p>
               <div className={s.apps}>
                 {apps.map((app) => (
                   <article key={app.name} className={s.app} id={`app-${app.name.toLowerCase().replace(/\s+/g, "-")}`}>
@@ -168,88 +134,71 @@ export default function McpGuidePage() {
             </section>
 
             <section id="choose" className={s.block} aria-labelledby="choose-h">
-              <h2 id="choose-h">What you choose when you connect</h2>
-              <p className={s.lead}>The app sends you to your own SideKick sign-in. It never sees your password. Then you choose:</p>
+              <h2 id="choose-h">{choose.title}</h2>
+              <p className={s.lead}>{choose.body}</p>
               <dl className={s.choices}>
-                <div>
-                  <dt>One business</dt>
-                  <dd>If you belong to more than one, pick the one this app is for. Connect again to add another.</dd>
-                </div>
-                <div>
-                  <dt>Workspaces</dt>
-                  <dd>Only the ones you tick. Nothing is ticked for you unless you have a single workspace.</dd>
-                </div>
-                <div>
-                  <dt>Read, or read and prepare changes</dt>
-                  <dd>Reading is on. Preparing changes is off until you turn it on.</dd>
-                </div>
+                {choose.items?.map((it) => (
+                  <div key={it.title}>
+                    <dt>{it.title}</dt>
+                    <dd>{it.body}</dd>
+                  </div>
+                ))}
               </dl>
             </section>
 
             <section id="limits" className={s.block} aria-labelledby="limits-h">
-              <h2 id="limits-h">What a connected app can and can’t do</h2>
+              <h2 id="limits-h">{can.title}</h2>
               <div className={s.limits}>
                 <div>
                   <h3>It can</h3>
                   <ul role="list">
-                    {can.map((t) => (
-                      <li key={t}>
+                    {can.items?.map((t) => (
+                      <li key={t.title}>
                         <Check aria-hidden className={s.yes} />
-                        {t}
+                        {t.title}
                       </li>
                     ))}
                   </ul>
                 </div>
                 <div>
-                  <h3>It can’t</h3>
+                  <h3>{cannot.title}</h3>
                   <ul role="list">
-                    {cannot.map((t) => (
-                      <li key={t}>
+                    {cannot.items?.map((t) => (
+                      <li key={t.title}>
                         <X aria-hidden className={s.no} />
-                        {t}
+                        {t.title}
                       </li>
                     ))}
                   </ul>
                 </div>
               </div>
-              <p className={s.note}>SideKick checks your access on every request, not only when you connect. If your role changes, the app’s reach changes with it.</p>
+              <p className={s.note}>{can.note}</p>
             </section>
 
             <section id="lasts" className={s.block} aria-labelledby="lasts-h">
-              <h2 id="lasts-h">How long it stays connected</h2>
-              <p>
-                For as long as the business’s plan is active. The app renews its access on its own, so you won’t be asked to sign in every day. The
-                connection ends when:
-              </p>
+              <h2 id="lasts-h">{lasts.title}</h2>
+              <p>{lasts.body}</p>
               <ul role="list" className={s.ends}>
-                <li>You disconnect it</li>
-                <li>The business’s plan ends. Connect again once it’s renewed</li>
-                <li>You leave the business, or your access is removed</li>
+                {lasts.items?.map((it) => <li key={it.title}>{it.title}</li>)}
               </ul>
             </section>
 
             <section id="disconnect" className={s.block} aria-labelledby="disconnect-h">
-              <h2 id="disconnect-h">Disconnect an app</h2>
-              <p>
-                In your CRM, open Settings, then AI connections. Each app you connected is listed with the business, workspaces and permissions
-                you gave it. Select Disconnect and confirm. The app loses access straight away, even if it is in the middle of a task.
-              </p>
-              <Link href="/integrations#mcp" className="text-link">
-                See how a connection looks <ArrowRight aria-hidden />
-              </Link>
+              <h2 id="disconnect-h">{disconnect.title}</h2>
+              <p>{disconnect.body}</p>
+              {disconnect.ctas?.[0] && (
+                <Link href={disconnect.ctas[0].href} className="text-link">
+                  {disconnect.ctas[0].label} <ArrowRight aria-hidden />
+                </Link>
+              )}
             </section>
           </div>
         </div>
       </section>
 
-      <FAQ items={faqs} title="Questions about MCP connections" />
+      <FAQ items={faqItems(c.faqs)} title={c.faqTitle ?? undefined} />
 
-      <CTASection
-        title="Want to see it with your own CRM?"
-        body="We’ll walk through connecting an AI app during your demo and tell you plainly when it opens for your account."
-        primary={{ label: "Book a Demo", href: "/contact" }}
-        secondary={{ label: "All integrations", href: "/integrations" }}
-      />
+      <CTASection {...ctaProps(cta)} />
     </>
   );
 }

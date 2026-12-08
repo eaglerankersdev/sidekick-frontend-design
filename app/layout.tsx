@@ -8,8 +8,12 @@ import { FocusModality } from "@/lib/focus-modality";
 import { SideKickPet } from "@/components/marketing/SideKickPet";
 import { Assistant } from "@/components/marketing/Assistant";
 import { SiteEntrance } from "@/components/marketing/SiteEntrance";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sidekickcrm.example";
+import { PreviewBar } from "@/components/marketing/PreviewBar";
+import { LivePreviewRefresh } from "@/components/marketing/LivePreviewRefresh";
+import { getNavigation } from "@/lib/cms";
+import { SITE_URL } from "@/lib/seo";
+import { draftMode } from "next/headers";
+import type { NavLink } from "@/content/navigation";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -33,7 +37,18 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+const links = (items?: { label?: string | null; href?: string | null; description?: string | null; icon?: string | null }[] | null): NavLink[] =>
+  (items ?? []).filter((l) => l.label && l.href).map((l) => ({ label: l.label!, href: l.href!, description: l.description ?? undefined, icon: l.icon ?? undefined }));
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const [nav, preview] = await Promise.all([getNavigation(), draftMode()]);
+  const headerNav = {
+    product: links(nav.product),
+    industries: links(nav.industries),
+    solutions: links(nav.solutions),
+    main: links(nav.main),
+    cta: nav.headerCta?.[0] ?? { label: "Book a Demo", href: "/contact" },
+  };
   return (
     <html lang="en" style={{ ["--font-sans" as string]: "'Quicksand Variable'" }}>
       <body>
@@ -41,7 +56,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Header />
+        {preview.isEnabled && <PreviewBar />}
+        {preview.isEnabled && process.env.CMS_URL && <LivePreviewRefresh cmsUrl={process.env.CMS_URL} />}
+        <Header nav={headerNav} />
         <main id="main">{children}</main>
         <Footer />
         <FocusModality />

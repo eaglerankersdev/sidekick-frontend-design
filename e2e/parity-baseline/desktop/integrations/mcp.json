@@ -1,0 +1,42 @@
+{
+  "title": "Connect an AI App to SideKick CRM | MCP Connection Guide",
+  "description": "How to connect Claude, ChatGPT, Claude Code or Cursor to your SideKick CRM over MCP, what the app can and can’t do, and how to disconnect it.",
+  "robots": null,
+  "canonicalPath": "/integrations/mcp",
+  "ogTitle": "Connect an AI App to SideKick CRM | MCP Connection Guide",
+  "h1": [
+    "Connect your AI app to SideKick."
+  ],
+  "headings": [
+    "Before you start",
+    "Connect your app",
+    "Claude",
+    "ChatGPT",
+    "Claude Code",
+    "Cursor",
+    "What you choose when you connect",
+    "What a connected app can and can’t do",
+    "It can",
+    "It can’t",
+    "How long it stays connected",
+    "Disconnect an app",
+    "Questions about MCP connections",
+    "Want to see it with your own CRM?"
+  ],
+  "links": [
+    "/",
+    "/integrations",
+    "#before",
+    "#connect",
+    "#choose",
+    "#limits",
+    "#lasts",
+    "#disconnect",
+    "/integrations#mcp",
+    "/contact",
+    "/integrations"
+  ],
+  "main": "Home Integrations MCP connection guide MCP connection guide Connect your AI app to SideKick. Add one address to Claude, ChatGPT, Claude Code or Cursor, sign in on your own SideKick page and choose what the app can use. Your permissions still decide everything. On this page Before you start Connect your app What you choose What it can and can’t do How long it lasts Disconnect Before you start A SideKick sign-in For a business whose plan is active, with at least one workspace you can open. Your address In your CRM, open Settings, then AI connections, and copy it. It ends in /api/mcp. An AI app One that can add a remote MCP server and sign in with OAuth. Connect your app Replace the address below with the one from your Settings. Every app ends on the same SideKick page. Claude In Claude, open Settings, then Connectors, and add a custom connector. Name it SideKick and paste your address: https://<your CRM address>/api/mcp Select Connect. Sign in on your SideKick page when asked, choose a business and workspaces, then select Connect. ChatGPT In ChatGPT, open Settings, then Apps & Connectors. Under Advanced, turn on developer mode and create a connector. Paste your address and choose OAuth sign-in: https://<your CRM address>/api/mcp Sign in on your SideKick page when asked, choose a business and workspaces, then select Connect. Claude Code In your terminal, add SideKick as a server: claude mcp add --transport http sidekick https://<your CRM address>/api/mcp Start Claude Code, type /mcp, choose sidekick and select Authenticate. Sign in on your SideKick page in the browser that opens, choose a business and workspaces, then select Connect. Cursor In Cursor, open Settings, then MCP, and add a new MCP server. Add this to your MCP settings: { \"mcpServers\": { \"sidekick\": { \"url\": \"https://<your CRM address>/api/mcp\" } } } Select Login next to SideKick. Sign in on your SideKick page, choose a business and workspaces, then select Connect. What you choose when you connect The app sends you to your own SideKick sign-in. It never sees your password. Then you choose: One business If you belong to more than one, pick the one this app is for. Connect again to add another. Workspaces Only the ones you tick. Nothing is ticked for you unless you have a single workspace. Read, or read and prepare changes Reading is on. Preparing changes is off until you turn it on. What a connected app can and can’t do It can Read leads, quotes, jobs and the calendar you can already see, in the workspaces you ticked Prepare changes, only if you allowed it. Each one waits for your approval in SideKick It can’t See or store your SideKick password Reach another business, or a workspace you didn’t tick Do anything your own role in SideKick doesn’t allow Send, charge or refund money on its own Query the database directly SideKick checks your access on every request, not only when you connect. If your role changes, the app’s reach changes with it. How long it stays connected For as long as the business’s plan is active. The app renews its access on its own, so you won’t be asked to sign in every day. The connection ends when: You disconnect it The business’s plan ends. Connect again once it’s renewed You leave the business, or your access is removed Disconnect an app In your CRM, open Settings, then AI connections. Each app you connected is listed with the business, workspaces and permissions you gave it. Select Disconnect and confirm. The app loses access straight away, even if it is in the middle of a task. See how a connection looks FAQ Questions about MCP connections Is this available on my account? Which AI apps can connect? Can everyone on my team connect their own app? The app says it can’t connect. What should I check? Why do I have to connect again? Want to see it with your own CRM? We’ll walk through connecting an AI app during your demo and tell you plainly when it opens for your account. Book a Demo All integrations",
+  "header": "Product Industries Solutions Pricing Referrals Book a Demo",
+  "footer": "One connected workflow for service businesses, from the first request to the paid invoice. Built for the people who get things done. A little less admin. A lot more SideKick. Let’s talk about your business PRODUCT All Features AI & MCP Website Builder Quotes & Proposals Jobs & Scheduling Mobile App Integrations INDUSTRIES All Industries Pressure Washing Concrete Sealing Junk Removal Towing Services Painting WHITE-LABEL White-Label CRM Discuss a partnership COMPANY About SideKick Pricing Contact / Book a Demo REFERRALS Refer a business Ask about referrals LEGAL Privacy Policy Terms of Service Cookie Policy © 2026 SideKick CRM. All rights reserved. Your tools. One connected workflow."
+}

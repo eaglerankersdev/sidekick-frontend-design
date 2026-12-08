@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sidekickcrm.example";
+import { SITE_URL } from "@/lib/seo";
 
 // Legal placeholders are excluded until approved copy is published.
 const routes = [

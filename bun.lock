@@ -6,6 +6,7 @@
       "name": "sidekick-public-web",
       "dependencies": {
         "@fontsource-variable/quicksand": "^5.3.0",
+        "@payloadcms/live-preview-react": "3.95.0",
         "gsap": "^3.15.0",
         "lucide-react": "^1.56.0",
         "next": "^16.4.5",
@@ -125,6 +126,10 @@
     "@next/swc-win32-x64-msvc": ["@next/swc-win32-x64-msvc@16.4.5", "", { "os": "win32", "cpu": "x64" }, "sha512-qNZj66pYXnaWLiF9R9GUbfBdrCv7kC6TaZfIwB2KH5WPc/8pEM3nVOj8hpQhWJU8S94rlH5MPDcX15+RrgUhiw=="],
 
     "@oxc-project/types": ["@oxc-project/types@0.156.0", "", {}, "sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw=="],
+
+    "@payloadcms/live-preview": ["@payloadcms/live-preview@3.95.0", "", {}, "sha512-+pbWwDMwrAuAN4meE+RTngEhVjoV9ZB6UqsQlZwPc5SQ1x/XrYu8PWfDRcNR7Tl4fYyaSxToaqTDkSOiFLuzgg=="],
+
+    "@payloadcms/live-preview-react": ["@payloadcms/live-preview-react@3.95.0", "", { "dependencies": { "@payloadcms/live-preview": "3.95.0" }, "peerDependencies": { "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ~19.0.9 || ~19.1.10 || ~19.2.9 || ^19.3.1", "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ~19.0.9 || ~19.1.10 || ~19.2.9 || ^19.3.1" } }, "sha512-XQrh3O35UQLy1h05m6XWgyaKnY7UFqJU6alYZhniuyFRZZWekIbWC/Vt+01GM2vrdGlclsMMGFvogdCv7/ZnvA=="],
 
     "@playwright/test": ["@playwright/test@1.65.1", "", { "dependencies": { "playwright": "1.65.1" }, "bin": { "playwright": "cli.js" } }, "sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw=="],
 

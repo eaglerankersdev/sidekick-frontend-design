@@ -2,93 +2,51 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Gift, ShieldCheck, ThumbsUp, Users } from "lucide-react";
-import { PageHero, FAQ, CTASection } from "@/components/marketing/ui";
+import { getPage } from "@/lib/cms";
+import { content, faqItems, type Section } from "@/lib/cms-section";
+import { pageMetadata } from "@/lib/seo";
+import { PageHero, FAQ, CTASection, ctaProps } from "@/components/marketing/ui";
 
-export const metadata: Metadata = {
-  title: "Customer Referrals | SideKick CRM",
-  description:
-    "Already using SideKick CRM to run your service business? Introduce another service business and earn rewards for eligible referrals.",
-  alternates: { canonical: "/referrals" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata((await getPage("referrals")).meta, "/referrals");
+}
 
-const ASK = "/contact?topic=referral";
-
-const benefits = [
-  { icon: ThumbsUp, title: "Share what works", body: "Recommend the CRM you already use to manage your service business." },
-  { icon: Gift, title: "Get rewarded", body: "Earn rewards for eligible referrals under the referral program terms." },
-  { icon: Users, title: "Support your network", body: "Help other service businesses discover a more connected way to manage their work." },
+/** Icons and illustrations stay in the order editors list the benefits and steps. */
+const benefitIcons = [ThumbsUp, Gift, Users];
+const stepArt = [
+  { img: "02-customer-profile", w: 184 },
+  { img: "03-share-referral", w: 182 },
+  { img: "04-earn-rewards", w: 164 },
 ];
 
-const steps = [
-  {
-    img: "02-customer-profile",
-    w: 184,
-    title: "Be a SideKick customer",
-    body: "The referral program is exclusively for service-provider businesses that already use SideKick CRM.",
-  },
-  {
-    img: "03-share-referral",
-    w: 182,
-    title: "Recommend SideKick",
-    body: "Know another service business that could benefit from SideKick? Introduce them to our CRM through the approved referral process.",
-  },
-  {
-    img: "04-earn-rewards",
-    w: 164,
-    title: "Earn eligible rewards",
-    body: "When your referral meets the program requirements, you can earn a reward. Qualification criteria and reward details are governed by the referral program terms.",
-  },
-];
-
-const faqs = [
-  {
-    q: "Who can participate?",
-    a: "Existing SideKick CRM service-provider business customers. The referral program is not open to the general public or independent affiliates.",
-  },
-  {
-    q: "Do I need to be a SideKick CRM customer?",
-    a: "Yes. You must already be a service-provider business customer to participate. Simply visiting this page or signing up as a referrer does not qualify you.",
-  },
-  {
-    q: "How do I refer another business?",
-    a: "Contact us about customer referrals. The approved referral submission process will be made available when the program is launched.",
-  },
-  {
-    q: "How much can I earn?",
-    a: "Reward amounts and qualifying referral requirements have not yet been finalized. They will be communicated in the official program terms before participation opens.",
-  },
-  {
-    q: "When are rewards paid?",
-    a: "Payout timing, verification requirements and any applicable conditions will be specified in the official referral program terms.",
-  },
-  {
-    q: "Is this the same as the white-label partner program?",
-    a: "No. Customer referrals reward eligible introductions from existing service-provider customers. White-label partnerships are a separate offering.",
-  },
-];
-
-export default function ReferralsPage() {
+export default async function ReferralsPage() {
+  const c = content(await getPage("referrals"), "referrals");
+  const { hero, benefits: benefitCopy, steps: stepCopy, cta } = c as unknown as Record<string, Section>;
+  const [primary, secondary] = hero.ctas ?? [];
+  const benefits = (benefitCopy.items ?? []).map((b, i) => ({ icon: benefitIcons[i] ?? Gift, title: b.title, body: b.body }));
+  const steps = (stepCopy.items ?? []).map((st, i) => ({ ...stepArt[i % stepArt.length], title: st.title, body: st.body }));
   return (
     <>
       <PageHero
-        eyebrow="Exclusive to SideKick CRM customers"
-        title="Refer businesses."
-        accent="Earn rewards."
-        intro="Already using SideKick CRM to run your service business? Introduce another service business to the CRM you know and trust, and earn rewards for eligible referrals."
+        eyebrow={hero.eyebrow ?? undefined}
+        title={hero.title ?? ""}
+        accent={hero.accent ?? undefined}
+        intro={hero.body ?? ""}
         actions={
           <>
-            <Link href={ASK} className="btn btn--primary">
-              Ask about referrals <ArrowRight aria-hidden />
-            </Link>
-            <Link href="#how-it-works" className="btn btn--ghost">
-              See how it works
-            </Link>
+            {primary && (
+              <Link href={primary.href} className="btn btn--primary">
+                {primary.label} <ArrowRight aria-hidden />
+              </Link>
+            )}
+            {secondary && (
+              <Link href={secondary.href} className="btn btn--ghost">
+                {secondary.label}
+              </Link>
+            )}
             <p className="m-0 flex basis-full items-start gap-2 pt-2 text-[0.95rem] text-muted">
               <ShieldCheck aria-hidden className="mt-0.5 size-[18px] shrink-0 text-cobalt" />
-              <span>
-                Available exclusively to service-provider businesses that are existing SideKick CRM customers. Referral rewards are subject to
-                the program terms.
-              </span>
+              <span>{hero.note}</span>
             </p>
           </>
         }
@@ -128,8 +86,8 @@ export default function ReferralsPage() {
       <section id="how-it-works" className="section scroll-mt-[calc(var(--header-h)+24px)]" aria-labelledby="how-heading">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">How it works</span>
-            <h2 id="how-heading">Three steps from customer to referral.</h2>
+            <span className="eyebrow">{stepCopy.eyebrow}</span>
+            <h2 id="how-heading">{stepCopy.title}</h2>
           </div>
           <ol role="list" className="grid gap-6 md:grid-cols-3" data-reveal-stagger>
             {steps.map((st) => (
@@ -145,13 +103,9 @@ export default function ReferralsPage() {
         </div>
       </section>
 
-      <FAQ items={faqs} />
+      <FAQ items={faqItems(c.faqs)} title={c.faqTitle ?? undefined} />
 
-      <CTASection
-        title="Good connections. Great opportunities."
-        body="Already a SideKick customer? Help another service business discover the CRM you use every day."
-        primary={{ label: "Ask about referrals", href: ASK }}
-      />
+      <CTASection {...ctaProps(cta)} />
     </>
   );
 }

@@ -1,44 +1,48 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { industries, industryBySlug, type IndustrySlug } from "@/content/industries";
-import { PageHero, SectionList, CTASection } from "./ui";
+import type { Industry } from "@/lib/cms-types";
+import { mediaUrl } from "@/lib/media";
+import { PageHero, SectionList, CTASection, FAQ } from "./ui";
 import { NavIcon } from "./NavIcon";
 import { Browser, PreviewLabel } from "@/components/mocks/Mocks";
 import Image from "next/image";
-import { CrmScreen, industryScreen, type CrmScreenName } from "./CrmScreen";
+import { CrmScreen, type CrmScreenName } from "./CrmScreen";
 import s from "./IndustryPage.module.css";
 
-/** Second real screen per industry for the "how it works" aside, from the same workspace as the hero. */
-const asideScreen: Partial<Record<IndustrySlug, CrmScreenName>> = {
-  "pressure-washing": "dashboard",
-  "concrete-sealing": "concrete",
-  "junk-removal": "junkSchedule",
-  towing: "towJobs",
-  painting: "paintSchedule",
-};
-
-function HeroVisual({ slug }: { slug: IndustrySlug }) {
-  const screen = industryScreen[slug];
+function HeroVisual({ ind }: { ind: Industry }) {
+  const screen = ind.heroScreen as CrmScreenName | null | undefined;
   if (!screen) {
-    return <Image src={`/images/industries/${slug}.svg`} alt="" width={800} height={500} preload sizes="(max-width: 960px) 92vw, 620px" className="block h-auto w-full rounded-[28px]" />;
+    const image = ind.heroImage && typeof ind.heroImage === "object" ? ind.heroImage : null;
+    return (
+      <Image
+        src={mediaUrl(image, "feature") ?? `/images/industries/${ind.slug}.svg`}
+        alt={image?.alt ?? ""}
+        width={image?.width ?? 800}
+        height={image?.height ?? 500}
+        preload
+        sizes="(max-width: 960px) 92vw, 620px"
+        className="block h-auto w-full rounded-[28px]"
+      />
+    );
   }
   return (
-    <Browser url={`crm.sidekickgrp.com/${slug}`}>
+    <Browser url={`crm.sidekickgrp.com/${ind.slug}`}>
       <CrmScreen screen={screen} preload />
     </Browser>
   );
 }
 
-export function IndustryPage({ slug }: { slug: IndustrySlug }) {
-  const ind = industryBySlug(slug);
-  const others = industries.filter((i) => i.slug !== slug);
+export function IndustryPage({ industry: ind, all }: { industry: Industry; all: Industry[] }) {
+  const others = all.filter((i) => i.slug !== ind.slug);
+  const aside = ind.asideScreen as CrmScreenName | null | undefined;
+  const sections = (ind.sections ?? []).map((sec) => ({ title: sec.title, body: sec.body, note: sec.note ?? undefined, bullets: sec.bullets?.length ? sec.bullets.map((b) => b.text) : undefined }));
   return (
     <>
       <PageHero
         breadcrumbs={[{ label: "Industries", href: "/industries" }, { label: ind.name }]}
         eyebrow={`${ind.name} CRM`}
         title={ind.heroTitle}
-        accent={ind.heroAccent}
+        accent={ind.heroAccent ?? undefined}
         intro={ind.intro}
         actions={
           <>
@@ -52,8 +56,8 @@ export function IndustryPage({ slug }: { slug: IndustrySlug }) {
         }
       >
         <div className={s.heroVisual}>
-          {industryScreen[slug] && <PreviewLabel>{`Real screen · ${ind.name} demo workspace`}</PreviewLabel>}
-          <HeroVisual slug={slug} />
+          {ind.heroScreen && <PreviewLabel>{`Real screen · ${ind.name} demo workspace`}</PreviewLabel>}
+          <HeroVisual ind={ind} />
         </div>
       </PageHero>
 
@@ -64,14 +68,14 @@ export function IndustryPage({ slug }: { slug: IndustrySlug }) {
             <h2>The {ind.name.toLowerCase()} workflow, step by step.</h2>
           </div>
           <div className={s.layout}>
-            <SectionList items={ind.sections} />
+            <SectionList items={sections} />
             <aside className={s.aside}>
               <div className={s.asideCard}>
-                {asideScreen[slug] && (
+                {aside && (
                   <>
                     <PreviewLabel>Workspace preview</PreviewLabel>
                     <Browser url={`crm.sidekickgrp.com/${ind.slug}`}>
-                      <CrmScreen screen={asideScreen[slug]!} />
+                      <CrmScreen screen={aside} />
                     </Browser>
                   </>
                 )}
@@ -100,6 +104,8 @@ export function IndustryPage({ slug }: { slug: IndustrySlug }) {
           </div>
         </div>
       </section>
+
+      {!!ind.faqs?.length && <FAQ items={ind.faqs.map(({ q, a }) => ({ q, a }))} title={ind.faqTitle ?? undefined} />}
 
       <CTASection title={`See ${ind.name.toLowerCase()} in SideKick.`} body="A walkthrough of your workflow, with your services in mind." primary={{ label: ind.cta, href: "/contact" }} />
     </>

@@ -10,3 +10,6 @@ next-env.d.ts
 .DS_Store
 test-results
 playwright-report
+
+# Same-machine visual baselines (PARITY_VISUAL=1)
+e2e/parity.spec.ts-snapshots/

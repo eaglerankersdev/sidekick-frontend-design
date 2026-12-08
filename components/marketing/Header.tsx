@@ -5,19 +5,22 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ArrowRight, Network } from "lucide-react";
-import { productNav, industryNav, mainNav, solutionNav, LOGIN_URL, type NavLink } from "@/content/navigation";
+import { LOGIN_URL, type NavLink } from "@/content/navigation";
 import { NavIcon } from "./NavIcon";
 import { HomeLink } from "./HomeLink";
 import s from "./Header.module.css";
 
-const menus = [
-  { key: "product", label: "Product", items: productNav },
-  { key: "industries", label: "Industries", items: industryNav },
-  { key: "solutions", label: "Solutions", items: solutionNav },
-] as const;
-type MenuKey = (typeof menus)[number]["key"];
+type MenuKey = "product" | "industries" | "solutions";
+export type HeaderNav = { product: NavLink[]; industries: NavLink[]; solutions: NavLink[]; main: NavLink[]; cta: { label: string; href: string } };
 
-export function Header() {
+/** Menus come from the CMS (Navigation and Footer). Layout, motion and accessibility stay coded. */
+export function Header({ nav }: { nav: HeaderNav }) {
+  const menus = [
+    { key: "product" as const, label: "Product", items: nav.product },
+    { key: "industries" as const, label: "Industries", items: nav.industries },
+    { key: "solutions" as const, label: "Solutions", items: nav.solutions },
+  ];
+  const mainNav = nav.main;
   const pathname = usePathname();
   const [open, setOpen] = useState<MenuKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -182,7 +185,7 @@ export function Header() {
         </nav>
         <div className={s.actions}>
           {LOGIN_URL && <a href={LOGIN_URL} className={s.login}>Log in</a>}
-          <Link href="/contact" className={`btn btn--primary btn--sm ${s.demo}`}>Book a Demo <ArrowRight aria-hidden /></Link>
+          <Link href={nav.cta.href} className={`btn btn--primary btn--sm ${s.demo}`}>{nav.cta.label} <ArrowRight aria-hidden /></Link>
           <button ref={burger} type="button" className={s.burger} aria-expanded={mobileOpen} aria-controls="mobile-menu" aria-label="Open menu" onClick={() => setMobileOpen(true)}><MenuIcon open={mobileOpen} /></button>
         </div>
       </div>
@@ -200,7 +203,7 @@ export function Header() {
             <div className={s.sheetSecondary}><Link href="/about" onClick={() => setMobileOpen(false)}>About SideKick</Link><Link href="/contact" onClick={() => setMobileOpen(false)}>Contact</Link></div>
             <div className={s.sheetActions}>
               {LOGIN_URL && <a href={LOGIN_URL} className="btn btn--ghost">Log in</a>}
-              <Link href="/contact" onClick={() => setMobileOpen(false)} className="btn btn--primary">Book a Demo<ArrowRight aria-hidden /></Link>
+              <Link href={nav.cta.href} onClick={() => setMobileOpen(false)} className="btn btn--primary">{nav.cta.label}<ArrowRight aria-hidden /></Link>
               <p>Built for the people who get things done.</p>
             </div>
           </nav>
