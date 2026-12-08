@@ -19,5 +19,6 @@ createServer((req, res) => {
   }
   const sort = url.searchParams.get("sort");
   if (sort) docs = [...docs].sort((a, b) => (a[sort] ?? 0) - (b[sort] ?? 0));
-  send(200, { docs: docs.slice(0, Number(url.searchParams.get("limit") ?? 10)), totalDocs: docs.length });
+  const limit = Number(url.searchParams.get("limit") ?? 10);
+  send(200, { docs: docs.slice(0, limit), totalDocs: docs.length, totalPages: Math.max(1, Math.ceil(docs.length / limit)), page: 1 });
 }).listen(PORT, "127.0.0.1", () => console.log(`mock CMS on ${PORT}`));

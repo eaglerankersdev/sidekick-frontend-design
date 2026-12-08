@@ -1,5 +1,5 @@
 import { draftMode } from "next/headers";
-import type { Feature, Industry, Integration, LandingPage, Navigation, Page, SharedSection, Testimonial } from "./cms-types";
+import type { Author, CaseStudy, Category, Feature, Industry, Integration, LandingPage, Navigation, Page, Post, SharedSection, Testimonial } from "./cms-types";
 
 /**
  * Read-only client for SideKick CMS. Published content is cached under tags the CMS refreshes on publish
@@ -82,3 +82,49 @@ export const listTestimonials = async () =>
 
 export const getNavigation = () => cms<Navigation>("globals/navigation", { depth: "0" }, ["nav"]);
 export const getShared = () => cms<SharedSection>("globals/shared-sections", { depth: "0" }, ["shared"]);
+
+type Paged<T> = { docs: T[]; totalPages: number; page: number; totalDocs: number };
+export const POSTS_PER_PAGE = 12;
+
+export async function listPosts(opts: { page?: number; category?: string | number; author?: string | number; limit?: number } = {}) {
+  const params: Record<string, string> = { sort: "-publishedDate", limit: String(opts.limit ?? POSTS_PER_PAGE), page: String(opts.page ?? 1) };
+  if (opts.category) params["where[categories][in]"] = String(opts.category);
+  if (opts.author) params["where[authors][in]"] = String(opts.author);
+  return cms<Paged<Post>>("posts", params, ["blog"]);
+}
+
+export async function getPost(slug: string) {
+  const { docs } = await cms<List<Post>>("posts", { ...eq("slug", slug), limit: "1", depth: "2" }, [`path:/blog/${slug}`, "blog"]);
+  return docs[0] ?? null;
+}
+
+export const listCategories = async () => (await cms<List<Category>>("categories", { sort: "order", limit: "100" }, ["blog"])).docs;
+
+export async function getCategory(slug: string) {
+  const { docs } = await cms<List<Category>>("categories", { ...eq("slug", slug), limit: "1" }, [`path:/blog/category/${slug}`, "blog"]);
+  return docs[0] ?? null;
+}
+
+export async function getAuthor(slug: string) {
+  const { docs } = await cms<List<Author>>("authors", { ...eq("slug", slug), limit: "1" }, [`path:/blog/author/${slug}`, "blog"]);
+  return docs[0] ?? null;
+}
+
+export const listCaseStudies = async () => (await cms<List<CaseStudy>>("case-studies", { sort: "-createdAt", limit: "100" }, ["case-studies"])).docs;
+
+export async function getCaseStudy(slug: string) {
+  const { docs } = await cms<List<CaseStudy>>("case-studies", { ...eq("slug", slug), limit: "1", depth: "2" }, [`path:/case-studies/${slug}`]);
+  return docs[0] ?? null;
+}
+
+/** An optional index page (blog, case studies) that exists only once the team publishes it. */
+export async function findPage<K extends NonNullable<Page["template"]>>(template: K) {
+  const { docs } = await cms<List<Page>>("pages", { ...eq("template", template), limit: "1" }, [`template:${template}`, "pages"]);
+  return docs[0] ?? null;
+}
+
+/** All published landing-page addresses, cached as one list so unknown URLs never hit the CMS one by one. */
+export async function landingPaths() {
+  const { docs } = await cms<List<{ path: string }>>("landing-pages", { limit: "1000", depth: "0", "select[path]": "true" }, ["landing-pages"]);
+  return new Set(docs.map((d) => d.path));
+}

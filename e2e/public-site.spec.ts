@@ -89,3 +89,14 @@ test("the mascot opens the SideKick assistant with suggested prompts", async ({ 
   await dialog.getByRole("button", { name: "Close" }).click();
   await expect(dialog).toBeHidden();
 });
+
+test("missing pages return real 404s, and the blog stays hidden until it has published articles", async ({ request }) => {
+  for (const path of ["/no-such-page", "/solutions/not-published", "/industries/not-an-industry", "/features/nope", "/integrations/stripe", "/blog", "/blog/rss.xml", "/case-studies"]) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
+});
+
+test("the revalidation endpoint refuses unsigned requests", async ({ request }) => {
+  const res = await request.post("/api/revalidate", { data: { tags: ["nav"], ts: Math.floor(Date.now() / 1000) } });
+  expect(res.status()).toBe(401);
+});

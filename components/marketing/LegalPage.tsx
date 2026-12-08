@@ -3,7 +3,7 @@ import { ScrollText, ShieldAlert } from "lucide-react";
 import { Breadcrumbs } from "./ui";
 import s from "./LegalPage.module.css";
 
-export type LegalSection = { id: string; heading: string; outline: string[] };
+export type LegalSection = { id: string; heading: string; outline: string[]; body?: React.ReactNode };
 
 /**
  * Versionable legal page template: headings, anchor links and last-updated
@@ -16,12 +16,15 @@ export function LegalPage({
   lastUpdated,
   version,
   sections,
+  approved = false,
 }: {
   title: string;
   purpose: string;
   lastUpdated?: string;
   version?: string;
   sections: LegalSection[];
+  /** True only for text published through the legal workflow; hides the "awaiting counsel" notice. */
+  approved?: boolean;
 }) {
   return (
     <div className="container" style={{ paddingTop: 24 }}>
@@ -44,13 +47,13 @@ export function LegalPage({
             </div>
           </dl>
 
-          <div className={s.notice} role="note">
+          {!approved && <div className={s.notice} role="note">
             <ShieldAlert aria-hidden />
             <div>
               <strong>Awaiting approved counsel copy.</strong> This page is a structural template. The outline below lists the sections legal
               review must cover; it is not policy text and must not be published as binding terms.
             </div>
-          </div>
+          </div>}
         </header>
 
         <aside className={s.toc}>
@@ -76,12 +79,18 @@ export function LegalPage({
                   #
                 </a>
               </h2>
-              <p className={s.placeholder}>Approved copy for this section will appear here.</p>
-              <ul className={s.outline}>
-                {sec.outline.map((o) => (
-                  <li key={o}>{o}</li>
-                ))}
-              </ul>
+              {approved && sec.body ? (
+                sec.body
+              ) : (
+                <>
+                  <p className={s.placeholder}>Approved copy for this section will appear here.</p>
+                  <ul className={s.outline}>
+                    {sec.outline.map((o) => (
+                      <li key={o}>{o}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </section>
           ))}
 

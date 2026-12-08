@@ -2704,7 +2704,7 @@
       ]
      },
      "can": {
-      "title": "What a connected app can and can’t do",
+      "title": "What a connected app can and can\u2019t do",
       "items": [
        {
         "id": "6b188cc37403981a6779c778",
@@ -2715,10 +2715,10 @@
         "title": "Prepare changes, only if you allowed it. Each one waits for your approval in SideKick"
        }
       ],
-      "note": "SideKick checks your access on every request, not only when you connect. If your role changes, the app’s reach changes with it."
+      "note": "SideKick checks your access on every request, not only when you connect. If your role changes, the app\u2019s reach changes with it."
      },
      "cannot": {
-      "title": "It can’t",
+      "title": "It can\u2019t",
       "items": [
        {
         "id": "6b188cc37403981a6779c77a",
@@ -2726,11 +2726,11 @@
        },
        {
         "id": "6b188cc37403981a6779c77b",
-        "title": "Reach another business, or a workspace you didn’t tick"
+        "title": "Reach another business, or a workspace you didn\u2019t tick"
        },
        {
         "id": "6b188cc37403981a6779c77c",
-        "title": "Do anything your own role in SideKick doesn’t allow"
+        "title": "Do anything your own role in SideKick doesn\u2019t allow"
        },
        {
         "id": "6b188cc37403981a6779c77d",
@@ -2744,7 +2744,7 @@
      },
      "lasts": {
       "title": "How long it stays connected",
-      "body": "For as long as the business’s plan is active. The app renews its access on its own, so you won’t be asked to sign in every day. The connection ends when:",
+      "body": "For as long as the business\u2019s plan is active. The app renews its access on its own, so you won\u2019t be asked to sign in every day. The connection ends when:",
       "items": [
        {
         "id": "6b188cc37403981a6779c77f",
@@ -2752,7 +2752,7 @@
        },
        {
         "id": "6b188cc37403981a6779c780",
-        "title": "The business’s plan ends. Connect again once it’s renewed"
+        "title": "The business\u2019s plan ends. Connect again once it\u2019s renewed"
        },
        {
         "id": "6b188cc37403981a6779c781",
@@ -2776,7 +2776,7 @@
       {
        "id": "6b188cc37403981a6779c783",
        "q": "Is this available on my account?",
-       "a": "You’ll find the address and this guide in your CRM under Settings, then AI connections."
+       "a": "You\u2019ll find the address and this guide in your CRM under Settings, then AI connections."
       },
       {
        "id": "6b188cc37403981a6779c784",
@@ -2786,22 +2786,22 @@
       {
        "id": "6b188cc37403981a6779c785",
        "q": "Can everyone on my team connect their own app?",
-       "a": "Yes. Each person connects with their own SideKick sign-in, and their app only sees what their role and workspace access allow. Nobody can connect an app on someone else’s behalf."
+       "a": "Yes. Each person connects with their own SideKick sign-in, and their app only sees what their role and workspace access allow. Nobody can connect an app on someone else\u2019s behalf."
       },
       {
        "id": "6b188cc37403981a6779c786",
-       "q": "The app says it can’t connect. What should I check?",
-       "a": "Copy the address again from Settings, then AI connections, and make sure it ends in /api/mcp. Sign in with the account you use for that CRM. If your business doesn’t appear, or appears greyed out, its plan has ended or your access is paused."
+       "q": "The app says it can\u2019t connect. What should I check?",
+       "a": "Copy the address again from Settings, then AI connections, and make sure it ends in /api/mcp. Sign in with the account you use for that CRM. If your business doesn\u2019t appear, or appears greyed out, its plan has ended or your access is paused."
       },
       {
        "id": "6b188cc37403981a6779c787",
        "q": "Why do I have to connect again?",
-       "a": "A connection ends when you disconnect it, when the business’s plan ends, or when you leave the business. After the plan is renewed, connect again from your AI app and choose your workspaces once more."
+       "a": "A connection ends when you disconnect it, when the business\u2019s plan ends, or when you leave the business. After the plan is renewed, connect again from your AI app and choose your workspaces once more."
       }
      ],
      "cta": {
       "title": "Want to see it with your own CRM?",
-      "body": "We’ll walk through connecting an AI app during your demo and tell you plainly when it opens for your account.",
+      "body": "We\u2019ll walk through connecting an AI app during your demo and tell you plainly when it opens for your account.",
       "ctas": [
        {
         "id": "6b188cc37403981a6779c788",
@@ -2979,7 +2979,7 @@
     "createdBy": null,
     "meta": {
      "title": "Connect an AI App to SideKick CRM | MCP Connection Guide",
-     "description": "How to connect Claude, ChatGPT, Claude Code or Cursor to your SideKick CRM over MCP, what the app can and can’t do, and how to disconnect it.",
+     "description": "How to connect Claude, ChatGPT, Claude Code or Cursor to your SideKick CRM over MCP, what the app can and can\u2019t do, and how to disconnect it.",
      "image": null
     },
     "updatedAt": "2026-12-08T23:03:31.739Z",
@@ -6413,7 +6413,7 @@
     "name": "Jamie Reed",
     "role": "Crew lead",
     "company": "Junk removal",
-    "quote": "Most mornings start with the same questions: where are we going, and what needs doing? One clear job record is exactly the kind of setup I’d want for the crew.",
+    "quote": "Most mornings start with the same questions: where are we going, and what needs doing? One clear job record is exactly the kind of setup I\u2019d want for the crew.",
     "kind": "demo",
     "approved": null,
     "approvalNote": null,
@@ -6428,7 +6428,7 @@
     "name": "Sam Taylor",
     "role": "Owner",
     "company": "Painting",
-    "quote": "I care about the small details, from the first conversation to the finished room. I’d want our quotes and follow-ups to feel just as considered as the work itself.",
+    "quote": "I care about the small details, from the first conversation to the finished room. I\u2019d want our quotes and follow-ups to feel just as considered as the work itself.",
     "kind": "demo",
     "approved": null,
     "approvalNote": null,
@@ -6458,7 +6458,7 @@
     "name": "Jordan Ellis",
     "role": "Owner",
     "company": "Concrete sealing",
-    "quote": "Every driveway is a little different. I’d want the measurements, photos and notes close at hand, so I can put together a quote without starting from scratch.",
+    "quote": "Every driveway is a little different. I\u2019d want the measurements, photos and notes close at hand, so I can put together a quote without starting from scratch.",
     "kind": "demo",
     "approved": null,
     "approvalNote": null,
@@ -6473,7 +6473,7 @@
     "name": "Riley Parker",
     "role": "Operations lead",
     "company": "Field services",
-    "quote": "We don’t need another complicated system to look after. We need a clear view of the work, and a simple way for the office and the team to stay on the same page.",
+    "quote": "We don\u2019t need another complicated system to look after. We need a clear view of the work, and a simple way for the office and the team to stay on the same page.",
     "kind": "demo",
     "approved": null,
     "approvalNote": null,
@@ -6483,7 +6483,12 @@
     "createdAt": "2026-12-08T23:03:32.348Z",
     "_status": "published"
    }
-  ]
+  ],
+  "posts": [],
+  "categories": [],
+  "authors": [],
+  "tags": [],
+  "case-studies": []
  },
  "globals": {
   "navigation": {
@@ -6624,7 +6629,7 @@
    "invitationCta": [
     {
      "id": "6b188cc47403981a6779ca99",
-     "label": "Let’s talk about your business",
+     "label": "Let\u2019s talk about your business",
      "href": "/contact"
     }
    ],
@@ -6812,13 +6817,13 @@
      {
       "id": "6b188cc47403981a6779cac6",
       "title": "Ask",
-      "body": "The app answers from your CRM, within your role’s access."
+      "body": "The app answers from your CRM, within your role\u2019s access."
      }
     ]
    },
    "testimonials": {
     "title": "In their own words.",
-    "note": "Demo testimonials · fictional people and illustrative quotes, not customer endorsements."
+    "note": "Demo testimonials \u00b7 fictional people and illustrative quotes, not customer endorsements."
    },
    "notFound": {
     "eyebrow": "404",

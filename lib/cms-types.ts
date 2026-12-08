@@ -28,6 +28,11 @@ export interface Config {
     features: Feature;
     integrations: Integration;
     'landing-pages': LandingPage;
+    posts: Post;
+    'case-studies': CaseStudy;
+    authors: Author;
+    categories: Category;
+    tags: Tag;
     testimonials: Testimonial;
     media: Media;
     users: User;
@@ -46,6 +51,11 @@ export interface Config {
     features: FeaturesSelect<false> | FeaturesSelect<true>;
     integrations: IntegrationsSelect<false> | IntegrationsSelect<true>;
     'landing-pages': LandingPagesSelect<false> | LandingPagesSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
+    'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
+    authors: AuthorsSelect<false> | AuthorsSelect<true>;
+    categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    tags: TagsSelect<false> | TagsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -144,6 +154,8 @@ export interface Page {
     | 'referrals'
     | 'about'
     | 'contact'
+    | 'blog'
+    | 'caseStudies'
     | 'legal';
   /**
    * Core page addresses are fixed. Ask a developer to move one.
@@ -1151,6 +1163,82 @@ export interface Page {
         }[]
       | null;
   };
+  blog?: {
+    /**
+     * The first screen. Its heading is the page H1.
+     */
+    hero: {
+      /**
+       * Small label above the heading.
+       */
+      eyebrow?: string | null;
+      title: string;
+      /**
+       * Shown in the brand gradient after the heading.
+       */
+      accent?: string | null;
+      body?: string | null;
+    };
+    /**
+     * Headings above the latest articles and the category links.
+     */
+    list: {
+      title: string;
+      body?: string | null;
+    };
+    /**
+     * Navy band at the bottom of the page.
+     */
+    cta: {
+      title: string;
+      body?: string | null;
+      ctas?:
+        | {
+            label: string;
+            href: string;
+            id?: string | null;
+          }[]
+        | null;
+    };
+  };
+  caseStudies?: {
+    /**
+     * The first screen. Its heading is the page H1.
+     */
+    hero: {
+      /**
+       * Small label above the heading.
+       */
+      eyebrow?: string | null;
+      title: string;
+      /**
+       * Shown in the brand gradient after the heading.
+       */
+      accent?: string | null;
+      body?: string | null;
+      ctas?:
+        | {
+            label: string;
+            href: string;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Navy band at the bottom of the page.
+     */
+    cta: {
+      title: string;
+      body?: string | null;
+      ctas?:
+        | {
+            label: string;
+            href: string;
+            id?: string | null;
+          }[]
+        | null;
+    };
+  };
   legal?: {
     purpose: string;
     /**
@@ -1852,6 +1940,286 @@ export interface Testimonial {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  /**
+   * The H1 of the article.
+   */
+  title: string;
+  /**
+   * One or two sentences for the blog list and RSS.
+   */
+  excerpt: string;
+  featuredImage: number | Media;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  relatedPosts?: (number | Post)[] | null;
+  /**
+   * Navy band at the end. Leave the heading empty to hide it.
+   */
+  cta?: {
+    title?: string | null;
+    body?: string | null;
+    ctas?:
+      | {
+          label: string;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  faqTitle?: string | null;
+  /**
+   * Shown on the page and published as FAQ structured data.
+   */
+  faqs?:
+    | {
+        q: string;
+        a: string;
+        id?: string | null;
+      }[]
+    | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  /**
+   * The last part of the web address. Lowercase letters, numbers and hyphens.
+   */
+  slug: string;
+  authors: (number | Author)[];
+  categories?: (number | Category)[] | null;
+  /**
+   * Used in the breadcrumb and title templates.
+   */
+  primaryCategory?: (number | null) | Category;
+  tags?: (number | Tag)[] | null;
+  /**
+   * Set on first publish.
+   */
+  publishedDate?: string | null;
+  /**
+   * Changes only when the article text changes.
+   */
+  updatedDate?: string | null;
+  readingTime?: number | null;
+  createdBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Real people only. Shown on articles and at /blog/author/<address>.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "authors".
+ */
+export interface Author {
+  id: number;
+  name: string;
+  jobTitle?: string | null;
+  bio: string;
+  photo?: (number | null) | Media;
+  profiles?:
+    | {
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The last part of the web address. Lowercase letters, numbers and hyphens.
+   */
+  slug: string;
+  createdBy?: (number | null) | User;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: number;
+  title: string;
+  description?: string | null;
+  noindex?: boolean | null;
+  order?: number | null;
+  /**
+   * The last part of the web address. Lowercase letters, numbers and hyphens.
+   */
+  slug: string;
+  createdBy?: (number | null) | User;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags".
+ */
+export interface Tag {
+  id: number;
+  title: string;
+  /**
+   * The last part of the web address. Lowercase letters, numbers and hyphens.
+   */
+  slug: string;
+  createdBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Real customers only, with their written permission. Every number needs a source.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies".
+ */
+export interface CaseStudy {
+  id: number;
+  title: string;
+  customer: string;
+  industry?: (number | null) | Industry;
+  summary: string;
+  featuredImage?: (number | null) | Media;
+  challenge?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  solution?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  results?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  metrics?:
+    | {
+        value: string;
+        label: string;
+        source: string;
+        id?: string | null;
+      }[]
+    | null;
+  testimonial?: (number | null) | Testimonial;
+  /**
+   * Navy band at the end. Leave the heading empty to hide it.
+   */
+  cta?: {
+    title?: string | null;
+    body?: string | null;
+    ctas?:
+      | {
+          label: string;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  faqTitle?: string | null;
+  /**
+   * Shown on the page and published as FAQ structured data.
+   */
+  faqs?:
+    | {
+        q: string;
+        a: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The last part of the web address. Lowercase letters, numbers and hyphens.
+   */
+  slug: string;
+  /**
+   * SEO Manager or owner only.
+   */
+  claimsVerified?: boolean | null;
+  createdBy?: (number | null) | User;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Owner only. The website uses one of these keys to show drafts in preview. It can read content, never change it.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2028,6 +2396,26 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'landing-pages';
         value: number | LandingPage;
+      } | null)
+    | ({
+        relationTo: 'posts';
+        value: number | Post;
+      } | null)
+    | ({
+        relationTo: 'case-studies';
+        value: number | CaseStudy;
+      } | null)
+    | ({
+        relationTo: 'authors';
+        value: number | Author;
+      } | null)
+    | ({
+        relationTo: 'categories';
+        value: number | Category;
+      } | null)
+    | ({
+        relationTo: 'tags';
+        value: number | Tag;
       } | null)
     | ({
         relationTo: 'testimonials';
@@ -3030,6 +3418,69 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  blog?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              accent?: T;
+              body?: T;
+            };
+        list?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+            };
+        cta?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+              ctas?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    id?: T;
+                  };
+            };
+      };
+  caseStudies?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              accent?: T;
+              body?: T;
+              ctas?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    id?: T;
+                  };
+            };
+        cta?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+              ctas?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    id?: T;
+                  };
+            };
+      };
   legal?:
     | T
     | {
@@ -3342,6 +3793,176 @@ export interface LandingPagesSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  title?: T;
+  excerpt?: T;
+  featuredImage?: T;
+  content?: T;
+  relatedPosts?: T;
+  cta?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        ctas?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+      };
+  faqTitle?: T;
+  faqs?:
+    | T
+    | {
+        q?: T;
+        a?: T;
+        id?: T;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  slug?: T;
+  authors?: T;
+  categories?: T;
+  primaryCategory?: T;
+  tags?: T;
+  publishedDate?: T;
+  updatedDate?: T;
+  readingTime?: T;
+  createdBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies_select".
+ */
+export interface CaseStudiesSelect<T extends boolean = true> {
+  title?: T;
+  customer?: T;
+  industry?: T;
+  summary?: T;
+  featuredImage?: T;
+  challenge?: T;
+  solution?: T;
+  results?: T;
+  metrics?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        source?: T;
+        id?: T;
+      };
+  testimonial?: T;
+  cta?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        ctas?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+      };
+  faqTitle?: T;
+  faqs?:
+    | T
+    | {
+        q?: T;
+        a?: T;
+        id?: T;
+      };
+  slug?: T;
+  claimsVerified?: T;
+  createdBy?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "authors_select".
+ */
+export interface AuthorsSelect<T extends boolean = true> {
+  name?: T;
+  jobTitle?: T;
+  bio?: T;
+  photo?: T;
+  profiles?:
+    | T
+    | {
+        url?: T;
+        id?: T;
+      };
+  slug?: T;
+  createdBy?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories_select".
+ */
+export interface CategoriesSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  noindex?: T;
+  order?: T;
+  slug?: T;
+  createdBy?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags_select".
+ */
+export interface TagsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  createdBy?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
