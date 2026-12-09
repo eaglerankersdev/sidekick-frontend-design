@@ -1,7 +1,7 @@
 "use client";
 
 import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
-import { AlertCircle, Check, Loader2, LockKeyhole } from "lucide-react";
+import { AlertCircle, Check, Loader2, LockKeyhole, UserPlus } from "lucide-react";
 import { startCheckout } from "@/app/checkout/actions";
 import { NO_ADDONS, orderTotals, type AddonPrices, type AddonSelection } from "@/lib/addons";
 import type { CheckoutField, CheckoutState } from "@/lib/signup";
@@ -23,9 +23,11 @@ type Props = {
   /** The plan card at the top of the form column (server-rendered). */
   header: React.ReactNode;
   idempotencyKey: string;
+  /** P5-02: the code from a referral link; the API checks it before Stripe and commits it only after payment. */
+  referralCode?: string | null;
 };
 
-export function CheckoutForm({ plan, currency, prices, header, idempotencyKey }: Props) {
+export function CheckoutForm({ plan, currency, prices, header, idempotencyKey, referralCode = null }: Props) {
   const planKey = plan.key;
   const [state, action, pending] = useActionState(startCheckout, initial);
   const [sel, setSel] = useState<AddonSelection>(NO_ADDONS);
@@ -148,6 +150,22 @@ export function CheckoutForm({ plan, currency, prices, header, idempotencyKey }:
       </section>
 
       <div className="grid gap-5 rounded-xl bg-white p-[clamp(20px,3vw,32px)] ring-1 ring-line">
+      {referralCode && (
+        <div className="flex flex-wrap items-start gap-3 rounded-lg bg-ice px-4 py-3.5" data-testid="referral">
+          <UserPlus aria-hidden className="mt-0.5 size-[18px] shrink-0 text-cobalt" />
+          <div className="min-w-0 flex-1">
+            <p className="font-bold text-navy">
+              Referral code <span className="tracking-[0.04em] tabular-nums">{referralCode}</span>
+            </p>
+            <p className="mt-0.5 text-[0.9rem] text-muted">Checked before you pay. Any referral reward is added to your account after your first payment, not taken off this price.</p>
+            <FieldError id={describe("referralCode")} error={err("referralCode")} />
+          </div>
+          <a href={`/checkout?plan=${planKey}`} className="inline-flex min-h-11 items-center text-[0.92rem] font-bold text-cobalt underline-offset-4 hover:underline">
+            Remove
+          </a>
+          <input type="hidden" name="referralCode" value={referralCode} aria-describedby={describe("referralCode")} />
+        </div>
+      )}
       <div>
         <label className="group flex min-h-11 cursor-pointer items-start gap-3 py-1">
           <span className="relative mt-px grid size-6 shrink-0 place-items-center">

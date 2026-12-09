@@ -50,6 +50,17 @@ describe("startCheckout", () => {
     expect(jar.set).toHaveBeenCalledWith("sk_signup_su_123", "secret-token", { httpOnly: true, secure: true, sameSite: "lax", path: "/checkout", maxAge: 172800 });
   });
 
+  it("P5-02: carries a valid referral code upper-cased, drops a malformed one, and maps the API's refusal to the code", async () => {
+    await expect(startCheckout(idle, form({ referralCode: "sk8r4m2kq9" }))).rejects.toThrow("NEXT_REDIRECT");
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).referralCode).toBe("SK8R4M2KQ9");
+    await expect(startCheckout(idle, form({ referralCode: "<script>" }))).rejects.toThrow("NEXT_REDIRECT");
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body)).not.toHaveProperty("referralCode");
+    fetchMock.mockResolvedValueOnce(json(400, { code: "VALIDATION_FAILED", issues: [{ path: ["referralCode"], message: "this referral code cannot be used for this signup" }] }));
+    const r = await startCheckout(idle, form({ referralCode: "ZZZZZZZZZZ" }));
+    expect(r).toMatchObject({ status: "error", errors: { referralCode: expect.stringContaining("can't be used for this signup") } });
+    expect(r.status === "error" && r.nextKey).toMatch(/^[0-9a-f-]{36}$/);
+  });
+
   it("sends add-ons only when something was added, clamped to the offered limits", async () => {
     await expect(startCheckout(idle, form({ extraSeats: "3", creditPacks: "2", callRail: "on" }))).rejects.toThrow("NEXT_REDIRECT");
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).addons).toEqual({ extraSeats: 3, creditPacks: 2, callRail: true });
