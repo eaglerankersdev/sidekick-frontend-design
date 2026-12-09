@@ -100,3 +100,28 @@ test("the revalidation endpoint refuses unsigned requests", async ({ request }) 
   const res = await request.post("/api/revalidate", { data: { tags: ["nav"], ts: Math.floor(Date.now() / 1000) } });
   expect(res.status()).toBe(401);
 });
+
+test("non-production builds are hidden from search engines; the sitemap lists published pages", async ({ request }) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toMatch(/Disallow: \/\s*$/m);
+  expect((await request.get("/industries/towing")).headers()["x-robots-tag"]).toContain("noindex");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("/industries/towing</loc>");
+  expect(sitemap).toContain("<lastmod>");
+  expect(sitemap).not.toContain("/checkout");
+});
+
+test("structured data describes only what the page shows", async ({ page }) => {
+  const blocks = async (path: string) => {
+    await page.goto(path);
+    const raw = await page.locator('script[type="application/ld+json"]').allTextContents();
+    return raw.flatMap((b) => [JSON.parse(b)].flat()) as { "@type": string; mainEntity?: { name: string }[] }[];
+  };
+  expect((await blocks("/")).map((d) => d["@type"])).toEqual(expect.arrayContaining(["Organization", "SoftwareApplication"]));
+  expect((await blocks("/industries/towing")).map((d) => d["@type"])).toContain("BreadcrumbList");
+  // Every FAQ question in the data is a question the visitor can read on the page.
+  const faq = (await blocks("/pricing")).find((d) => d["@type"] === "FAQPage");
+  expect(faq?.mainEntity?.length).toBeGreaterThan(0);
+  const text = await page.locator("main").innerText();
+  for (const q of faq!.mainEntity!) expect(text).toContain(q.name);
+});
