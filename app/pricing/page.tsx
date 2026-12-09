@@ -32,7 +32,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
   const ref = parseRef((await searchParams).ref);
   const c = content(await getPage("pricing"), "pricing");
   const copy = c as unknown as PricingCopy;
-  if (!pricingVisible()) return <PricingSoon copy={copy} />;
+  if (!pricingVisible()) return <PricingSoon copy={copy} referralCode={ref} />;
   const pricing = await getPricing();
   const { hero, workspace, compare, providers, cta } = copy;
 
@@ -165,7 +165,8 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
 }
 
 /** Production view until plans are public: no plan cards, prices or checkout links. */
-function PricingSoon({ copy }: { copy: PricingCopy }) {
+// While online checkout is closed, a referral link still keeps the code: the new business adds it in the CRM before paying.
+function PricingSoon({ copy, referralCode }: { copy: PricingCopy; referralCode: string | null }) {
   const { soonHero, soonCard } = copy;
   return (
     <>
@@ -185,6 +186,15 @@ function PricingSoon({ copy }: { copy: PricingCopy }) {
             </span>
             <h2 className="text-[clamp(1.5rem,3vw,2rem)] leading-tight">{soonCard.title}</h2>
             <p className="max-w-[52ch] text-lead leading-[1.55]">{soonCard.body}</p>
+            {referralCode ? (
+              <p className="flex max-w-[52ch] items-start gap-2.5 rounded-md bg-white px-4 py-3.5 text-left text-navy ring-1 ring-line [&>svg]:mt-0.5 [&>svg]:size-[18px] [&>svg]:shrink-0 [&>svg]:text-cobalt">
+                <UserPlus aria-hidden />
+                <span>
+                  <b>A SideKick customer referred you with code {referralCode}.</b> Keep it: once your account is set up, add it on the
+                  Referrals page in SideKick before your first payment.
+                </span>
+              </p>
+            ) : null}
             {soonCard.ctas?.[0] && (
               <Link href={soonCard.ctas[0].href} className={`${btnPrimary} mt-2`}>
                 {soonCard.ctas[0].label} <ArrowRight aria-hidden />
