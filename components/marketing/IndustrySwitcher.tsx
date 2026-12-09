@@ -10,7 +10,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ArrowRight } from "lucide-react";
 import type { Industry, SharedSection } from "@/lib/cms-types";
-import { industryCardImage } from "@/lib/media";
+import { industryCardImage, OTHER_SERVICES } from "@/lib/media";
 import { NavIcon } from "./NavIcon";
 import { PreviewLabel } from "@/components/mocks/Mocks";
 import { CrmScreen, type CrmScreenName } from "./CrmScreen";
@@ -23,7 +23,7 @@ type Tab = {
 };
 
 const toTab = (ind: Industry, formLabel: string): Tab => ({
-  key: ind.slug, navName: ind.navName, icon: ind.icon, eyebrow: `${ind.name} CRM`, title: ind.heroTitle, accent: ind.heroAccent ?? "",
+  key: ind.slug, navName: ind.navName, icon: ind.icon, eyebrow: ind.heroEyebrow || `${ind.name} CRM`, title: ind.heroTitle, accent: ind.heroAccent ?? "",
   blurb: ind.cardBlurb,
   facts: [[formLabel, (ind.formFields ?? []).map((f) => f.text).join(" · ")], [ind.stagesAreExamples ? "Example stages" : "Workflow stages", (ind.stages ?? []).map((st) => st.text).join(" → ")]],
   href: `/industries/${ind.slug}`, cta: ind.switcherButton || `See ${ind.navName} CRM`, photo: industryCardImage(ind), screen: (ind.heroScreen as CrmScreenName | null | undefined) ?? null,
@@ -52,7 +52,8 @@ const otherTab = (o: Other | null | undefined): Tab | null =>
       };
 
 export function IndustrySwitcher({ industries, shared }: { industries: Industry[]; shared?: SharedSection | null }) {
-  const other = otherTab(shared?.otherServices);
+  // Once the "Other services" industry page exists, its own tab replaces the shared one.
+  const other = industries.some((i) => i.slug === OTHER_SERVICES) ? null : otherTab(shared?.otherServices);
   const formLabel = shared?.labels?.switcherFormLabel ?? "Request form asks for";
   const tabs = [...industries.map((i) => toTab(i, formLabel)), ...(other ? [other] : [])];
   const [idx, setIdx] = useState(0);

@@ -7,7 +7,7 @@ import { PageHero, CTASection, FeatureStatusBadge, ctaProps } from "@/components
 import { IndustrySwitcher } from "@/components/marketing/IndustrySwitcher";
 import { getPage, listIndustries, getShared } from "@/lib/cms";
 import { content, type Section } from "@/lib/cms-section";
-import { industryCardImage } from "@/lib/media";
+import { industryCardImage, OTHER_SERVICES } from "@/lib/media";
 import { pageMetadata } from "@/lib/seo";
 import s from "./industries.module.css";
 
@@ -61,20 +61,22 @@ export default async function IndustriesPage() {
                 </span>
               </Link>
             ))}
-            <div className={`card ${s.card} ${s.cardOther}`}>
-              <div className={s.cardPhoto} aria-hidden>
-                <Image src="/images/industries/other-services.svg" alt="" width={800} height={500} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px" />
+            {!industries.some((i) => i.slug === OTHER_SERVICES) && (
+              <div className={`card ${s.card} ${s.cardOther}`}>
+                <div className={s.cardPhoto} aria-hidden>
+                  <Image src="/images/industries/other-services.svg" alt="" width={800} height={500} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px" />
+                </div>
+                <h3>
+                  {otherCard.title} <FeatureStatusBadge feature="aiOnboarding" />
+                </h3>
+                <p>{otherCard.body}</p>
+                {otherCard.ctas?.[0] && (
+                  <Link href={otherCard.ctas[0].href} className="text-link">
+                    {otherCard.ctas[0].label} <ArrowRight aria-hidden />
+                  </Link>
+                )}
               </div>
-              <h3>
-                {otherCard.title} <FeatureStatusBadge feature="aiOnboarding" />
-              </h3>
-              <p>{otherCard.body}</p>
-              {otherCard.ctas?.[0] && (
-                <Link href={otherCard.ctas[0].href} className="text-link">
-                  {otherCard.ctas[0].label} <ArrowRight aria-hidden />
-                </Link>
-              )}
-            </div>
+            )}
           </ResponsiveCarousel>
         </div>
       </section>
