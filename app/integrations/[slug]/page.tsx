@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CTASection, FAQ, HeroActions, PageHero } from "@/components/marketing/ui";
+import { CTASection, ctaProps, HeroActions, PageHero } from "@/components/marketing/ui";
+import { FAQ } from "@/components/marketing/SiteFAQ";
 import { getIntegration } from "@/lib/cms";
 import type { Section } from "@/lib/cms-section";
 import type { Media } from "@/lib/cms-types";
@@ -38,7 +39,7 @@ export default async function IntegrationPage({ params }: Props) {
       {!!integration.setupSteps?.length && (
         <section className="section section--white" aria-labelledby="setup">
           <div className="container">
-            <h2 id="setup" className="text-[clamp(1.6rem,1.2rem+1.4vw,2.2rem)] font-bold text-navy">How to connect</h2>
+            <h2 id="setup" className="text-[clamp(1.6rem,1.2rem+1.4vw,2.2rem)] font-bold text-navy">{integration.stepsTitle ?? "How to connect"}</h2>
             <ol className="mt-8 grid gap-12">
               {integration.setupSteps.map((step, i) => {
                 const shot = typeof step.screenshot === "object" ? (step.screenshot as Media) : null;
@@ -46,7 +47,7 @@ export default async function IntegrationPage({ params }: Props) {
                 return (
                   <li key={step.id ?? i} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-start">
                     <div>
-                      <p className="font-bold text-cobalt">Step {i + 1}</p>
+                      <p className="font-bold text-cobalt">{integration.stepLabel ?? "Step"} {i + 1}</p>
                       <h3 className="mt-1 text-[1.35rem] font-bold text-navy">{step.title}</h3>
                       <p className="mt-2 text-muted">{step.body}</p>
                     </div>
@@ -59,7 +60,7 @@ export default async function IntegrationPage({ params }: Props) {
         </section>
       )}
       {faqs.length > 0 && <FAQ items={faqs} title={integration.faqTitle ?? undefined} />}
-      <CTASection />
+      {integration.cta?.title ? <CTASection {...ctaProps(integration.cta as unknown as Section)} /> : <CTASection />}
     </>
   );
 }

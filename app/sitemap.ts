@@ -7,8 +7,8 @@ import { SITE_URL } from "@/lib/seo";
  * sitemap", unapproved legal pages, and empty blog/case-study sections are left out.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [pages, industries, features, integrations, landing, posts, cases, categories, authors] = await Promise.all(
-    ["pages", "industries", "features", "integrations", "landing-pages", "posts", "case-studies", "categories", "authors"].map(sitemapDocs),
+  const [pages, industries, features, integrations, landing, posts, cases, categories] = await Promise.all(
+    ["pages", "industries", "features", "integrations", "landing-pages", "posts", "case-studies", "categories"].map(sitemapDocs),
   );
   const indexable = (d: { meta?: { noindex?: boolean | null; excludeFromSitemap?: boolean | null } | null }) => !d.meta?.noindex && !d.meta?.excludeFromSitemap;
   const entry = (path: string, modified: string, priority = 0.7) => ({ url: `${SITE_URL}${path === "/" ? "" : path}`, lastModified: new Date(modified), priority });
@@ -28,8 +28,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const d of cases.filter(indexable)) out.push(entry(`/case-studies/${d.slug}`, d.updatedAt, 0.6));
   // Archive pages exist only while they list at least one published article.
   const usedCategories = new Set(posts.flatMap((p) => (p.categories ?? []).map(String)));
-  const usedAuthors = new Set(posts.flatMap((p) => (p.authors ?? []).map(String)));
   for (const d of categories.filter((c) => usedCategories.has(String(c.id)) && !c.noindex && indexable(c))) out.push(entry(`/blog/category/${d.slug}`, d.updatedAt, 0.4));
-  for (const d of authors.filter((a) => usedAuthors.has(String(a.id)) && indexable(a))) out.push(entry(`/blog/author/${d.slug}`, d.updatedAt, 0.3));
   return out;
 }

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CrmScreen, type CrmScreenName } from "@/components/marketing/CrmScreen";
 import { Testimonials } from "@/components/marketing/Testimonials";
-import { CTASection, FAQ, HeroActions, PageHero, SectionList, ctaProps } from "@/components/marketing/ui";
+import { CTASection, HeroActions, PageHero, SectionList, ctaProps } from "@/components/marketing/ui";
+import { FAQ } from "@/components/marketing/SiteFAQ";
 import { Browser } from "@/components/mocks/Mocks";
 import { getLandingPage, getShared, landingPaths } from "@/lib/cms";
 import type { Section } from "@/lib/cms-section";
@@ -54,12 +55,12 @@ export default async function LandingPageRoute({ params }: Props) {
     <>
       <JsonLd data={[breadcrumbList([{ name: "Home", path: "/" }, { name: page.title, path }]), ...(faqs.length ? [faqPage(faqs)] : [])]} />
       <PageHero eyebrow={hero.eyebrow ?? undefined} title={hero.title ?? ""} accent={hero.accent ?? undefined} intro={hero.body ?? ""} actions={<HeroActions ctas={hero.ctas} />}>
-        {page.heroScreen ? (
+        {image && imageSrc ? (
+          <Image src={imageSrc} alt={image.alt} width={image.width ?? 1280} height={image.height ?? 800} priority sizes="(max-width: 960px) 92vw, 620px" className="block h-auto w-full rounded-[28px]" />
+        ) : page.heroScreen ? (
           <Browser>
             <CrmScreen screen={page.heroScreen as CrmScreenName} preload />
           </Browser>
-        ) : image && imageSrc ? (
-          <Image src={imageSrc} alt={image.alt} width={image.width ?? 1280} height={image.height ?? 800} priority sizes="(max-width: 960px) 92vw, 620px" className="block h-auto w-full rounded-[28px]" />
         ) : undefined}
       </PageHero>
 

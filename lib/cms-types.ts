@@ -40,6 +40,8 @@ export interface Config {
     users: User;
     'service-accounts': ServiceAccount;
     'audit-log': AuditLog;
+    reviews: Review;
+    notifications: Notification;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -65,6 +67,8 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     'service-accounts': ServiceAccountsSelect<false> | ServiceAccountsSelect<true>;
     'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
+    reviews: ReviewsSelect<false> | ReviewsSelect<true>;
+    notifications: NotificationsSelect<false> | NotificationsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -80,12 +84,14 @@ export interface Config {
     navigation: Navigation;
     'shared-sections': SharedSection;
     'link-report': LinkReport;
+    'search-report': SearchReport;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     'shared-sections': SharedSectionsSelect<false> | SharedSectionsSelect<true>;
     'link-report': LinkReportSelect<false> | LinkReportSelect<true>;
+    'search-report': SearchReportSelect<false> | SearchReportSelect<true>;
   };
   locale: null;
   widgets: {
@@ -95,6 +101,7 @@ export interface Config {
   jobs: {
     tasks: {
       revalidate: TaskRevalidate;
+      publishScheduled: TaskPublishScheduled;
       inline: {
         input: unknown;
         output: unknown;
@@ -1159,6 +1166,20 @@ export interface Page {
           }[]
         | null;
     };
+    asideLinks?:
+      | {
+          label: string;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+    form?: {
+      submitLabel?: string | null;
+      submitResellerLabel?: string | null;
+      privacyText?: string | null;
+      privacyLinkLabel?: string | null;
+      privacyHref?: string | null;
+    };
     faqTitle?: string | null;
     /**
      * Shown on the page and published as FAQ structured data.
@@ -1453,7 +1474,7 @@ export interface Media {
   };
 }
 /**
- * Each industry gets the coded industry page at /industries/<address>. New industries are reviewed before publishing.
+ * Each industry has its own page at /industries/<address>. Use the eye button to see the page while you edit.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "industries".
@@ -1461,95 +1482,32 @@ export interface Media {
 export interface Industry {
   id: number;
   /**
-   * e.g. Towing Services
+   * e.g. Pressure Washing
    */
   name: string;
   /**
    * Used in menus and tabs, e.g. Towing
    */
   navName: string;
+  /**
+   * e.g. Pressure Washing CRM
+   */
+  heroEyebrow?: string | null;
   heroTitle: string;
   heroAccent?: string | null;
   intro: string;
   cta: string;
-  sections?:
-    | {
-        title: string;
-        body: string;
-        bullets?:
-          | {
-              text: string;
-              id?: string | null;
-            }[]
-          | null;
-        note?: string | null;
-        id?: string | null;
-      }[]
-    | null;
+  ctaHref?: string | null;
   /**
-   * Honest limits, kept for reviewers and future use. Not shown on the industry page today.
+   * Leave empty to hide it.
    */
-  guardrail?: string | null;
-  faqTitle?: string | null;
+  secondaryLabel?: string | null;
+  secondaryHref?: string | null;
+  heroVisual?: ('screen' | 'image' | 'none') | null;
   /**
-   * Shown on the page and published as FAQ structured data.
+   * Upload a picture to replace the one shown above, or pick one from the Media Library. Remove it to go back to the product screen.
    */
-  faqs?:
-    | {
-        q: string;
-        a: string;
-        id?: string | null;
-      }[]
-    | null;
-  cardBlurb: string;
-  navDescription?: string | null;
-  /**
-   * Shown in the industry switcher.
-   */
-  formFields?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * In order, e.g. New request → Quote prepared → Scheduled.
-   */
-  stages?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  stagesAreExamples?: boolean | null;
-  /**
-   * Clearly sample data, never a real customer.
-   */
-  sample?: {
-    title?: string | null;
-    service?: string | null;
-    detail?: string | null;
-    crew?: string | null;
-  };
-  icon:
-    | 'layout-grid'
-    | 'sparkles'
-    | 'panels-top-left'
-    | 'file-signature'
-    | 'calendar-check'
-    | 'smartphone'
-    | 'plug'
-    | 'droplets'
-    | 'layers'
-    | 'truck'
-    | 'package-open'
-    | 'paintbrush'
-    | 'briefcase-business'
-    | 'palette'
-    | 'gift';
-  /**
-   * A real CRM screen. Leave empty to use the hero image.
-   */
+  heroImage?: (number | null) | Media;
   heroScreen?:
     | (
         | 'dashboard'
@@ -1576,6 +1534,70 @@ export interface Industry {
         | 'concrete'
       )
     | null;
+  heroCaption?: string | null;
+  about?: {
+    show?: boolean | null;
+    eyebrow?: string | null;
+    title?: string | null;
+    /**
+     * Two or three sentences about the trade and how its owners work.
+     */
+    body?: string | null;
+    /**
+     * Three works best. Name the problem, then how SideKick helps.
+     */
+    points?:
+      | {
+          icon:
+            | 'inbox'
+            | 'phone-missed'
+            | 'clock'
+            | 'calendar-x'
+            | 'calendar-check'
+            | 'calculator'
+            | 'file-text'
+            | 'file-signature'
+            | 'receipt'
+            | 'credit-card'
+            | 'camera'
+            | 'map-pin'
+            | 'truck'
+            | 'users'
+            | 'message-square'
+            | 'clipboard-list'
+            | 'layers'
+            | 'sparkles'
+            | 'shield-check'
+            | 'trending-up';
+          title: string;
+          body: string;
+          id?: string | null;
+        }[]
+      | null;
+    closing?: string | null;
+  };
+  howEyebrow?: string | null;
+  howTitle?: string | null;
+  sections?:
+    | {
+        title: string;
+        body: string;
+        bullets?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  asideVisual?: ('screen' | 'image' | 'none') | null;
+  asideShow?: boolean | null;
+  /**
+   * Upload a picture to replace the one shown above, or pick one from the Media Library. Remove it to go back to the product screen.
+   */
+  asideImage?: (number | null) | Media;
   asideScreen?:
     | (
         | 'dashboard'
@@ -1602,14 +1624,77 @@ export interface Industry {
         | 'concrete'
       )
     | null;
+  asideCaption?: string | null;
+  moreShow?: boolean | null;
+  moreEyebrow?: string | null;
+  moreTitle?: string | null;
   /**
-   * Used when no product screen is chosen.
+   * Leave empty to show all other industries. Each card shows that industry’s icon and card summary (edit them in that industry → Card and menu).
    */
-  heroImage?: (number | null) | Media;
+  moreIndustries?: (number | Industry)[] | null;
+  faqTitle?: string | null;
   /**
-   * Industry card illustration. Existing industries use their coded artwork.
+   * Shown on the page and published as FAQ structured data.
+   */
+  faqs?:
+    | {
+        q: string;
+        a: string;
+        id?: string | null;
+      }[]
+    | null;
+  closingTitle?: string | null;
+  closingBody?: string | null;
+  closingLabel?: string | null;
+  closingHref?: string | null;
+  icon:
+    | 'layout-grid'
+    | 'sparkles'
+    | 'panels-top-left'
+    | 'file-signature'
+    | 'calendar-check'
+    | 'smartphone'
+    | 'plug'
+    | 'droplets'
+    | 'layers'
+    | 'truck'
+    | 'package-open'
+    | 'paintbrush'
+    | 'briefcase-business'
+    | 'palette'
+    | 'gift';
+  navDescription?: string | null;
+  cardBlurb: string;
+  /**
+   * Optional. Existing industries use their coded artwork.
    */
   cardImage?: (number | null) | Media;
+  /**
+   * e.g. See Towing CRM. It goes to this industry’s page.
+   */
+  switcherButton?: string | null;
+  formFields?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * In order, e.g. New request → Quote prepared → Scheduled.
+   */
+  stages?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  stagesAreExamples?: boolean | null;
+  sample?: {
+    title?: string | null;
+    service?: string | null;
+    detail?: string | null;
+    crew?: string | null;
+  };
   meta?: {
     /**
      * The main search phrase this page answers. Optional; one page per phrase.
@@ -1671,6 +1756,10 @@ export interface Industry {
    */
   order?: number | null;
   showInNav?: boolean | null;
+  /**
+   * For reviewers. Not shown on the site.
+   */
+  guardrail?: string | null;
   seoScore?: ('good' | 'ok' | 'problem') | null;
   readabilityScore?: ('good' | 'ok' | 'problem') | null;
   createdBy?: (number | null) | User;
@@ -1687,40 +1776,21 @@ export interface Industry {
 export interface Feature {
   id: number;
   /**
-   * e.g. Website builder. Used as the breadcrumb and menu label.
+   * e.g. Website builder. Shown above the heading and used in menus.
    */
   eyebrow: string;
   heroTitle: string;
   heroAccent?: string | null;
   intro: string;
   cta: string;
-  sections?:
-    | {
-        title: string;
-        body: string;
-        bullets?:
-          | {
-              text: string;
-              id?: string | null;
-            }[]
-          | null;
-        note?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  guardrail?: string | null;
-  faqTitle?: string | null;
-  /**
-   * Shown on the page and published as FAQ structured data.
-   */
-  faqs?:
-    | {
-        q: string;
-        a: string;
-        id?: string | null;
-      }[]
-    | null;
+  ctaHref?: string | null;
+  secondaryLabel?: string | null;
+  secondaryHref?: string | null;
   visual: 'screen' | 'mobile';
+  /**
+   * Upload a picture to replace the one shown above, or pick one from the Media Library. Remove it to go back to the product screen.
+   */
+  heroImage?: (number | null) | Media;
   heroScreen?:
     | (
         | 'dashboard'
@@ -1747,7 +1817,50 @@ export interface Feature {
         | 'concrete'
       )
     | null;
+  previewLabel?: string | null;
+  detailEyebrow?: string | null;
+  detailTitle?: string | null;
+  sections?:
+    | {
+        title: string;
+        body: string;
+        bullets?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  guardrail?: string | null;
+  relatedTitle?: string | null;
+  relatedLinks?:
+    | {
+        label: string;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
   showMcpConnections?: boolean | null;
+  faqTitle?: string | null;
+  /**
+   * Shown on the page and published as FAQ structured data.
+   */
+  faqs?:
+    | {
+        q: string;
+        a: string;
+        id?: string | null;
+      }[]
+    | null;
+  closingTitle?: string | null;
+  closingBody?: string | null;
+  closingLabel?: string | null;
+  closingHref?: string | null;
+  closingSecondaryLabel?: string | null;
+  closingSecondaryHref?: string | null;
   icon?:
     | (
         | 'layout-grid'
@@ -1768,15 +1881,6 @@ export interface Feature {
       )
     | null;
   navDescription?: string | null;
-  /**
-   * The last part of the web address. Lowercase letters, numbers and hyphens.
-   */
-  slug: string;
-  order?: number | null;
-  showInNav?: boolean | null;
-  seoScore?: ('good' | 'ok' | 'problem') | null;
-  readabilityScore?: ('good' | 'ok' | 'problem') | null;
-  createdBy?: (number | null) | User;
   meta?: {
     /**
      * The main search phrase this page answers. Optional; one page per phrase.
@@ -1829,6 +1933,15 @@ export interface Feature {
      */
     cornerstone?: boolean | null;
   };
+  /**
+   * The last part of the web address. Lowercase letters, numbers and hyphens.
+   */
+  slug: string;
+  order?: number | null;
+  showInNav?: boolean | null;
+  seoScore?: ('good' | 'ok' | 'problem') | null;
+  readabilityScore?: ('good' | 'ok' | 'problem') | null;
+  createdBy?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1858,6 +1971,7 @@ export interface Integration {
    * Filled automatically when this integration has its own page.
    */
   guideHref?: string | null;
+  guideLabel?: string | null;
   hasPage?: boolean | null;
   hero: {
     /**
@@ -1878,6 +1992,8 @@ export interface Integration {
         }[]
       | null;
   };
+  stepsTitle?: string | null;
+  stepLabel?: string | null;
   setupSteps?:
     | {
         title: string;
@@ -1897,6 +2013,20 @@ export interface Integration {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Navy band at the end. Leave the heading empty to hide it.
+   */
+  cta?: {
+    title?: string | null;
+    body?: string | null;
+    ctas?:
+      | {
+          label: string;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
   /**
    * The last part of the web address. Lowercase letters, numbers and hyphens.
    */
@@ -1997,6 +2127,10 @@ export interface LandingPage {
         }[]
       | null;
   };
+  /**
+   * Upload a picture to replace the one shown above, or pick one from the Media Library. Remove it to go back to the product screen.
+   */
+  heroImage?: (number | null) | Media;
   heroScreen?:
     | (
         | 'dashboard'
@@ -2023,7 +2157,6 @@ export interface LandingPage {
         | 'concrete'
       )
     | null;
-  heroImage?: (number | null) | Media;
   benefits: {
     /**
      * Small label above the heading.
@@ -2178,20 +2311,14 @@ export interface Testimonial {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Write in the first tab, add a cover image and category in the second. The summary on the blog page is taken from your first lines automatically.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
 export interface Post {
   id: number;
-  /**
-   * The H1 of the article.
-   */
   title: string;
-  /**
-   * One or two sentences for the blog list and RSS.
-   */
-  excerpt: string;
-  featuredImage: number | Media;
   content: {
     root: {
       type: string;
@@ -2207,6 +2334,19 @@ export interface Post {
     };
     [k: string]: unknown;
   };
+  /**
+   * Shown at the top of the article and on the blog page. Landscape, at least 1600 px wide. Click it to replace it.
+   */
+  featuredImage: number | Media;
+  /**
+   * The first one is the main category. Create new categories under Blog → Categories; they appear as tabs on the blog page.
+   */
+  categories?: (number | Category)[] | null;
+  tags?: (number | Tag)[] | null;
+  /**
+   * Set automatically on first publish.
+   */
+  publishedDate?: string | null;
   relatedPosts?: (number | Post)[] | null;
   /**
    * Navy band at the end. Leave the heading empty to hide it.
@@ -2289,17 +2429,9 @@ export interface Post {
    * The last part of the web address. Lowercase letters, numbers and hyphens.
    */
   slug: string;
-  authors: (number | Author)[];
-  categories?: (number | Category)[] | null;
-  /**
-   * Used in the breadcrumb and title templates.
-   */
+  excerpt?: string | null;
   primaryCategory?: (number | null) | Category;
-  tags?: (number | Tag)[] | null;
-  /**
-   * Set on first publish.
-   */
-  publishedDate?: string | null;
+  authors?: (number | Author)[] | null;
   /**
    * Changes only when the article text changes.
    */
@@ -2313,87 +2445,6 @@ export interface Post {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Real people only. Shown on articles and at /blog/author/<address>.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "authors".
- */
-export interface Author {
-  id: number;
-  name: string;
-  jobTitle?: string | null;
-  bio: string;
-  photo?: (number | null) | Media;
-  profiles?:
-    | {
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * The last part of the web address. Lowercase letters, numbers and hyphens.
-   */
-  slug: string;
-  seoScore?: ('good' | 'ok' | 'problem') | null;
-  readabilityScore?: ('good' | 'ok' | 'problem') | null;
-  createdBy?: (number | null) | User;
-  meta?: {
-    /**
-     * The main search phrase this page answers. Optional; one page per phrase.
-     */
-    focusKeyphrase?: string | null;
-    /**
-     * Shorter label for breadcrumbs. Defaults to the page name.
-     */
-    breadcrumbTitle?: string | null;
-    relatedKeyphrases?:
-      | {
-          phrase: string;
-          id?: string | null;
-        }[]
-      | null;
-    title?: string | null;
-    description?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (number | null) | Media;
-    /**
-     * Defaults to the SEO title.
-     */
-    ogTitle?: string | null;
-    /**
-     * Defaults to the meta description.
-     */
-    ogDescription?: string | null;
-    twitterTitle?: string | null;
-    twitterCard?: ('summary_large_image' | 'summary') | null;
-    twitterDescription?: string | null;
-    noindex?: boolean | null;
-    nofollow?: boolean | null;
-    noarchive?: boolean | null;
-    nosnippet?: boolean | null;
-    excludeFromSitemap?: boolean | null;
-    maxImagePreview?: ('large' | 'standard' | 'none') | null;
-    /**
-     * Leave empty: the page points to its own address. Only override for true duplicates.
-     */
-    canonical?: string | null;
-    /**
-     * Structured data always describes only what is visible on the page.
-     */
-    schemaType?:
-      ('auto' | 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'Article' | 'NewsArticle') | null;
-    /**
-     * Your most important pages; suggested first for internal links.
-     */
-    cornerstone?: boolean | null;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "categories".
  */
@@ -2402,6 +2453,10 @@ export interface Category {
   title: string;
   description?: string | null;
   noindex?: boolean | null;
+  showInNav?: boolean | null;
+  /**
+   * Lower numbers come first in the blog tabs.
+   */
   order?: number | null;
   /**
    * The last part of the web address. Lowercase letters, numbers and hyphens.
@@ -2478,6 +2533,87 @@ export interface Tag {
    */
   slug: string;
   createdBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Retired: articles no longer show an author.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "authors".
+ */
+export interface Author {
+  id: number;
+  name: string;
+  jobTitle?: string | null;
+  bio: string;
+  photo?: (number | null) | Media;
+  profiles?:
+    | {
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The last part of the web address. Lowercase letters, numbers and hyphens.
+   */
+  slug: string;
+  seoScore?: ('good' | 'ok' | 'problem') | null;
+  readabilityScore?: ('good' | 'ok' | 'problem') | null;
+  createdBy?: (number | null) | User;
+  meta?: {
+    /**
+     * The main search phrase this page answers. Optional; one page per phrase.
+     */
+    focusKeyphrase?: string | null;
+    /**
+     * Shorter label for breadcrumbs. Defaults to the page name.
+     */
+    breadcrumbTitle?: string | null;
+    relatedKeyphrases?:
+      | {
+          phrase: string;
+          id?: string | null;
+        }[]
+      | null;
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    /**
+     * Defaults to the SEO title.
+     */
+    ogTitle?: string | null;
+    /**
+     * Defaults to the meta description.
+     */
+    ogDescription?: string | null;
+    twitterTitle?: string | null;
+    twitterCard?: ('summary_large_image' | 'summary') | null;
+    twitterDescription?: string | null;
+    noindex?: boolean | null;
+    nofollow?: boolean | null;
+    noarchive?: boolean | null;
+    nosnippet?: boolean | null;
+    excludeFromSitemap?: boolean | null;
+    maxImagePreview?: ('large' | 'standard' | 'none') | null;
+    /**
+     * Leave empty: the page points to its own address. Only override for true duplicates.
+     */
+    canonical?: string | null;
+    /**
+     * Structured data always describes only what is visible on the page.
+     */
+    schemaType?:
+      ('auto' | 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'Article' | 'NewsArticle') | null;
+    /**
+     * Your most important pages; suggested first for internal links.
+     */
+    cornerstone?: boolean | null;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -2720,6 +2856,59 @@ export interface AuditLog {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reviews".
+ */
+export interface Review {
+  id: number;
+  collection: string;
+  docId: string;
+  title?: string | null;
+  path?: string | null;
+  state: 'draft' | 'pending' | 'changes' | 'approved' | 'scheduled' | 'published';
+  approvedVersion?: string | null;
+  approvedBy?: (number | null) | User;
+  approvedAt?: string | null;
+  publishAt?: string | null;
+  submittedBy?: (number | null) | User;
+  note?: string | null;
+  events?:
+    | {
+        action: string;
+        by?: (number | null) | User;
+        byLabel?: string | null;
+        at: string;
+        versionId?: string | null;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  comments?:
+    | {
+        by?: (number | null) | User;
+        byLabel?: string | null;
+        at: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notifications".
+ */
+export interface Notification {
+  id: number;
+  user: number | User;
+  message: string;
+  href?: string | null;
+  read?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -2787,7 +2976,7 @@ export interface PayloadJob {
     | {
         executedAt: string;
         completedAt: string;
-        taskSlug: 'inline' | 'revalidate';
+        taskSlug: 'inline' | 'revalidate' | 'publishScheduled';
         taskID: string;
         input?:
           | {
@@ -2820,7 +3009,7 @@ export interface PayloadJob {
         id?: string | null;
       }[]
     | null;
-  taskSlug?: ('inline' | 'revalidate') | null;
+  taskSlug?: ('inline' | 'revalidate' | 'publishScheduled') | null;
   queue?: string | null;
   waitUntil?: string | null;
   processing?: boolean | null;
@@ -2901,6 +3090,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'audit-log';
         value: number | AuditLog;
+      } | null)
+    | ({
+        relationTo: 'reviews';
+        value: number | Review;
+      } | null)
+    | ({
+        relationTo: 'notifications';
+        value: number | Notification;
       } | null);
   globalSlug?: string | null;
   user:
@@ -3874,6 +4071,22 @@ export interface PagesSelect<T extends boolean = true> {
                     id?: T;
                   };
             };
+        asideLinks?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+        form?:
+          | T
+          | {
+              submitLabel?: T;
+              submitResellerLabel?: T;
+              privacyText?: T;
+              privacyLinkLabel?: T;
+              privacyHref?: T;
+            };
         faqTitle?: T;
         faqs?:
           | T
@@ -4011,10 +4224,37 @@ export interface PagesSelect<T extends boolean = true> {
 export interface IndustriesSelect<T extends boolean = true> {
   name?: T;
   navName?: T;
+  heroEyebrow?: T;
   heroTitle?: T;
   heroAccent?: T;
   intro?: T;
   cta?: T;
+  ctaHref?: T;
+  secondaryLabel?: T;
+  secondaryHref?: T;
+  heroVisual?: T;
+  heroImage?: T;
+  heroScreen?: T;
+  heroCaption?: T;
+  about?:
+    | T
+    | {
+        show?: T;
+        eyebrow?: T;
+        title?: T;
+        body?: T;
+        points?:
+          | T
+          | {
+              icon?: T;
+              title?: T;
+              body?: T;
+              id?: T;
+            };
+        closing?: T;
+      };
+  howEyebrow?: T;
+  howTitle?: T;
   sections?:
     | T
     | {
@@ -4029,7 +4269,15 @@ export interface IndustriesSelect<T extends boolean = true> {
         note?: T;
         id?: T;
       };
-  guardrail?: T;
+  asideVisual?: T;
+  asideShow?: T;
+  asideImage?: T;
+  asideScreen?: T;
+  asideCaption?: T;
+  moreShow?: T;
+  moreEyebrow?: T;
+  moreTitle?: T;
+  moreIndustries?: T;
   faqTitle?: T;
   faqs?:
     | T
@@ -4038,8 +4286,15 @@ export interface IndustriesSelect<T extends boolean = true> {
         a?: T;
         id?: T;
       };
-  cardBlurb?: T;
+  closingTitle?: T;
+  closingBody?: T;
+  closingLabel?: T;
+  closingHref?: T;
+  icon?: T;
   navDescription?: T;
+  cardBlurb?: T;
+  cardImage?: T;
+  switcherButton?: T;
   formFields?:
     | T
     | {
@@ -4061,11 +4316,6 @@ export interface IndustriesSelect<T extends boolean = true> {
         detail?: T;
         crew?: T;
       };
-  icon?: T;
-  heroScreen?: T;
-  asideScreen?: T;
-  heroImage?: T;
-  cardImage?: T;
   meta?:
     | T
     | {
@@ -4098,6 +4348,7 @@ export interface IndustriesSelect<T extends boolean = true> {
   slug?: T;
   order?: T;
   showInNav?: T;
+  guardrail?: T;
   seoScore?: T;
   readabilityScore?: T;
   createdBy?: T;
@@ -4115,6 +4366,15 @@ export interface FeaturesSelect<T extends boolean = true> {
   heroAccent?: T;
   intro?: T;
   cta?: T;
+  ctaHref?: T;
+  secondaryLabel?: T;
+  secondaryHref?: T;
+  visual?: T;
+  heroImage?: T;
+  heroScreen?: T;
+  previewLabel?: T;
+  detailEyebrow?: T;
+  detailTitle?: T;
   sections?:
     | T
     | {
@@ -4130,6 +4390,15 @@ export interface FeaturesSelect<T extends boolean = true> {
         id?: T;
       };
   guardrail?: T;
+  relatedTitle?: T;
+  relatedLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  showMcpConnections?: T;
   faqTitle?: T;
   faqs?:
     | T
@@ -4138,17 +4407,14 @@ export interface FeaturesSelect<T extends boolean = true> {
         a?: T;
         id?: T;
       };
-  visual?: T;
-  heroScreen?: T;
-  showMcpConnections?: T;
+  closingTitle?: T;
+  closingBody?: T;
+  closingLabel?: T;
+  closingHref?: T;
+  closingSecondaryLabel?: T;
+  closingSecondaryHref?: T;
   icon?: T;
   navDescription?: T;
-  slug?: T;
-  order?: T;
-  showInNav?: T;
-  seoScore?: T;
-  readabilityScore?: T;
-  createdBy?: T;
   meta?:
     | T
     | {
@@ -4178,6 +4444,12 @@ export interface FeaturesSelect<T extends boolean = true> {
         schemaType?: T;
         cornerstone?: T;
       };
+  slug?: T;
+  order?: T;
+  showInNav?: T;
+  seoScore?: T;
+  readabilityScore?: T;
+  createdBy?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -4199,6 +4471,7 @@ export interface IntegrationsSelect<T extends boolean = true> {
   sourceBrands?: T;
   sourcesNote?: T;
   guideHref?: T;
+  guideLabel?: T;
   hasPage?: T;
   hero?:
     | T
@@ -4215,6 +4488,8 @@ export interface IntegrationsSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  stepsTitle?: T;
+  stepLabel?: T;
   setupSteps?:
     | T
     | {
@@ -4230,6 +4505,19 @@ export interface IntegrationsSelect<T extends boolean = true> {
         q?: T;
         a?: T;
         id?: T;
+      };
+  cta?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        ctas?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
       };
   slug?: T;
   order?: T;
@@ -4292,8 +4580,8 @@ export interface LandingPagesSelect<T extends boolean = true> {
               id?: T;
             };
       };
-  heroScreen?: T;
   heroImage?: T;
+  heroScreen?: T;
   benefits?:
     | T
     | {
@@ -4388,9 +4676,11 @@ export interface LandingPagesSelect<T extends boolean = true> {
  */
 export interface PostsSelect<T extends boolean = true> {
   title?: T;
-  excerpt?: T;
-  featuredImage?: T;
   content?: T;
+  featuredImage?: T;
+  categories?: T;
+  tags?: T;
+  publishedDate?: T;
   relatedPosts?: T;
   cta?:
     | T
@@ -4443,11 +4733,9 @@ export interface PostsSelect<T extends boolean = true> {
         cornerstone?: T;
       };
   slug?: T;
-  authors?: T;
-  categories?: T;
+  excerpt?: T;
   primaryCategory?: T;
-  tags?: T;
-  publishedDate?: T;
+  authors?: T;
   updatedDate?: T;
   readingTime?: T;
   seoScore?: T;
@@ -4598,6 +4886,7 @@ export interface CategoriesSelect<T extends boolean = true> {
   title?: T;
   description?: T;
   noindex?: T;
+  showInNav?: T;
   order?: T;
   slug?: T;
   seoScore?: T;
@@ -4816,6 +5105,57 @@ export interface AuditLogSelect<T extends boolean = true> {
         to?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reviews_select".
+ */
+export interface ReviewsSelect<T extends boolean = true> {
+  collection?: T;
+  docId?: T;
+  title?: T;
+  path?: T;
+  state?: T;
+  approvedVersion?: T;
+  approvedBy?: T;
+  approvedAt?: T;
+  publishAt?: T;
+  submittedBy?: T;
+  note?: T;
+  events?:
+    | T
+    | {
+        action?: T;
+        by?: T;
+        byLabel?: T;
+        at?: T;
+        versionId?: T;
+        note?: T;
+        id?: T;
+      };
+  comments?:
+    | T
+    | {
+        by?: T;
+        byLabel?: T;
+        at?: T;
+        body?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notifications_select".
+ */
+export interface NotificationsSelect<T extends boolean = true> {
+  user?: T;
+  message?: T;
+  href?: T;
+  read?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -5064,6 +5404,29 @@ export interface Navigation {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Menu names, the heading inside each menu, and the phone menu. Leave a field empty to use the default shown in grey.
+   */
+  headerText?: {
+    productLabel?: string | null;
+    industriesLabel?: string | null;
+    solutionsLabel?: string | null;
+    productHeading?: string | null;
+    industriesHeading?: string | null;
+    solutionsHeading?: string | null;
+    productFootTitle?: string | null;
+    productFootText?: string | null;
+    productFootHref?: string | null;
+    loginLabel?: string | null;
+    mobileLinks?:
+      | {
+          label: string;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+    mobileTagline?: string | null;
+  };
   footerTagline?: string | null;
   invitationKicker?: string | null;
   invitationLines?: string | null;
@@ -5094,6 +5457,7 @@ export interface Navigation {
         id?: string | null;
       }[]
     | null;
+  copyright?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -5119,6 +5483,13 @@ export interface SharedSection {
           id?: string | null;
         }[]
       | null;
+    ctas?:
+      | {
+          label: string;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
   };
   testimonials: {
     title: string;
@@ -5139,6 +5510,29 @@ export interface SharedSection {
         }[]
       | null;
   };
+  otherServices?: {
+    show?: boolean | null;
+    tabLabel?: string | null;
+    eyebrow?: string | null;
+    title?: string | null;
+    accent?: string | null;
+    blurb?: string | null;
+    fact1Label?: string | null;
+    fact1Text?: string | null;
+    fact2Label?: string | null;
+    fact2Text?: string | null;
+    buttonLabel?: string | null;
+    buttonHref?: string | null;
+  };
+  labels?: {
+    faqEyebrow?: string | null;
+    withSideKick?: string | null;
+    blogAll?: string | null;
+    blogLatest?: string | null;
+    blogRelated?: string | null;
+    blogToc?: string | null;
+    switcherFormLabel?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -5147,6 +5541,24 @@ export interface SharedSection {
  * via the `definition` "link-report".
  */
 export interface LinkReport {
+  id: number;
+  report?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "search-report".
+ */
+export interface SearchReport {
   id: number;
   report?:
     | {
@@ -5260,6 +5672,28 @@ export interface NavigationSelect<T extends boolean = true> {
         href?: T;
         id?: T;
       };
+  headerText?:
+    | T
+    | {
+        productLabel?: T;
+        industriesLabel?: T;
+        solutionsLabel?: T;
+        productHeading?: T;
+        industriesHeading?: T;
+        solutionsHeading?: T;
+        productFootTitle?: T;
+        productFootText?: T;
+        productFootHref?: T;
+        loginLabel?: T;
+        mobileLinks?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+        mobileTagline?: T;
+      };
   footerTagline?: T;
   invitationKicker?: T;
   invitationLines?: T;
@@ -5290,6 +5724,7 @@ export interface NavigationSelect<T extends boolean = true> {
         href?: T;
         id?: T;
       };
+  copyright?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -5310,6 +5745,13 @@ export interface SharedSectionsSelect<T extends boolean = true> {
           | {
               title?: T;
               body?: T;
+              id?: T;
+            };
+        ctas?:
+          | T
+          | {
+              label?: T;
+              href?: T;
               id?: T;
             };
       };
@@ -5333,6 +5775,33 @@ export interface SharedSectionsSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  otherServices?:
+    | T
+    | {
+        show?: T;
+        tabLabel?: T;
+        eyebrow?: T;
+        title?: T;
+        accent?: T;
+        blurb?: T;
+        fact1Label?: T;
+        fact1Text?: T;
+        fact2Label?: T;
+        fact2Text?: T;
+        buttonLabel?: T;
+        buttonHref?: T;
+      };
+  labels?:
+    | T
+    | {
+        faqEyebrow?: T;
+        withSideKick?: T;
+        blogAll?: T;
+        blogLatest?: T;
+        blogRelated?: T;
+        blogToc?: T;
+        switcherFormLabel?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -5342,6 +5811,16 @@ export interface SharedSectionsSelect<T extends boolean = true> {
  * via the `definition` "link-report_select".
  */
 export interface LinkReportSelect<T extends boolean = true> {
+  report?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "search-report_select".
+ */
+export interface SearchReportSelect<T extends boolean = true> {
   report?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -5372,6 +5851,18 @@ export interface TaskRevalidate {
       | number
       | boolean
       | null;
+  };
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskPublishScheduled".
+ */
+export interface TaskPublishScheduled {
+  input: {
+    collection: string;
+    id: string;
+    versionId: string;
   };
   output?: unknown;
 }

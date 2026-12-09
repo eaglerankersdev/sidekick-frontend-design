@@ -1,5 +1,5 @@
 import { draftMode } from "next/headers";
-import type { Author, CaseStudy, Category, Feature, Industry, Integration, LandingPage, Navigation, Page, Post, SharedSection, SiteSetting, Testimonial } from "./cms-types";
+import type { CaseStudy, Category, Feature, Industry, Integration, LandingPage, Navigation, Page, Post, SharedSection, SiteSetting, Testimonial } from "./cms-types";
 
 /**
  * Read-only client for SideKick CMS. Published content is cached under tags the CMS refreshes on publish
@@ -86,10 +86,9 @@ export const getShared = () => cms<SharedSection>("globals/shared-sections", { d
 type Paged<T> = { docs: T[]; totalPages: number; page: number; totalDocs: number };
 export const POSTS_PER_PAGE = 12;
 
-export async function listPosts(opts: { page?: number; category?: string | number; author?: string | number; limit?: number } = {}) {
+export async function listPosts(opts: { page?: number; category?: string | number; limit?: number } = {}) {
   const params: Record<string, string> = { sort: "-publishedDate", limit: String(opts.limit ?? POSTS_PER_PAGE), page: String(opts.page ?? 1) };
   if (opts.category) params["where[categories][in]"] = String(opts.category);
-  if (opts.author) params["where[authors][in]"] = String(opts.author);
   return cms<Paged<Post>>("posts", params, ["blog"]);
 }
 
@@ -100,13 +99,18 @@ export async function getPost(slug: string) {
 
 export const listCategories = async () => (await cms<List<Category>>("categories", { sort: "order", limit: "100" }, ["blog"])).docs;
 
-export async function getCategory(slug: string) {
-  const { docs } = await cms<List<Category>>("categories", { ...eq("slug", slug), limit: "1" }, [`path:/blog/category/${slug}`, "blog"]);
-  return docs[0] ?? null;
+/** Categories shown as blog tabs: switched on by the team and used by at least one published article. */
+export async function blogTopics() {
+  const [categories, posts] = await Promise.all([
+    listCategories(),
+    cms<List<Post>>("posts", { limit: "500", depth: "0", "select[categories]": "true" }, ["blog"]),
+  ]);
+  const used = new Set(posts.docs.flatMap((p) => (p.categories ?? []).map((c) => String(typeof c === "object" && c ? c.id : c))));
+  return categories.filter((c) => c.showInNav !== false && used.has(String(c.id)));
 }
 
-export async function getAuthor(slug: string) {
-  const { docs } = await cms<List<Author>>("authors", { ...eq("slug", slug), limit: "1" }, [`path:/blog/author/${slug}`, "blog"]);
+export async function getCategory(slug: string) {
+  const { docs } = await cms<List<Category>>("categories", { ...eq("slug", slug), limit: "1" }, [`path:/blog/category/${slug}`, "blog"]);
   return docs[0] ?? null;
 }
 
@@ -138,10 +142,10 @@ export async function redirectMap() {
 
 export const getSettings = () => cms<SiteSetting>("globals/site-settings", { depth: "1" }, ["settings"]);
 
-type SitemapDoc = { id: number | string; categories?: (number | string)[] | null; authors?: (number | string)[] | null; slug?: string; path?: string; template?: string; updatedAt: string; updatedDate?: string | null; publishedDate?: string | null; hasPage?: boolean | null; noindex?: boolean | null; legal?: { approvalReference?: string | null } | null; meta?: { noindex?: boolean | null; excludeFromSitemap?: boolean | null } | null };
+type SitemapDoc = { id: number | string; categories?: (number | string)[] | null; slug?: string; path?: string; template?: string; updatedAt: string; updatedDate?: string | null; publishedDate?: string | null; hasPage?: boolean | null; noindex?: boolean | null; legal?: { approvalReference?: string | null } | null; meta?: { noindex?: boolean | null; excludeFromSitemap?: boolean | null } | null };
 /** Published documents of a collection with only the fields the sitemap needs. */
 export async function sitemapDocs(collection: string) {
-  const select = ["slug", "path", "template", "categories", "authors", "updatedAt", "updatedDate", "publishedDate", "hasPage", "noindex", "legal", "meta"];
+  const select = ["slug", "path", "template", "categories", "updatedAt", "updatedDate", "publishedDate", "hasPage", "noindex", "legal", "meta"];
   const params: Record<string, string> = { limit: "5000", depth: "0", pagination: "false" };
   select.forEach((f) => (params[`select[${f}]`] = "true"));
   return (await cms<List<SitemapDoc>>(collection, params, [collection, "sitemap"])).docs;

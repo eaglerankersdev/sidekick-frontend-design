@@ -6,7 +6,8 @@ import { getPage } from "@/lib/cms";
 import { content, faqItems, type Section } from "@/lib/cms-section";
 import { pageMetadata } from "@/lib/seo";
 import { faqPage, JsonLd } from "@/lib/jsonld";
-import { PageHero, FAQ, CTASection, ctaProps } from "@/components/marketing/ui";
+import { PageHero, CTASection, ctaProps } from "@/components/marketing/ui";
+import { FAQ } from "@/components/marketing/SiteFAQ";
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata((await getPage("referrals")).meta, "/referrals");

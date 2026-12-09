@@ -31,12 +31,14 @@ export function DemoLeadForm({
   defaultPlan,
   defaultMessage,
   idempotencyKey,
+  labels = {},
 }: {
   defaultAudience?: "provider" | "reseller";
   defaultIndustry?: string;
   defaultPlan?: PlanKey | null;
   defaultMessage?: string;
   idempotencyKey: string;
+  labels?: { submitLabel?: string | null; submitResellerLabel?: string | null; privacyText?: string | null; privacyLinkLabel?: string | null; privacyHref?: string | null };
 }) {
   const [state, action, pending] = useActionState(submitLead, initial);
   const [audience, setAudience] = useState<"provider" | "reseller">(defaultAudience);
@@ -186,15 +188,15 @@ export function DemoLeadForm({
               <Loader2 aria-hidden className="animate-spin" /> Sending
             </>
           ) : audience === "reseller" ? (
-            "Discuss White-Label"
+            labels.submitResellerLabel || "Discuss White-Label"
           ) : (
-            "Book a Demo"
+            labels.submitLabel || "Book a Demo"
           )}
         </button>
         <span className="text-[0.85rem] text-muted">
-          We use this only to respond to you. See our{" "}
-          <a href="/privacy" className="font-bold text-cobalt underline-offset-4 hover:underline">
-            privacy policy
+          {labels.privacyText ?? "We use this only to respond to you. See our"}{" "}
+          <a href={labels.privacyHref || "/privacy"} className="font-bold text-cobalt underline-offset-4 hover:underline">
+            {labels.privacyLinkLabel ?? "privacy policy"}
           </a>
           .
         </span>

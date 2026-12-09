@@ -5,7 +5,8 @@ import { ArrowRight, CalendarCheck, MailCheck, ShieldCheck } from "lucide-react"
 import { getPage } from "@/lib/cms";
 import { content, faqItems, type Section } from "@/lib/cms-section";
 import { pageMetadata } from "@/lib/seo";
-import { PageHero, FAQ } from "@/components/marketing/ui";
+import { PageHero } from "@/components/marketing/ui";
+import { FAQ } from "@/components/marketing/SiteFAQ";
 import { DemoLeadForm } from "@/components/marketing/DemoLeadForm";
 import { section, textLink, wrap } from "@/components/marketing/tw";
 import { faqPage, JsonLd } from "@/lib/jsonld";
@@ -55,6 +56,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               defaultPlan={parsePlanKey(sp.plan)}
               defaultMessage={sp.topic === "referral" ? "We are an existing SideKick CRM customer and would like to ask about referring another service business." : undefined}
               idempotencyKey={randomUUID()}
+              labels={(c as { form?: Record<string, string | null> }).form ?? {}}
             />
           </div>
           <aside className="grid gap-2 lg:sticky lg:top-[calc(var(--header-h)+32px)]">
@@ -70,12 +72,14 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               ))}
             </ul>
             <div className="flex flex-wrap gap-5 px-1 py-2">
-              <Link href="/pricing" className={textLink}>
-                Pricing <ArrowRight aria-hidden />
-              </Link>
-              <Link href="/industries" className={textLink}>
-                Industries <ArrowRight aria-hidden />
-              </Link>
+              {((c as { asideLinks?: { label: string; href: string }[] | null }).asideLinks ?? [
+                { label: "Pricing", href: "/pricing" },
+                { label: "Industries", href: "/industries" },
+              ]).map((l) => (
+                <Link key={l.href} href={l.href} className={textLink}>
+                  {l.label} <ArrowRight aria-hidden />
+                </Link>
+              ))}
             </div>
           </aside>
         </div>

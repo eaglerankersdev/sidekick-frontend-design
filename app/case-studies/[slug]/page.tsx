@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Breadcrumbs, CTASection, FAQ, ctaProps } from "@/components/marketing/ui";
+import { Breadcrumbs, CTASection, ctaProps } from "@/components/marketing/ui";
+import { FAQ } from "@/components/marketing/SiteFAQ";
 import { findPage, getCaseStudy } from "@/lib/cms";
 import type { Section } from "@/lib/cms-section";
 import type { Media, Testimonial } from "@/lib/cms-types";

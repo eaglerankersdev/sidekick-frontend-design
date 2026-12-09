@@ -100,13 +100,13 @@ export function CTASection({
 }
 
 /* ---------- FAQ (native details, keyboard accessible, no JS needed) ---------- */
-export function FAQ({ items, title = "Frequently asked questions" }: { items: { q: string; a: string }[]; title?: string }) {
+export function FAQ({ items, title = "Frequently asked questions", eyebrow = "FAQ" }: { items: { q: string; a: string }[]; title?: string; eyebrow?: string | null }) {
   return (
     <section className="section section--white">
       <div className="container">
         <div className={styles.faqWrap}>
           <div className="section-head">
-            <span className="eyebrow">FAQ</span>
+            {eyebrow && <span className="eyebrow">{eyebrow}</span>}
             <h2>{title}</h2>
           </div>
           <div className={styles.faqList} data-reveal-stagger>

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { authorsOf, formatDate, PostMeta, PostRows, primaryCategory } from "@/components/blog/PostList";
-import { Breadcrumbs, CTASection, FAQ, ctaProps } from "@/components/marketing/ui";
-import { findPage, getPost, listPosts } from "@/lib/cms";
+import { formatDate, PostGrid, PostMeta, primaryCategory } from "@/components/blog/PostList";
+import { Breadcrumbs, CTASection, ctaProps } from "@/components/marketing/ui";
+import { FAQ } from "@/components/marketing/SiteFAQ";
+import { findPage, getPost, getShared, listPosts } from "@/lib/cms";
 import type { Section } from "@/lib/cms-section";
 import type { Media, Post, Tag } from "@/lib/cms-types";
 import { absolute, breadcrumbList, faqPage, JsonLd } from "@/lib/jsonld";
@@ -26,17 +26,16 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPost((await params).slug);
   if (!post) return {};
-  const meta = await seoFor({ ...post.meta, description: post.meta?.description ?? post.excerpt }, `/blog/${post.slug}`, post.title, { kind: "posts" });
+  const meta = await seoFor({ ...post.meta, description: post.meta?.description ?? post.excerpt ?? undefined }, `/blog/${post.slug}`, post.title, { kind: "posts" });
   const image = mediaUrl(post.featuredImage as Media, "feature");
   return {
     ...meta,
     openGraph: {
       type: "article",
       title: post.meta?.ogTitle ?? (meta.title as string | undefined) ?? post.title,
-      description: post.meta?.ogDescription ?? post.meta?.description ?? post.excerpt,
+      description: post.meta?.ogDescription ?? post.meta?.description ?? post.excerpt ?? undefined,
       publishedTime: post.publishedDate ?? undefined,
       modifiedTime: post.updatedDate ?? post.publishedDate ?? undefined,
-      authors: authorsOf(post).map((a) => a.name),
       ...(image ? { images: [{ url: image }] } : {}),
     },
   };
@@ -56,11 +55,12 @@ export default async function PostPage({ params }: Props) {
   const index = await findPage("blog");
   if (!post || !index) return resolveMissing(`/blog/${slug}`);
   const category = primaryCategory(post);
-  const authors = authorsOf(post);
   const toc = outline(post.content as never);
   const image = typeof post.featuredImage === "object" ? (post.featuredImage as Media) : null;
   const imageSrc = mediaUrl(image, "hero");
-  const more = await related(post);
+  const [more, shared] = await Promise.all([related(post), getShared().catch(() => null)]);
+  const tocTitle = shared?.labels?.blogToc ?? "On this page";
+  const relatedTitle = shared?.labels?.blogRelated ?? "Related articles";
   const faqs = (post.faqs ?? []).map(({ q, a }) => ({ q, a }));
   const tags = (post.tags ?? []).filter((t): t is Tag => typeof t === "object" && t !== null);
   const cta = (post.cta?.title ? post.cta : (index.blog as unknown as { cta?: Section })?.cta) as Section | undefined;
@@ -74,12 +74,12 @@ export default async function PostPage({ params }: Props) {
             "@context": "https://schema.org",
             "@type": "BlogPosting",
             headline: post.title,
-            description: post.excerpt,
+            description: post.meta?.description ?? post.excerpt ?? undefined,
             mainEntityOfPage: absolute(`/blog/${post.slug}`),
             ...(imageSrc ? { image: [imageSrc] } : {}),
             datePublished: post.publishedDate,
             dateModified: post.updatedDate ?? post.publishedDate,
-            author: authors.map((a) => ({ "@type": "Person", name: a.name, url: absolute(`/blog/author/${a.slug}`) })),
+            author: { "@type": "Organization", name: "SideKick CRM", url: absolute("/") },
             publisher: { "@type": "Organization", name: "SideKick CRM", logo: { "@type": "ImageObject", url: absolute("/brand/sidekick-crm-logo.png") } },
           },
           breadcrumbList([{ name: "Home", path: "/" }, ...crumbs]),
@@ -96,7 +96,6 @@ export default async function PostPage({ params }: Props) {
               </Link>
             )}
             <h1 className="mt-3 text-h1 leading-[1.06] font-bold text-navy text-balance">{post.title}</h1>
-            <p className="mt-5 max-w-[62ch] text-lead leading-[1.55] text-muted">{post.excerpt}</p>
             <PostMeta post={post} className="mt-6" />
             {post.updatedDate && (
               <p className="mt-1 text-[0.92rem] text-muted">
@@ -121,7 +120,7 @@ export default async function PostPage({ params }: Props) {
           <div className="min-w-0">
             {toc.length > 2 && (
               <details className="mb-8 rounded-lg bg-canvas p-4 lg:hidden">
-                <summary className="cursor-pointer font-bold text-navy">On this page</summary>
+                <summary className="cursor-pointer font-bold text-navy">{tocTitle}</summary>
                 <ol className="mt-3 grid list-none gap-2 pl-0">
                   {toc.map((h) => (
                     <li key={h.id} className={h.level === 3 ? "pl-4" : ""}>
@@ -139,33 +138,12 @@ export default async function PostPage({ params }: Props) {
               </p>
             )}
 
-            {authors.map((a) => {
-              const photo = typeof a.photo === "object" ? (a.photo as Media) : null;
-              const src = mediaUrl(photo, "thumbnail");
-              return (
-                <aside key={a.id} aria-label={`About ${a.name}`} className="mt-10 flex max-w-[70ch] gap-5 rounded-xl bg-canvas p-6">
-                  {photo && src ? (
-                    <Image src={src} alt={photo.alt} width={72} height={72} className="size-[72px] shrink-0 rounded-full object-cover" />
-                  ) : (
-                    <span aria-hidden className="grid size-[72px] shrink-0 place-items-center rounded-full bg-ice text-2xl font-bold text-cobalt">{a.name.charAt(0)}</span>
-                  )}
-                  <div>
-                    <p className="font-bold text-navy">{a.name}</p>
-                    {a.jobTitle && <p className="text-[0.92rem] text-muted">{a.jobTitle}</p>}
-                    <p className="mt-2 text-[0.98rem]">{a.bio}</p>
-                    <Link href={`/blog/author/${a.slug}`} className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-bold text-cobalt hover:underline">
-                      More from {a.name} <ArrowRight aria-hidden className="size-4" />
-                    </Link>
-                  </div>
-                </aside>
-              );
-            })}
           </div>
 
           {toc.length > 2 && (
-            <nav aria-label="On this page" className="hidden lg:block">
+            <nav aria-label={tocTitle} className="hidden lg:block">
               <div className="sticky top-[calc(var(--header-h)+32px)]">
-                <p className="font-bold text-navy">On this page</p>
+                <p className="font-bold text-navy">{tocTitle}</p>
                 <ol className="mt-3 grid list-none gap-1 border-l border-line pl-0">
                   {toc.map((h) => (
                     <li key={h.id}>
@@ -186,8 +164,8 @@ export default async function PostPage({ params }: Props) {
       {more.length > 0 && (
         <section className="section" aria-labelledby="related-heading">
           <div className="container">
-            <h2 id="related-heading" className="text-[clamp(1.5rem,1.2rem+1vw,2rem)] font-bold text-navy">Related articles</h2>
-            <PostRows posts={more} />
+            <h2 id="related-heading" className="text-[clamp(1.5rem,1.2rem+1vw,2rem)] font-bold text-navy">{relatedTitle}</h2>
+            <div className="mt-8"><PostGrid posts={more} /></div>
           </div>
         </section>
       )}
