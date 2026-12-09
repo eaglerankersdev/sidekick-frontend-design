@@ -1,0 +1,6889 @@
+{
+ "collections": {
+  "pages": [
+   {
+    "id": 10,
+    "title": "Contact",
+    "template": "contact",
+    "path": "/contact",
+    "home": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "heroStatus": {
+      "title": null,
+      "body": null
+     },
+     "audiences": {
+      "items": []
+     },
+     "workflow": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "workflowSteps": {
+      "items": []
+     },
+     "industries": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "leads": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "ai": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "office": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "website": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "proposals": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "plans": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "featuresOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "modules": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "modulesAcross": {
+      "items": []
+     },
+     "intake": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "workspaces": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "note": null
+     },
+     "billing": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "billingInvoice": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "team": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "more": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "industriesOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "otherCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "shared": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "changes": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "otherServices": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "multiple": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "integrationsOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "cards": {
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "mcpGuide": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "before": {
+      "title": null,
+      "items": []
+     },
+     "connect": {
+      "title": null,
+      "body": null
+     },
+     "choose": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "can": {
+      "title": null,
+      "items": [],
+      "note": null
+     },
+     "cannot": {
+      "title": null,
+      "items": []
+     },
+     "lasts": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "disconnect": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "pricing": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "workspace": {
+      "title": null,
+      "body": null,
+      "body2": null
+     },
+     "compare": {
+      "title": null,
+      "body": null
+     },
+     "providers": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "soonHero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "soonCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "whiteLabel": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "meaning": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "pillars": {
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "referrals": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "benefits": {
+      "items": []
+     },
+     "steps": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "about": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "purpose": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "why": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "different": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "personality": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "paths": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "contact": {
+     "hero": {
+      "eyebrow": "Contact / Book a demo",
+      "title": "Let's see how SideKick",
+      "accent": "fits your business.",
+      "body": "Tell us what you do and what you'd like to manage better. We'll help you explore the right SideKick workflow."
+     },
+     "notes": {
+      "items": [
+       {
+        "id": "6b188cc47403981a6779c819",
+        "title": "What the demo is",
+        "body": "A guided preview of the workflow on a call, scheduled with you by email after you submit the form. There is no instant calendar booking yet."
+       },
+       {
+        "id": "6b188cc47403981a6779c81a",
+        "title": "What happens next",
+        "body": "You see a confirmation here, and our team follows up by email to arrange a time. We do not promise a specific response time."
+       },
+       {
+        "id": "6b188cc47403981a6779c81b",
+        "title": "Your information",
+        "body": "Used only to respond to your inquiry. See the privacy policy. The form includes spam protection."
+       }
+      ]
+     },
+     "faqTitle": "Before you book",
+     "faqs": [
+      {
+       "id": "6b188cc47403981a6779c81c",
+       "q": "Where can I see pricing?",
+       "a": "Plans and monthly prices are on the pricing page. If you are not sure which plan fits, choose Not sure above and we will help you decide."
+      },
+      {
+       "id": "6b188cc47403981a6779c81d",
+       "q": "Is my industry supported?",
+       "a": "Pressure washing, concrete sealing, towing, junk removal and painting have tailored setups. Other services can be configured from supported building blocks, with your review."
+      }
+     ]
+    },
+    "legal": {
+     "purpose": null,
+     "version": null,
+     "effectiveDate": null,
+     "approvalReference": null,
+     "sections": []
+    },
+    "createdBy": null,
+    "meta": {
+     "title": "Contact SideKick CRM | Book a Product Demo",
+     "description": "Tell us what you do and what you'd like to manage better. We'll help you explore the right SideKick workflow.",
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:32.012Z",
+    "createdAt": "2026-12-08T23:03:32.012Z",
+    "_status": "published"
+   },
+   {
+    "id": 9,
+    "title": "About",
+    "template": "about",
+    "path": "/about",
+    "home": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "heroStatus": {
+      "title": null,
+      "body": null
+     },
+     "audiences": {
+      "items": []
+     },
+     "workflow": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "workflowSteps": {
+      "items": []
+     },
+     "industries": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "leads": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "ai": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "office": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "website": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "proposals": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "plans": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "featuresOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "modules": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "modulesAcross": {
+      "items": []
+     },
+     "intake": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "workspaces": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "note": null
+     },
+     "billing": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "billingInvoice": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "team": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "more": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "industriesOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "otherCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "shared": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "changes": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "otherServices": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "multiple": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "integrationsOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "cards": {
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "mcpGuide": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "before": {
+      "title": null,
+      "items": []
+     },
+     "connect": {
+      "title": null,
+      "body": null
+     },
+     "choose": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "can": {
+      "title": null,
+      "items": [],
+      "note": null
+     },
+     "cannot": {
+      "title": null,
+      "items": []
+     },
+     "lasts": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "disconnect": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "pricing": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "workspace": {
+      "title": null,
+      "body": null,
+      "body2": null
+     },
+     "compare": {
+      "title": null,
+      "body": null
+     },
+     "providers": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "soonHero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "soonCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "whiteLabel": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "meaning": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "pillars": {
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "referrals": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "benefits": {
+      "items": []
+     },
+     "steps": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "about": {
+     "hero": {
+      "eyebrow": "About SideKick",
+      "title": "Good software should help you",
+      "accent": "get the job done.",
+      "body": "SideKick is being built to bring the everyday work of service businesses into one clear, connected place.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c7fb",
+        "label": "Meet the Platform",
+        "href": "/features"
+       },
+       {
+        "id": "6b188cc37403981a6779c7fc",
+        "label": "Book a Demo",
+        "href": "/contact"
+       }
+      ]
+     },
+     "purpose": {
+      "eyebrow": "Our purpose",
+      "title": "Fewer disconnected tools.",
+      "body": "A request in one inbox, a quote in a spreadsheet, a schedule on a whiteboard and an invoice somewhere else. SideKick exists to give that chain one home, with clear lead-to-job-to-payment visibility."
+     },
+     "why": {
+      "eyebrow": "Why service businesses",
+      "title": "Because the work moves.",
+      "body": "Managing inquiries, quoting fairly, keeping crews busy and following up on payment is hard when the team is split between an office and a job site. That is the problem we build for."
+     },
+     "different": {
+      "eyebrow": "What makes SideKick different",
+      "title": "Four decisions we made early.",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c7fd",
+        "title": "Service workspaces",
+        "body": "One business, up to three services, each with its own setup and shared resources."
+       },
+       {
+        "id": "6b188cc37403981a6779c7fe",
+        "title": "Web and mobile, one backend",
+        "body": "The field and the office always look at the same record."
+       },
+       {
+        "id": "6b188cc37403981a6779c7ff",
+        "title": "Editable workflows",
+        "body": "Stages, fields and forms that match how your service actually runs."
+       },
+       {
+        "id": "6b188cc37403981a6779c800",
+        "title": "Human-reviewed AI",
+        "body": "Suggestions you accept, edit or ignore. Never silent changes."
+       }
+      ]
+     },
+     "personality": {
+      "eyebrow": "The SideKick personality",
+      "title": "A reliable partner, not a replacement for your judgment.",
+      "body": "SideKick keeps the work organized and surfaces what needs a decision. The decision stays yours: when to send a quote, who to assign, what to charge.",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c801",
+        "title": "Clear over clever"
+       },
+       {
+        "id": "6b188cc37403981a6779c802",
+        "title": "Honest about what is available today"
+       },
+       {
+        "id": "6b188cc37403981a6779c803",
+        "title": "Helpful in the background, visible when it matters"
+       }
+      ],
+      "note": "Every great business deserves a SideKick."
+     },
+     "paths": {
+      "eyebrow": "For businesses and resellers",
+      "title": "Two ways to work with SideKick.",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c804",
+        "title": "I run a service business",
+        "detail": "Explore industries",
+        "body": "Use SideKick for your own leads, quotes, jobs and invoices, configured for your service.",
+        "href": "/industries"
+       },
+       {
+        "id": "6b188cc37403981a6779c805",
+        "title": "I want to resell a white-label CRM",
+        "detail": "White-label CRM",
+        "body": "Offer a branded CRM to your own clients on SideKick's hosted platform.",
+        "href": "/white-label"
+       }
+      ]
+     },
+     "cta": {
+      "title": "Meet the platform.",
+      "body": "See how the pieces fit together, then book a walkthrough.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c806",
+        "label": "Meet the Platform",
+        "href": "/features"
+       },
+       {
+        "id": "6b188cc37403981a6779c807",
+        "label": "Book a Demo",
+        "href": "/contact"
+       }
+      ]
+     }
+    },
+    "contact": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "notes": {
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": []
+    },
+    "legal": {
+     "purpose": null,
+     "version": null,
+     "effectiveDate": null,
+     "approvalReference": null,
+     "sections": []
+    },
+    "createdBy": null,
+    "meta": {
+     "title": "About SideKick CRM | Built for Service Businesses",
+     "description": "SideKick is being built to bring the everyday work of service businesses into one clear, connected place.",
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:19:49.707Z",
+    "createdAt": "2026-12-08T23:03:31.960Z",
+    "_status": "published"
+   },
+   {
+    "id": 8,
+    "title": "Referrals",
+    "template": "referrals",
+    "path": "/referrals",
+    "home": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "heroStatus": {
+      "title": null,
+      "body": null
+     },
+     "audiences": {
+      "items": []
+     },
+     "workflow": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "workflowSteps": {
+      "items": []
+     },
+     "industries": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "leads": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "ai": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "office": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "website": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "proposals": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "plans": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "featuresOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "modules": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "modulesAcross": {
+      "items": []
+     },
+     "intake": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "workspaces": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "note": null
+     },
+     "billing": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "billingInvoice": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "team": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "more": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "industriesOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "otherCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "shared": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "changes": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "otherServices": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "multiple": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "integrationsOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "cards": {
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "mcpGuide": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "before": {
+      "title": null,
+      "items": []
+     },
+     "connect": {
+      "title": null,
+      "body": null
+     },
+     "choose": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "can": {
+      "title": null,
+      "items": [],
+      "note": null
+     },
+     "cannot": {
+      "title": null,
+      "items": []
+     },
+     "lasts": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "disconnect": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "pricing": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "workspace": {
+      "title": null,
+      "body": null,
+      "body2": null
+     },
+     "compare": {
+      "title": null,
+      "body": null
+     },
+     "providers": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "soonHero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "soonCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "whiteLabel": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "meaning": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "pillars": {
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "referrals": {
+     "hero": {
+      "eyebrow": "Exclusive to SideKick CRM customers",
+      "title": "Refer businesses.",
+      "accent": "Earn rewards.",
+      "body": "Already using SideKick CRM to run your service business? Introduce another service business to the CRM you know and trust, and earn rewards for eligible referrals.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c7db",
+        "label": "Ask about referrals",
+        "href": "/contact?topic=referral"
+       },
+       {
+        "id": "6b188cc37403981a6779c7dc",
+        "label": "See how it works",
+        "href": "#how-it-works"
+       }
+      ],
+      "note": "Available exclusively to service-provider businesses that are existing SideKick CRM customers. Referral rewards are subject to the program terms."
+     },
+     "benefits": {
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c7dd",
+        "title": "Share what works",
+        "body": "Recommend the CRM you already use to manage your service business."
+       },
+       {
+        "id": "6b188cc37403981a6779c7de",
+        "title": "Get rewarded",
+        "body": "Earn rewards for eligible referrals under the referral program terms."
+       },
+       {
+        "id": "6b188cc37403981a6779c7df",
+        "title": "Support your network",
+        "body": "Help other service businesses discover a more connected way to manage their work."
+       }
+      ]
+     },
+     "steps": {
+      "eyebrow": "How it works",
+      "title": "Three steps from customer to referral.",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c7e0",
+        "title": "Be a SideKick customer",
+        "body": "The referral program is exclusively for service-provider businesses that already use SideKick CRM."
+       },
+       {
+        "id": "6b188cc37403981a6779c7e1",
+        "title": "Recommend SideKick",
+        "body": "Know another service business that could benefit from SideKick? Introduce them to our CRM through the approved referral process."
+       },
+       {
+        "id": "6b188cc37403981a6779c7e2",
+        "title": "Earn eligible rewards",
+        "body": "When your referral meets the program requirements, you can earn a reward. Qualification criteria and reward details are governed by the referral program terms."
+       }
+      ]
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [
+      {
+       "id": "6b188cc37403981a6779c7e3",
+       "q": "Who can participate?",
+       "a": "Existing SideKick CRM service-provider business customers. The referral program is not open to the general public or independent affiliates."
+      },
+      {
+       "id": "6b188cc37403981a6779c7e4",
+       "q": "Do I need to be a SideKick CRM customer?",
+       "a": "Yes. You must already be a service-provider business customer to participate. Simply visiting this page or signing up as a referrer does not qualify you."
+      },
+      {
+       "id": "6b188cc37403981a6779c7e5",
+       "q": "How do I refer another business?",
+       "a": "Contact us about customer referrals. The approved referral submission process will be made available when the program is launched."
+      },
+      {
+       "id": "6b188cc37403981a6779c7e6",
+       "q": "How much can I earn?",
+       "a": "Reward amounts and qualifying referral requirements have not yet been finalized. They will be communicated in the official program terms before participation opens."
+      },
+      {
+       "id": "6b188cc37403981a6779c7e7",
+       "q": "When are rewards paid?",
+       "a": "Payout timing, verification requirements and any applicable conditions will be specified in the official referral program terms."
+      },
+      {
+       "id": "6b188cc37403981a6779c7e8",
+       "q": "Is this the same as the white-label partner program?",
+       "a": "No. Customer referrals reward eligible introductions from existing service-provider customers. White-label partnerships are a separate offering."
+      }
+     ],
+     "cta": {
+      "title": "Good connections. Great opportunities.",
+      "body": "Already a SideKick customer? Help another service business discover the CRM you use every day.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c7e9",
+        "label": "Ask about referrals",
+        "href": "/contact?topic=referral"
+       }
+      ]
+     }
+    },
+    "about": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "purpose": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "why": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "different": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "personality": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "paths": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "contact": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "notes": {
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": []
+    },
+    "legal": {
+     "purpose": null,
+     "version": null,
+     "effectiveDate": null,
+     "approvalReference": null,
+     "sections": []
+    },
+    "createdBy": null,
+    "meta": {
+     "title": "Customer Referrals | SideKick CRM",
+     "description": "Already using SideKick CRM to run your service business? Introduce another service business and earn rewards for eligible referrals.",
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:31.906Z",
+    "createdAt": "2026-12-08T23:03:31.905Z",
+    "_status": "published"
+   },
+   {
+    "id": 7,
+    "title": "White-label",
+    "template": "whiteLabel",
+    "path": "/white-label",
+    "home": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "heroStatus": {
+      "title": null,
+      "body": null
+     },
+     "audiences": {
+      "items": []
+     },
+     "workflow": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "workflowSteps": {
+      "items": []
+     },
+     "industries": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "leads": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "ai": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "office": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "website": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "proposals": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "plans": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "featuresOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "modules": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "modulesAcross": {
+      "items": []
+     },
+     "intake": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "workspaces": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "note": null
+     },
+     "billing": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "billingInvoice": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "team": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "more": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "industriesOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "otherCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "shared": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "changes": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "otherServices": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "multiple": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "integrationsOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "cards": {
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "mcpGuide": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "before": {
+      "title": null,
+      "items": []
+     },
+     "connect": {
+      "title": null,
+      "body": null
+     },
+     "choose": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "can": {
+      "title": null,
+      "items": [],
+      "note": null
+     },
+     "cannot": {
+      "title": null,
+      "items": []
+     },
+     "lasts": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "disconnect": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "pricing": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "workspace": {
+      "title": null,
+      "body": null,
+      "body2": null
+     },
+     "compare": {
+      "title": null,
+      "body": null
+     },
+     "providers": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "soonHero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "soonCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "whiteLabel": {
+     "hero": {
+      "eyebrow": "White-Label CRM",
+      "title": "Your brand.",
+      "accent": "Your CRM business.",
+      "body": "Offer a professional CRM under your own identity while SideKick provides the underlying software platform and hosting.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c7bb",
+        "label": "Discuss White-Label Partnership",
+        "href": "/contact?audience=reseller"
+       },
+       {
+        "id": "6b188cc37403981a6779c7bc",
+        "label": "See the Platform",
+        "href": "/features"
+       }
+      ]
+     },
+     "meaning": {
+      "eyebrow": "What white-label means",
+      "title": "Your clients see you, not us.",
+      "body": "The reseller's name, logo, colors, domain and client-facing identity. No SideKick branding is shown to your service-provider clients during normal operation.",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c7bd",
+        "title": "Your name and logo"
+       },
+       {
+        "id": "6b188cc37403981a6779c7be",
+        "title": "Your colors"
+       },
+       {
+        "id": "6b188cc37403981a6779c7bf",
+        "title": "Your domain"
+       },
+       {
+        "id": "6b188cc37403981a6779c7c0",
+        "title": "Your client-facing CRM identity"
+       }
+      ]
+     },
+     "pillars": {
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c7c1",
+        "title": "Manage service-provider clients",
+        "body": "Reseller-level client management: client businesses, subscription status and authorized access to your own clients only."
+       },
+       {
+        "id": "6b188cc37403981a6779c7c2",
+        "title": "Businesses keep their work",
+        "body": "Each CRM business owns its own leads, jobs, invoices and workspace records. They are not reseller-owned copies."
+       },
+       {
+        "id": "6b188cc37403981a6779c7c3",
+        "title": "Subscription and revenue model",
+        "body": "Reseller commercial terms and revenue sharing are governed by agreement. No public percentages or margin claims."
+       },
+       {
+        "id": "6b188cc37403981a6779c7c4",
+        "title": "Hosted by SideKick",
+        "body": "A shared multi-tenant platform with managed infrastructure. Not a dedicated deployment per client."
+       }
+      ]
+     },
+     "preview": {
+      "eyebrow": "Branding preview",
+      "title": "The same CRM. Any authorized brand.",
+      "body": "Pick a sample identity to see the interface restyled. Concept preview with sample brands."
+     },
+     "faqTitle": "White-label questions",
+     "faqs": [
+      {
+       "id": "6b188cc37403981a6779c7c5",
+       "q": "Can I use my own domain?",
+       "a": "Yes. A reseller's CRM runs under the reseller's name, logo, colors and domain."
+      },
+      {
+       "id": "6b188cc37403981a6779c7c6",
+       "q": "Can my clients choose their service?",
+       "a": "Yes. Each client business configures its own service workspaces within the plan it has."
+      },
+      {
+       "id": "6b188cc37403981a6779c7c7",
+       "q": "What does the reseller manage?",
+       "a": "Reseller-level client management: onboarding client businesses, subscription status and authorized access to its own clients."
+      },
+      {
+       "id": "6b188cc37403981a6779c7c8",
+       "q": "Is there a minimum resale price?",
+       "a": "Commercial terms, including pricing and revenue sharing, are governed by the reseller agreement. Our sales and legal teams can walk you through them."
+      }
+     ],
+     "cta": {
+      "title": "Talk to our team.",
+      "body": "Commercial, legal and technical details for a white-label partnership.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c7c9",
+        "label": "Talk to Our Team",
+        "href": "/contact?audience=reseller"
+       }
+      ]
+     }
+    },
+    "referrals": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "benefits": {
+      "items": []
+     },
+     "steps": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "about": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "purpose": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "why": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "different": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "personality": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "paths": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "contact": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "notes": {
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": []
+    },
+    "legal": {
+     "purpose": null,
+     "version": null,
+     "effectiveDate": null,
+     "approvalReference": null,
+     "sections": []
+    },
+    "createdBy": null,
+    "meta": {
+     "title": "White-Label CRM Platform for Resellers | SideKick CRM",
+     "description": "Offer a professional CRM under your own identity while SideKick provides the underlying software platform and hosting.",
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:31.852Z",
+    "createdAt": "2026-12-08T23:03:31.851Z",
+    "_status": "published"
+   },
+   {
+    "id": 6,
+    "title": "Pricing",
+    "template": "pricing",
+    "path": "/pricing",
+    "home": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "heroStatus": {
+      "title": null,
+      "body": null
+     },
+     "audiences": {
+      "items": []
+     },
+     "workflow": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "workflowSteps": {
+      "items": []
+     },
+     "industries": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "leads": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "ai": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "office": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "website": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "proposals": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "plans": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "featuresOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "modules": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "modulesAcross": {
+      "items": []
+     },
+     "intake": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "workspaces": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "note": null
+     },
+     "billing": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "billingInvoice": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "team": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "more": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "industriesOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "otherCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "shared": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "changes": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "otherServices": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "multiple": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "integrationsOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "cards": {
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "mcpGuide": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "before": {
+      "title": null,
+      "items": []
+     },
+     "connect": {
+      "title": null,
+      "body": null
+     },
+     "choose": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "can": {
+      "title": null,
+      "items": [],
+      "note": null
+     },
+     "cannot": {
+      "title": null,
+      "items": []
+     },
+     "lasts": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "disconnect": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "pricing": {
+     "hero": {
+      "eyebrow": "Pricing",
+      "title": "Start with your service.",
+      "accent": "Grow on your terms.",
+      "body": "Choose the workspace capacity that matches the services you manage. Your team and records stay connected as your business grows.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c79b",
+        "label": "Compare plans",
+        "href": "#plans"
+       },
+       {
+        "id": "6b188cc37403981a6779c79c",
+        "label": "Talk to sales",
+        "href": "/contact"
+       }
+      ]
+     },
+     "workspace": {
+      "title": "One service, one configuration.",
+      "body": "A service workspace is one service-specific setup: its onboarding answers, its request form, its workflow stages, and its own leads, quotes and jobs.",
+      "body2": "Your business staff, roles, trucks and equipment are shared across every workspace, so one crew can serve two services without being booked twice."
+     },
+     "compare": {
+      "title": "Compare every plan.",
+      "body": "Every plan includes web and mobile access to the same CRM."
+     },
+     "providers": {
+      "eyebrow": "Provider integrations",
+      "title": "Your accounts, their charges.",
+      "body": "Connected services may involve separate third-party fees billed by those providers.",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c79d",
+        "title": "Stripe",
+        "body": "You connect your own Stripe account. Stripe's processing fees apply."
+       },
+       {
+        "id": "6b188cc37403981a6779c79e",
+        "title": "Email",
+        "body": "You connect your own sending account. Its plan and limits apply."
+       },
+       {
+        "id": "6b188cc37403981a6779c79f",
+        "title": "CallRail",
+        "body": "Later optional integration. You sign up and pay CallRail directly."
+       }
+      ],
+      "note": "Plan checkout is web-only. There is no native in-app subscription purchase."
+     },
+     "soonHero": {
+      "eyebrow": "Pricing",
+      "title": "Pricing is",
+      "accent": "coming soon.",
+      "body": "Plans and prices aren't available on the website right now. Tell us about your business and we'll walk you through the options.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c7a0",
+        "label": "Talk to sales",
+        "href": "/contact"
+       },
+       {
+        "id": "6b188cc37403981a6779c7a1",
+        "label": "Explore features",
+        "href": "/features"
+       }
+      ]
+     },
+     "soonCard": {
+      "title": "Pricing isn't available right now",
+      "body": "We're finalising our plans. Book a demo and we'll show you SideKick with your services and share pricing with you directly.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c7a2",
+        "label": "Book a demo",
+        "href": "/contact"
+       }
+      ]
+     },
+     "faqTitle": "Pricing questions",
+     "faqs": [
+      {
+       "id": "6b188cc37403981a6779c7a3",
+       "q": "What is the difference between the plans?",
+       "a": "Each plan sets how many service workspaces, team members and monthly AI credits you get, and how many website pages you can publish. Basic has one workspace, Growth two and Enterprise three. Your staff, trucks and equipment are shared across all of them."
+      },
+      {
+       "id": "6b188cc37403981a6779c7a4",
+       "q": "What if I need more team members?",
+       "a": "You can add team members above your plan's limit. Each extra member is a monthly add-on to your subscription."
+      },
+      {
+       "id": "6b188cc37403981a6779c7a5",
+       "q": "What happens when I run out of AI credits?",
+       "a": "AI credits refresh with each monthly billing cycle. If you need more before then, you can buy a one-time AI credit top-up."
+      },
+      {
+       "id": "6b188cc37403981a6779c7a6",
+       "q": "Do privacy and terms pages count toward my website pages?",
+       "a": "No. Your privacy policy and terms pages are included on every plan and don't count toward the page limit."
+      },
+      {
+       "id": "6b188cc37403981a6779c7a7",
+       "q": "Are there end-customer accounts?",
+       "a": "No. People who request service become lead records in your CRM. They open private quote, signature and invoice links without creating an account."
+      },
+      {
+       "id": "6b188cc37403981a6779c7a8",
+       "q": "Can I buy or change a plan in the mobile app?",
+       "a": "No. Plans are bought and changed on the web. The web and mobile apps share the same data."
+      }
+     ],
+     "cta": {
+      "title": "Not sure which plan fits?",
+      "body": "Tell us which services you run and we will map them to workspaces.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c7a9",
+        "label": "Talk to sales",
+        "href": "/contact"
+       }
+      ]
+     }
+    },
+    "whiteLabel": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "meaning": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "pillars": {
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "referrals": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "benefits": {
+      "items": []
+     },
+     "steps": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "about": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "purpose": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "why": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "different": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "personality": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "paths": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "contact": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "notes": {
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": []
+    },
+    "legal": {
+     "purpose": null,
+     "version": null,
+     "effectiveDate": null,
+     "approvalReference": null,
+     "sections": []
+    },
+    "createdBy": null,
+    "meta": {
+     "title": "SideKick CRM Pricing | Plans for Your Service Business",
+     "description": "Basic, Growth and Enterprise plans for service businesses. Choose the workspaces, team size, AI credits and website pages that match the services you run.",
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:31.797Z",
+    "createdAt": "2026-12-08T23:03:31.796Z",
+    "_status": "published"
+   },
+   {
+    "id": 5,
+    "title": "MCP connection guide",
+    "template": "mcpGuide",
+    "path": "/integrations/mcp",
+    "home": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "heroStatus": {
+      "title": null,
+      "body": null
+     },
+     "audiences": {
+      "items": []
+     },
+     "workflow": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "workflowSteps": {
+      "items": []
+     },
+     "industries": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "leads": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "ai": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "office": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "website": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "proposals": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "plans": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "featuresOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "modules": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "modulesAcross": {
+      "items": []
+     },
+     "intake": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "workspaces": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "note": null
+     },
+     "billing": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "billingInvoice": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "team": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "more": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "industriesOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "otherCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "shared": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "changes": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "otherServices": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "multiple": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "integrationsOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "cards": {
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "mcpGuide": {
+     "hero": {
+      "eyebrow": "MCP connection guide",
+      "title": "Connect your AI app to SideKick.",
+      "accent": null,
+      "body": "Add one address to Claude, ChatGPT, Claude Code or Cursor, sign in on your own SideKick page and choose what the app can use. Your permissions still decide everything."
+     },
+     "before": {
+      "title": "Before you start",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c772",
+        "title": "A SideKick sign-in",
+        "body": "For a business whose plan is active, with at least one workspace you can open."
+       },
+       {
+        "id": "6b188cc37403981a6779c773",
+        "title": "Your address",
+        "body": "In your CRM, open Settings, then AI connections, and copy it. It ends in /api/mcp."
+       },
+       {
+        "id": "6b188cc37403981a6779c774",
+        "title": "An AI app",
+        "body": "One that can add a remote MCP server and sign in with OAuth."
+       }
+      ]
+     },
+     "connect": {
+      "title": "Connect your app",
+      "body": "Replace the address below with the one from your Settings. Every app ends on the same SideKick page."
+     },
+     "choose": {
+      "title": "What you choose when you connect",
+      "body": "The app sends you to your own SideKick sign-in. It never sees your password. Then you choose:",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c775",
+        "title": "One business",
+        "body": "If you belong to more than one, pick the one this app is for. Connect again to add another."
+       },
+       {
+        "id": "6b188cc37403981a6779c776",
+        "title": "Workspaces",
+        "body": "Only the ones you tick. Nothing is ticked for you unless you have a single workspace."
+       },
+       {
+        "id": "6b188cc37403981a6779c777",
+        "title": "Read, or read and prepare changes",
+        "body": "Reading is on. Preparing changes is off until you turn it on."
+       }
+      ]
+     },
+     "can": {
+      "title": "What a connected app can and can\u2019t do",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c778",
+        "title": "Read leads, quotes, jobs and the calendar you can already see, in the workspaces you ticked"
+       },
+       {
+        "id": "6b188cc37403981a6779c779",
+        "title": "Prepare changes, only if you allowed it. Each one waits for your approval in SideKick"
+       }
+      ],
+      "note": "SideKick checks your access on every request, not only when you connect. If your role changes, the app\u2019s reach changes with it."
+     },
+     "cannot": {
+      "title": "It can\u2019t",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c77a",
+        "title": "See or store your SideKick password"
+       },
+       {
+        "id": "6b188cc37403981a6779c77b",
+        "title": "Reach another business, or a workspace you didn\u2019t tick"
+       },
+       {
+        "id": "6b188cc37403981a6779c77c",
+        "title": "Do anything your own role in SideKick doesn\u2019t allow"
+       },
+       {
+        "id": "6b188cc37403981a6779c77d",
+        "title": "Send, charge or refund money on its own"
+       },
+       {
+        "id": "6b188cc37403981a6779c77e",
+        "title": "Query the database directly"
+       }
+      ]
+     },
+     "lasts": {
+      "title": "How long it stays connected",
+      "body": "For as long as the business\u2019s plan is active. The app renews its access on its own, so you won\u2019t be asked to sign in every day. The connection ends when:",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c77f",
+        "title": "You disconnect it"
+       },
+       {
+        "id": "6b188cc37403981a6779c780",
+        "title": "The business\u2019s plan ends. Connect again once it\u2019s renewed"
+       },
+       {
+        "id": "6b188cc37403981a6779c781",
+        "title": "You leave the business, or your access is removed"
+       }
+      ]
+     },
+     "disconnect": {
+      "title": "Disconnect an app",
+      "body": "In your CRM, open Settings, then AI connections. Each app you connected is listed with the business, workspaces and permissions you gave it. Select Disconnect and confirm. The app loses access straight away, even if it is in the middle of a task.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c782",
+        "label": "See how a connection looks",
+        "href": "/integrations#mcp"
+       }
+      ]
+     },
+     "faqTitle": "Questions about MCP connections",
+     "faqs": [
+      {
+       "id": "6b188cc37403981a6779c783",
+       "q": "Is this available on my account?",
+       "a": "You\u2019ll find the address and this guide in your CRM under Settings, then AI connections."
+      },
+      {
+       "id": "6b188cc37403981a6779c784",
+       "q": "Which AI apps can connect?",
+       "a": "Any app that can add a remote MCP server and sign in with OAuth. Claude, ChatGPT, Claude Code and Cursor are covered step by step above. Menu names in those apps change between versions, so look for the nearest match."
+      },
+      {
+       "id": "6b188cc37403981a6779c785",
+       "q": "Can everyone on my team connect their own app?",
+       "a": "Yes. Each person connects with their own SideKick sign-in, and their app only sees what their role and workspace access allow. Nobody can connect an app on someone else\u2019s behalf."
+      },
+      {
+       "id": "6b188cc37403981a6779c786",
+       "q": "The app says it can\u2019t connect. What should I check?",
+       "a": "Copy the address again from Settings, then AI connections, and make sure it ends in /api/mcp. Sign in with the account you use for that CRM. If your business doesn\u2019t appear, or appears greyed out, its plan has ended or your access is paused."
+      },
+      {
+       "id": "6b188cc37403981a6779c787",
+       "q": "Why do I have to connect again?",
+       "a": "A connection ends when you disconnect it, when the business\u2019s plan ends, or when you leave the business. After the plan is renewed, connect again from your AI app and choose your workspaces once more."
+      }
+     ],
+     "cta": {
+      "title": "Want to see it with your own CRM?",
+      "body": "We\u2019ll walk through connecting an AI app during your demo and tell you plainly when it opens for your account.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c788",
+        "label": "Book a Demo",
+        "href": "/contact"
+       },
+       {
+        "id": "6b188cc37403981a6779c789",
+        "label": "All integrations",
+        "href": "/integrations"
+       }
+      ]
+     }
+    },
+    "pricing": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "workspace": {
+      "title": null,
+      "body": null,
+      "body2": null
+     },
+     "compare": {
+      "title": null,
+      "body": null
+     },
+     "providers": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "soonHero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "soonCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "whiteLabel": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "meaning": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "pillars": {
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "referrals": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "benefits": {
+      "items": []
+     },
+     "steps": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "about": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "purpose": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "why": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "different": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "personality": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "paths": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "contact": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "notes": {
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": []
+    },
+    "legal": {
+     "purpose": null,
+     "version": null,
+     "effectiveDate": null,
+     "approvalReference": null,
+     "sections": []
+    },
+    "createdBy": null,
+    "meta": {
+     "title": "Connect an AI App to SideKick CRM | MCP Connection Guide",
+     "description": "How to connect Claude, ChatGPT, Claude Code or Cursor to your SideKick CRM over MCP, what the app can and can\u2019t do, and how to disconnect it.",
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:31.739Z",
+    "createdAt": "2026-12-08T23:03:31.739Z",
+    "_status": "published"
+   },
+   {
+    "id": 4,
+    "title": "Integrations overview",
+    "template": "integrationsOverview",
+    "path": "/integrations",
+    "home": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "heroStatus": {
+      "title": null,
+      "body": null
+     },
+     "audiences": {
+      "items": []
+     },
+     "workflow": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "workflowSteps": {
+      "items": []
+     },
+     "industries": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "leads": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "ai": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "office": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "website": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "proposals": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "plans": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "featuresOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "modules": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "modulesAcross": {
+      "items": []
+     },
+     "intake": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "workspaces": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "note": null
+     },
+     "billing": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "billingInvoice": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "team": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "more": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "industriesOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "otherCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "shared": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "changes": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "otherServices": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "multiple": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "integrationsOverview": {
+     "hero": {
+      "eyebrow": "Integrations",
+      "title": "Keep the tools you use.",
+      "accent": "Connect the work that matters.",
+      "body": "Bring approved lead sources and your own business accounts into the CRM, so information lands where your team can act on it.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c75f",
+        "label": "Ask About an Integration",
+        "href": "/contact"
+       }
+      ]
+     },
+     "cards": {
+      "note": "Not offered: one-click integration with every automation platform, unlimited email sending, phone-number resale, SMS, WhatsApp or automatic contact merging."
+     },
+     "cta": {
+      "title": "Need a specific integration?",
+      "body": "Tell us what you use and we will show you how it connects to SideKick.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c760",
+        "label": "Ask About an Integration",
+        "href": "/contact"
+       }
+      ]
+     }
+    },
+    "mcpGuide": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "before": {
+      "title": null,
+      "items": []
+     },
+     "connect": {
+      "title": null,
+      "body": null
+     },
+     "choose": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "can": {
+      "title": null,
+      "items": [],
+      "note": null
+     },
+     "cannot": {
+      "title": null,
+      "items": []
+     },
+     "lasts": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "disconnect": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "pricing": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "workspace": {
+      "title": null,
+      "body": null,
+      "body2": null
+     },
+     "compare": {
+      "title": null,
+      "body": null
+     },
+     "providers": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "soonHero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "soonCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "whiteLabel": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "meaning": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "pillars": {
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "referrals": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "benefits": {
+      "items": []
+     },
+     "steps": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "about": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "purpose": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "why": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "different": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "personality": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "paths": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "contact": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "notes": {
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": []
+    },
+    "legal": {
+     "purpose": null,
+     "version": null,
+     "effectiveDate": null,
+     "approvalReference": null,
+     "sections": []
+    },
+    "createdBy": null,
+    "meta": {
+     "title": "SideKick CRM Integrations | Connect the Tools You Use",
+     "description": "Bring approved lead sources and your own business accounts into the CRM, so information lands where your team can act on it.",
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:31.686Z",
+    "createdAt": "2026-12-08T23:03:31.685Z",
+    "_status": "published"
+   },
+   {
+    "id": 3,
+    "title": "Industries overview",
+    "template": "industriesOverview",
+    "path": "/industries",
+    "home": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "heroStatus": {
+      "title": null,
+      "body": null
+     },
+     "audiences": {
+      "items": []
+     },
+     "workflow": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "workflowSteps": {
+      "items": []
+     },
+     "industries": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "leads": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "ai": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "office": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "website": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "proposals": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "plans": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "featuresOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "modules": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "modulesAcross": {
+      "items": []
+     },
+     "intake": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "workspaces": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "note": null
+     },
+     "billing": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "billingInvoice": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "team": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "more": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "industriesOverview": {
+     "hero": {
+      "eyebrow": "Industries",
+      "title": "Built around",
+      "accent": "the work you do.",
+      "body": "Every service business has its own way of quoting and getting jobs done. SideKick starts with a shared CRM foundation and adapts its setup to your service.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c73e",
+        "label": "Find Your Industry",
+        "href": "#industries"
+       },
+       {
+        "id": "6b188cc37403981a6779c73f",
+        "label": "Book a Demo",
+        "href": "/contact"
+       }
+      ]
+     },
+     "otherCard": {
+      "title": "Other services",
+      "body": "Describe your service and SideKick proposes a setup from supported CRM building blocks, for you to review.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c740",
+        "label": "Talk to us",
+        "href": "/contact"
+       }
+      ]
+     },
+     "shared": {
+      "eyebrow": "What every industry shares",
+      "title": "The same foundation.",
+      "body": "No niche gets a separate CRM. Everyone runs on the same platform and the same data model.",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c741",
+        "title": "Lead intake"
+       },
+       {
+        "id": "6b188cc37403981a6779c742",
+        "title": "Assignments"
+       },
+       {
+        "id": "6b188cc37403981a6779c743",
+        "title": "Quotes"
+       },
+       {
+        "id": "6b188cc37403981a6779c744",
+        "title": "Jobs"
+       },
+       {
+        "id": "6b188cc37403981a6779c745",
+        "title": "Scheduling"
+       },
+       {
+        "id": "6b188cc37403981a6779c746",
+        "title": "Invoices"
+       },
+       {
+        "id": "6b188cc37403981a6779c747",
+        "title": "Reporting"
+       }
+      ]
+     },
+     "changes": {
+      "eyebrow": "What changes by service",
+      "title": "The setup on top.",
+      "body": "Each industry gets configuration that matches how its work is actually quoted and done.",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c748",
+        "title": "Onboarding questions"
+       },
+       {
+        "id": "6b188cc37403981a6779c749",
+        "title": "Relevant fields on the request form and lead"
+       },
+       {
+        "id": "6b188cc37403981a6779c74a",
+        "title": "Workflow stages on jobs"
+       },
+       {
+        "id": "6b188cc37403981a6779c74b",
+        "title": "Supported pricing configuration"
+       }
+      ]
+     },
+     "preview": {
+      "eyebrow": "Preview",
+      "title": "Switch the service. Watch the setup change.",
+      "body": "Only configured features are shown for each niche."
+     },
+     "otherServices": {
+      "eyebrow": "Other services",
+      "title": "Not one of the five?",
+      "body": "Describe what you do. SideKick proposes an onboarding setup assembled from supported CRM building blocks, and you review every suggestion before it is applied."
+     },
+     "multiple": {
+      "eyebrow": "Multiple services",
+      "title": "One business, up to three workspaces.",
+      "body": "Run pressure washing and concrete sealing side by side. Each service gets its own workspace, while staff, trucks and equipment are shared. Your plan sets the allowance: 1, 2 or 3.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c74c",
+        "label": "View plans",
+        "href": "/pricing"
+       }
+      ]
+     },
+     "cta": {
+      "title": "Find your industry's workflow.",
+      "body": "Pick a niche above, or book a demo and we will walk through your service.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c74d",
+        "label": "Book a Demo",
+        "href": "/contact"
+       }
+      ]
+     }
+    },
+    "integrationsOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "cards": {
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "mcpGuide": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "before": {
+      "title": null,
+      "items": []
+     },
+     "connect": {
+      "title": null,
+      "body": null
+     },
+     "choose": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "can": {
+      "title": null,
+      "items": [],
+      "note": null
+     },
+     "cannot": {
+      "title": null,
+      "items": []
+     },
+     "lasts": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "disconnect": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "pricing": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "workspace": {
+      "title": null,
+      "body": null,
+      "body2": null
+     },
+     "compare": {
+      "title": null,
+      "body": null
+     },
+     "providers": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "soonHero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "soonCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "whiteLabel": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "meaning": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "pillars": {
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "referrals": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "benefits": {
+      "items": []
+     },
+     "steps": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "about": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "purpose": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "why": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "different": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "personality": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "paths": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "contact": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "notes": {
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": []
+    },
+    "legal": {
+     "purpose": null,
+     "version": null,
+     "effectiveDate": null,
+     "approvalReference": null,
+     "sections": []
+    },
+    "createdBy": null,
+    "meta": {
+     "title": "SideKick CRM for Service Businesses | Explore Industries",
+     "description": "Every service business has its own way of quoting and getting jobs done. SideKick starts with a shared CRM foundation and adapts its setup to your service.",
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:31.630Z",
+    "createdAt": "2026-12-08T23:03:31.630Z",
+    "_status": "published"
+   },
+   {
+    "id": 2,
+    "title": "Features overview",
+    "template": "featuresOverview",
+    "path": "/features",
+    "home": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "heroStatus": {
+      "title": null,
+      "body": null
+     },
+     "audiences": {
+      "items": []
+     },
+     "workflow": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "workflowSteps": {
+      "items": []
+     },
+     "industries": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "leads": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "ai": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "office": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "website": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "proposals": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "ctas": []
+     },
+     "plans": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "featuresOverview": {
+     "hero": {
+      "eyebrow": "All features",
+      "title": "Everything connected.",
+      "accent": "Nothing scattered.",
+      "body": "Running a service business takes more than a contact list. Keep your requests, team, work and payments in one connected workflow.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c712",
+        "label": "See SideKick in Action",
+        "href": "/contact"
+       },
+       {
+        "id": "6b188cc37403981a6779c713",
+        "label": "Explore Industries",
+        "href": "/industries"
+       }
+      ]
+     },
+     "modules": {
+      "eyebrow": "Core modules",
+      "title": "Seven modules. One record of the work.",
+      "body": "Each module does one job well and hands the next one what it needs.",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c714",
+        "title": "Leads",
+        "body": "Every inquiry becomes a record your team can assign, track and act on."
+       },
+       {
+        "id": "6b188cc37403981a6779c715",
+        "title": "Quotes",
+        "body": "Build the quote with your price rules and send it when you decide."
+       },
+       {
+        "id": "6b188cc37403981a6779c716",
+        "title": "Jobs",
+        "body": "Turn an accepted quote into a job with service-specific stages."
+       },
+       {
+        "id": "6b188cc37403981a6779c717",
+        "title": "Scheduling",
+        "body": "Put the right crew, truck and equipment on the right day."
+       },
+       {
+        "id": "6b188cc37403981a6779c718",
+        "title": "Invoices",
+        "body": "Create invoices in the CRM and collect through your Stripe account."
+       }
+      ]
+     },
+     "modulesAcross": {
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c719",
+        "title": "Employees & roles",
+        "body": "Custom roles with assigned, team or all access."
+       },
+       {
+        "id": "6b188cc37403981a6779c71a",
+        "title": "Reporting",
+        "body": "Authorized reporting across leads, jobs and payments."
+       }
+      ]
+     },
+     "intake": {
+      "eyebrow": "Lead intake",
+      "title": "Every request lands in one place.",
+      "body": "Website forms, manual entry and connected sources all create the same kind of lead record.",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c71b",
+        "title": "Website quote form",
+        "detail": "Branded, per service workspace."
+       },
+       {
+        "id": "6b188cc37403981a6779c71c",
+        "title": "Manual entry",
+        "detail": "Phone calls and walk-ins, typed in by your team."
+       },
+       {
+        "id": "6b188cc37403981a6779c71d",
+        "title": "Connected sources",
+        "detail": "Approved integrations, labelled by availability."
+       },
+       {
+        "id": "6b188cc37403981a6779c71e",
+        "title": "Separate inquiries stay separate",
+        "detail": "Even when they come from the same person."
+       }
+      ]
+     },
+     "workspaces": {
+      "eyebrow": "Service workspaces",
+      "title": "One business. Up to three services.",
+      "body": "A workspace is one service-specific configuration with its own leads, quotes and jobs. Your staff, trucks and equipment are shared business resources.",
+      "note": "Shared across every workspace: employees, roles, trucks, equipment and reporting."
+     },
+     "billing": {
+      "eyebrow": "Quoting and invoicing",
+      "title": "You control the quote. The CRM creates the invoice.",
+      "body": "A submitted form never sends a price on its own. You build the quote and decide when to send it."
+     },
+     "billingInvoice": {
+      "title": "Invoice from the accepted quote",
+      "body": "When the work is done, create the invoice in the CRM. Payment runs through your own Stripe account.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c71f",
+        "label": "See quotes and proposals",
+        "href": "/features/quotes-proposals"
+       }
+      ]
+     },
+     "team": {
+      "eyebrow": "Team control",
+      "title": "Custom roles, clear access.",
+      "body": "Decide who sees assigned records, their team's records or everything, and who can run reports.",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c720",
+        "title": "Custom roles per business"
+       },
+       {
+        "id": "6b188cc37403981a6779c721",
+        "title": "Assigned / team / all access levels"
+       },
+       {
+        "id": "6b188cc37403981a6779c722",
+        "title": "Authorized reporting"
+       }
+      ]
+     },
+     "more": {
+      "eyebrow": "More capabilities",
+      "title": "Growing with the platform.",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c723",
+        "title": "AI & MCP",
+        "body": "Suggestions you review, accept or ignore.",
+        "href": "/features/ai-mcp"
+       },
+       {
+        "id": "6b188cc37403981a6779c724",
+        "title": "Proposal editor",
+        "body": "Branded, editable proposals with signing links.",
+        "href": "/features/quotes-proposals"
+       },
+       {
+        "id": "6b188cc37403981a6779c725",
+        "title": "Website builder",
+        "body": "A guided site with a connected quote form.",
+        "href": "/features/website-builder"
+       },
+       {
+        "id": "6b188cc37403981a6779c726",
+        "title": "Mobile app",
+        "body": "Same records, in the field.",
+        "href": "/features/mobile-app"
+       },
+       {
+        "id": "6b188cc37403981a6779c727",
+        "title": "Integrations",
+        "body": "Your Stripe, your email sender and approved lead sources.",
+        "href": "/integrations"
+       }
+      ]
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [
+      {
+       "id": "6b188cc37403981a6779c728",
+       "q": "Do my customers need an account?",
+       "a": "No. People who request service become lead records. They receive private, document-specific links for quotes, signatures and invoices, with nothing to sign up for."
+      },
+      {
+       "id": "6b188cc37403981a6779c729",
+       "q": "Is the mobile app a separate system?",
+       "a": "No. The web app and the mobile app share one backend, so a status change in the field shows up in the office immediately."
+      },
+      {
+       "id": "6b188cc37403981a6779c72a",
+       "q": "What limits a service workspace?",
+       "a": "Your plan. Basic includes one service workspace, the middle plan up to two and the highest plan up to three. Staff and resources are shared across workspaces."
+      }
+     ],
+     "cta": {
+      "title": "See how the pieces connect.",
+      "body": "A guided walkthrough of the workflow, from request to payment.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c72b",
+        "label": "Book a Demo",
+        "href": "/contact"
+       },
+       {
+        "id": "6b188cc37403981a6779c72c",
+        "label": "Explore Industries",
+        "href": "/industries"
+       }
+      ]
+     }
+    },
+    "industriesOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "otherCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "shared": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "changes": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "otherServices": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "multiple": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "integrationsOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "cards": {
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "mcpGuide": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "before": {
+      "title": null,
+      "items": []
+     },
+     "connect": {
+      "title": null,
+      "body": null
+     },
+     "choose": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "can": {
+      "title": null,
+      "items": [],
+      "note": null
+     },
+     "cannot": {
+      "title": null,
+      "items": []
+     },
+     "lasts": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "disconnect": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "pricing": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "workspace": {
+      "title": null,
+      "body": null,
+      "body2": null
+     },
+     "compare": {
+      "title": null,
+      "body": null
+     },
+     "providers": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "soonHero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "soonCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "whiteLabel": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "meaning": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "pillars": {
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "referrals": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "benefits": {
+      "items": []
+     },
+     "steps": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "about": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "purpose": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "why": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "different": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "personality": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "paths": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "contact": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "notes": {
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": []
+    },
+    "legal": {
+     "purpose": null,
+     "version": null,
+     "effectiveDate": null,
+     "approvalReference": null,
+     "sections": []
+    },
+    "createdBy": null,
+    "meta": {
+     "title": "SideKick CRM Features | Leads, Quotes, Jobs & More",
+     "description": "Running a service business takes more than a contact list. Keep your requests, team, work and payments in one connected workflow.",
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:31.568Z",
+    "createdAt": "2026-12-08T23:03:31.567Z",
+    "_status": "published"
+   },
+   {
+    "id": 1,
+    "title": "Homepage",
+    "template": "home",
+    "path": "/",
+    "home": {
+     "hero": {
+      "eyebrow": "Less admin. More jobs done.",
+      "title": "Your business.",
+      "accent": "Your SideKick.",
+      "body": "From the first service request to the paid invoice. Bring your leads, quotes, jobs and team together in one connected CRM.",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c6e4",
+        "title": "Your workflow"
+       },
+       {
+        "id": "6b188cc37403981a6779c6e5",
+        "title": "Your team"
+       },
+       {
+        "id": "6b188cc37403981a6779c6e6",
+        "title": "Your control"
+       }
+      ],
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c6e7",
+        "label": "Book a Demo",
+        "href": "/contact"
+       },
+       {
+        "id": "6b188cc37403981a6779c6e8",
+        "label": "See how it works",
+        "href": "#workflow"
+       }
+      ]
+     },
+     "heroStatus": {
+      "title": "Next stop: a job well done.",
+      "body": "From request to scheduled work"
+     },
+     "audiences": {
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c6e9",
+        "title": "I run a service business",
+        "detail": "Less admin. More time for the work.",
+        "href": "/features"
+       },
+       {
+        "id": "6b188cc37403981a6779c6ea",
+        "title": "I want to offer my own CRM",
+        "detail": "Your brand, powered by SideKick.",
+        "href": "/white-label"
+       }
+      ]
+     },
+     "workflow": {
+      "eyebrow": "One connected workflow",
+      "title": "Request to payment,",
+      "accent": "without the handoffs.",
+      "body": "Every step hands the next one exactly what it needs. And at each step, you decide what happens: SideKick never sends a quote, books a job or charges a card on its own."
+     },
+     "workflowSteps": {
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c6eb",
+        "title": "Request",
+        "body": "A branded form or a manual entry captures the inquiry."
+       },
+       {
+        "id": "6b188cc37403981a6779c6ec",
+        "title": "Lead",
+        "body": "Every request becomes its own lead record with status, source and assignment."
+       },
+       {
+        "id": "6b188cc37403981a6779c6ed",
+        "title": "Quote",
+        "body": "You prepare the quote with your approved price rules, and you decide when to send it."
+       },
+       {
+        "id": "6b188cc37403981a6779c6ee",
+        "title": "Job",
+        "body": "Create the job when you are ready. Nothing is booked automatically."
+       },
+       {
+        "id": "6b188cc37403981a6779c6ef",
+        "title": "Schedule",
+        "body": "Assign crews, trucks and equipment from a shared resource pool."
+       },
+       {
+        "id": "6b188cc37403981a6779c6f0",
+        "title": "Invoice",
+        "body": "Create the invoice in the CRM, tied to the exact lead and job."
+       },
+       {
+        "id": "6b188cc37403981a6779c6f1",
+        "title": "Payment",
+        "body": "Collect through your own Stripe account. Paid status syncs back."
+       }
+      ]
+     },
+     "industries": {
+      "eyebrow": "Built around the work you do",
+      "title": "Your industry.",
+      "accent": "Your way of working.",
+      "body": "Five tailored setups. One connected foundation for everything that happens before, during and after the job.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c6f2",
+        "label": "Explore all industry setups",
+        "href": "/industries"
+       }
+      ],
+      "note": "Do something different?"
+     },
+     "leads": {
+      "eyebrow": "Leads",
+      "title": "Keep every lead organized.",
+      "body": "Unified lead records, clear assignment, status tracking and team permissions, so nothing sits in someone's inbox.",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c6f3",
+        "title": "One record per inquiry",
+        "detail": "Separate requests stay separate, even from the same person."
+       },
+       {
+        "id": "6b188cc37403981a6779c6f4",
+        "title": "Assignment and status",
+        "detail": "Know who owns each lead and where it stands."
+       },
+       {
+        "id": "6b188cc37403981a6779c6f5",
+        "title": "Team permissions",
+        "detail": "Assigned, team or all access, per role."
+       }
+      ]
+     },
+     "ai": {
+      "eyebrow": "AI assistance",
+      "title": "AI that recommends. You decide.",
+      "body": "During onboarding and in everyday fields, SideKick can suggest a setup, a field or a value. Every suggestion waits for your review: accept, edit or ignore.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c6f6",
+        "label": "How AI and MCP work in SideKick",
+        "href": "/features/ai-mcp"
+       }
+      ]
+     },
+     "office": {
+      "eyebrow": "Office to field",
+      "title": "The same job, on every screen.",
+      "body": "Keep the office and the crew working from the same job record.",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c6f7",
+        "title": "Leads, quotes, jobs, schedules and invoices on mobile"
+       },
+       {
+        "id": "6b188cc37403981a6779c6f8",
+        "title": "Photos and status updates from the field"
+       },
+       {
+        "id": "6b188cc37403981a6779c6f9",
+        "title": "Role-aware: people see what they are permitted to see"
+       }
+      ],
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c6fa",
+        "label": "Mobile app",
+        "href": "/features/mobile-app"
+       }
+      ]
+     },
+     "website": {
+      "eyebrow": "Website builder",
+      "title": "Your brand online, with a form that lands in your CRM.",
+      "body": "A guided builder: logo, colors, fonts, hero, sections, preview, publish. Branded service sections and a quote request form connected to the right workspace.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c6fb",
+        "label": "See the builder",
+        "href": "/features/website-builder"
+       }
+      ]
+     },
+     "proposals": {
+      "eyebrow": "Proposals",
+      "title": "Proposals that fit your business.",
+      "body": "Create a proposal with your branding and send a private link for your customer to review and accept it. Send an invoice when the work is done. No customer account needed.",
+      "items": [
+       {
+        "id": "6b188cc37403981a6779c6fc",
+        "title": "Private document links"
+       }
+      ],
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c6fd",
+        "label": "Quotes and proposals",
+        "href": "/features/quotes-proposals"
+       }
+      ]
+     },
+     "plans": {
+      "eyebrow": "Plans",
+      "title": "Plans for 1, 2 or 3 services.",
+      "body": "A service workspace is one service-specific setup with its own leads, quotes and jobs. Your team, trucks and equipment are shared across all of them.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c6fe",
+        "label": "View plans",
+        "href": "/pricing"
+       }
+      ],
+      "note": "See monthly prices and what each plan includes."
+     },
+     "cta": {
+      "title": "Every great business deserves a SideKick.",
+      "body": "See the whole workflow with your services and your team in mind.",
+      "ctas": [
+       {
+        "id": "6b188cc37403981a6779c6ff",
+        "label": "Book a Demo",
+        "href": "/contact"
+       },
+       {
+        "id": "6b188cc37403981a6779c700",
+        "label": "Explore Features",
+        "href": "/features"
+       }
+      ]
+     }
+    },
+    "featuresOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "modules": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "modulesAcross": {
+      "items": []
+     },
+     "intake": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "workspaces": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "note": null
+     },
+     "billing": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "billingInvoice": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "team": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "more": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "industriesOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "otherCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "shared": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "changes": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "otherServices": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "multiple": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "integrationsOverview": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "cards": {
+      "note": null
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "mcpGuide": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "before": {
+      "title": null,
+      "items": []
+     },
+     "connect": {
+      "title": null,
+      "body": null
+     },
+     "choose": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "can": {
+      "title": null,
+      "items": [],
+      "note": null
+     },
+     "cannot": {
+      "title": null,
+      "items": []
+     },
+     "lasts": {
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "disconnect": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "pricing": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "workspace": {
+      "title": null,
+      "body": null,
+      "body2": null
+     },
+     "compare": {
+      "title": null,
+      "body": null
+     },
+     "providers": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "soonHero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "soonCard": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "whiteLabel": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "meaning": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": []
+     },
+     "pillars": {
+      "items": []
+     },
+     "preview": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "referrals": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": [],
+      "note": null
+     },
+     "benefits": {
+      "items": []
+     },
+     "steps": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": [],
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "about": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null,
+      "ctas": []
+     },
+     "purpose": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "why": {
+      "eyebrow": null,
+      "title": null,
+      "body": null
+     },
+     "different": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "personality": {
+      "eyebrow": null,
+      "title": null,
+      "body": null,
+      "items": [],
+      "note": null
+     },
+     "paths": {
+      "eyebrow": null,
+      "title": null,
+      "items": []
+     },
+     "cta": {
+      "title": null,
+      "body": null,
+      "ctas": []
+     }
+    },
+    "contact": {
+     "hero": {
+      "eyebrow": null,
+      "title": null,
+      "accent": null,
+      "body": null
+     },
+     "notes": {
+      "items": []
+     },
+     "faqTitle": "Frequently asked questions",
+     "faqs": []
+    },
+    "legal": {
+     "purpose": null,
+     "version": null,
+     "effectiveDate": null,
+     "approvalReference": null,
+     "sections": []
+    },
+    "createdBy": null,
+    "meta": {
+     "title": "SideKick CRM | One Platform for Service Businesses",
+     "description": "From the first quote request to the final paid invoice, keep your service business moving on your desktop and wherever the work takes you.",
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:31.470Z",
+    "createdAt": "2026-12-08T23:03:31.469Z",
+    "_status": "published"
+   }
+  ],
+  "industries": [
+   {
+    "id": 1,
+    "name": "Pressure Washing",
+    "navName": "Pressure Washing",
+    "heroTitle": "From the first wash request",
+    "heroAccent": "to the final invoice.",
+    "intro": "Keep driveway, exterior and other pressure-washing inquiries organized, build a quote your way, schedule the work and follow through on payment.",
+    "cta": "See Pressure Washing Demo",
+    "sections": [
+     {
+      "id": "6b188cc47403981a6779c8a1",
+      "title": "Capture requests",
+      "body": "A branded form collects what you need up front, and every submission becomes a lead in your CRM.",
+      "note": null,
+      "bullets": [
+       {
+        "id": "6b188cc47403981a6779c89e",
+        "text": "Contact details and property address"
+       },
+       {
+        "id": "6b188cc47403981a6779c89f",
+        "text": "Requested cleaning service"
+       },
+       {
+        "id": "6b188cc47403981a6779c8a0",
+        "text": "Optional photos of the surfaces"
+       }
+      ]
+     },
+     {
+      "id": "6b188cc47403981a6779c8a2",
+      "title": "Lead workspace",
+      "body": "Each request has its own record with status, assignment, source, notes and communication history.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c8a3",
+      "title": "Prepare the estimate",
+      "body": "Enter the area or square footage yourself and apply the price rules you approved. Customers never receive an automatic price unless you separately set that up.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c8a4",
+      "title": "Area verification concept",
+      "body": "An optional map-assisted surface outline that you verify before quoting is under specification.",
+      "note": "Address-only automatic driveway measurement is not offered.",
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c8a5",
+      "title": "Schedule and complete",
+      "body": "Create the job when you are ready, assign a crew, and track work status with relevant attachments.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c8a6",
+      "title": "Invoice and payment",
+      "body": "Create the invoice in the CRM and collect payment through your own Stripe account. Paid status syncs back to the right lead.",
+      "note": null,
+      "bullets": []
+     }
+    ],
+    "guardrail": "This is SideKick's first demo industry. Measurement automation is not part of the current product.",
+    "faqTitle": "Frequently asked questions",
+    "faqs": [],
+    "cardBlurb": "Driveways, siding and exterior cleaning requests, quoted your way.",
+    "navDescription": "From property details to paid jobs",
+    "formFields": [
+     {
+      "id": "6b188cc47403981a6779c8a7",
+      "text": "Contact details"
+     },
+     {
+      "id": "6b188cc47403981a6779c8a8",
+      "text": "Cleaning service"
+     },
+     {
+      "id": "6b188cc47403981a6779c8a9",
+      "text": "Property address"
+     },
+     {
+      "id": "6b188cc47403981a6779c8aa",
+      "text": "Optional photos"
+     }
+    ],
+    "stages": [
+     {
+      "id": "6b188cc47403981a6779c8ab",
+      "text": "New request"
+     },
+     {
+      "id": "6b188cc47403981a6779c8ac",
+      "text": "Quote prepared"
+     },
+     {
+      "id": "6b188cc47403981a6779c8ad",
+      "text": "Scheduled"
+     },
+     {
+      "id": "6b188cc47403981a6779c8ae",
+      "text": "Washing"
+     },
+     {
+      "id": "6b188cc47403981a6779c8af",
+      "text": "Completed"
+     },
+     {
+      "id": "6b188cc47403981a6779c8b0",
+      "text": "Invoiced"
+     }
+    ],
+    "stagesAreExamples": false,
+    "sample": {
+     "title": "Driveway + walkway clean",
+     "service": "Pressure Washing",
+     "detail": "Manual area entry",
+     "crew": "Crew A"
+    },
+    "icon": "droplets",
+    "heroScreen": "quote",
+    "asideScreen": "dashboard",
+    "heroImage": null,
+    "cardImage": null,
+    "meta": {
+     "title": "Pressure Washing CRM | SideKick CRM",
+     "description": "Organize pressure-washing requests, build quotes your way, schedule crews and follow through on payment with SideKick CRM.",
+     "image": null
+    },
+    "slug": "pressure-washing",
+    "order": 10,
+    "showInNav": true,
+    "createdBy": null,
+    "updatedAt": "2026-12-08T23:03:32.211Z",
+    "createdAt": "2026-12-08T23:03:32.211Z",
+    "_status": "published"
+   },
+   {
+    "id": 2,
+    "name": "Concrete Sealing",
+    "navName": "Concrete Sealing",
+    "heroTitle": "Keep every step of",
+    "heroAccent": "the sealing job in view.",
+    "intro": "From the initial surface inquiry through preparation and completion, give your team one place to track the job.",
+    "cta": "Discuss Concrete Sealing",
+    "sections": [
+     {
+      "id": "6b188cc47403981a6779c8ca",
+      "title": "Lead intake",
+      "body": "Collect the service request, property details, relevant photos and contact information in one submission.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c8cb",
+      "title": "Review and quote",
+      "body": "Review measurements, work scope and pricing details yourself before anything goes to the customer.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c8d2",
+      "title": "Stage-based work",
+      "body": "Break the job into steps your team can follow and update.",
+      "note": "Example stages shown. Final stages depend on the completed industry setup.",
+      "bullets": [
+       {
+        "id": "6b188cc47403981a6779c8cc",
+        "text": "Cleaning"
+       },
+       {
+        "id": "6b188cc47403981a6779c8cd",
+        "text": "Drying"
+       },
+       {
+        "id": "6b188cc47403981a6779c8ce",
+        "text": "Repairs"
+       },
+       {
+        "id": "6b188cc47403981a6779c8cf",
+        "text": "Application"
+       },
+       {
+        "id": "6b188cc47403981a6779c8d0",
+        "text": "Curing"
+       },
+       {
+        "id": "6b188cc47403981a6779c8d1",
+        "text": "Inspection"
+       }
+      ]
+     },
+     {
+      "id": "6b188cc47403981a6779c8d3",
+      "title": "Schedule crews and steps",
+      "body": "Crews and equipment come from the shared business resource model, while each job keeps its service-specific stages.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c8d4",
+      "title": "Photos and job notes",
+      "body": "Keep work evidence attached to the correct job so the office and the crew see the same record.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c8d5",
+      "title": "Invoice and follow-up",
+      "body": "Create the invoice in the CRM and see payment status without switching tools.",
+      "note": null,
+      "bullets": []
+     }
+    ],
+    "guardrail": "SideKick does not make automatic weather or curing decisions or supply material formulas.",
+    "faqTitle": "Frequently asked questions",
+    "faqs": [],
+    "cardBlurb": "Multi-step sealing work, tracked from prep through inspection.",
+    "navDescription": "Keep every project stage in view",
+    "formFields": [
+     {
+      "id": "6b188cc47403981a6779c8d6",
+      "text": "Service request"
+     },
+     {
+      "id": "6b188cc47403981a6779c8d7",
+      "text": "Property details"
+     },
+     {
+      "id": "6b188cc47403981a6779c8d8",
+      "text": "Surface photos"
+     },
+     {
+      "id": "6b188cc47403981a6779c8d9",
+      "text": "Contact information"
+     }
+    ],
+    "stages": [
+     {
+      "id": "6b188cc47403981a6779c8da",
+      "text": "Cleaning"
+     },
+     {
+      "id": "6b188cc47403981a6779c8db",
+      "text": "Drying"
+     },
+     {
+      "id": "6b188cc47403981a6779c8dc",
+      "text": "Repairs"
+     },
+     {
+      "id": "6b188cc47403981a6779c8dd",
+      "text": "Application"
+     },
+     {
+      "id": "6b188cc47403981a6779c8de",
+      "text": "Curing"
+     },
+     {
+      "id": "6b188cc47403981a6779c8df",
+      "text": "Inspection"
+     }
+    ],
+    "stagesAreExamples": true,
+    "sample": {
+     "title": "Patio reseal",
+     "service": "Concrete Sealing",
+     "detail": "6 example stages",
+     "crew": "Crew B"
+    },
+    "icon": "layers",
+    "heroScreen": "concreteJobs",
+    "asideScreen": "concrete",
+    "heroImage": null,
+    "cardImage": null,
+    "meta": {
+     "title": "Concrete Sealing CRM | SideKick CRM",
+     "description": "Track concrete sealing jobs from the first surface inquiry through preparation, application and inspection in one place.",
+     "image": null
+    },
+    "slug": "concrete-sealing",
+    "order": 20,
+    "showInNav": true,
+    "createdBy": null,
+    "updatedAt": "2026-12-08T23:03:32.223Z",
+    "createdAt": "2026-12-08T23:03:32.223Z",
+    "_status": "published"
+   },
+   {
+    "id": 3,
+    "name": "Junk Removal",
+    "navName": "Junk Removal",
+    "heroTitle": "Less time sorting requests.",
+    "heroAccent": "More time clearing the job.",
+    "intro": "Collect job details and photos, prepare a quote, assign the team and track each removal request through completion.",
+    "cta": "See Junk Removal Demo",
+    "sections": [
+     {
+      "id": "6b188cc47403981a6779c8f9",
+      "title": "Quote request",
+      "body": "The form asks for contact details, address, the type of items and optional photos.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c8fa",
+      "title": "Organized leads",
+      "body": "Separate inquiries stay separate, even when they come from the same contact.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c8fb",
+      "title": "Quote review",
+      "body": "You choose how to estimate and when to send.",
+      "note": "Detailed volume and item pricing rules are still being specified.",
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c8fc",
+      "title": "Assign the work",
+      "body": "Schedule crews and resources and move the job through its stages.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c8fd",
+      "title": "On-site updates",
+      "body": "Crews add photos, notes and status changes from their phones.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c8fe",
+      "title": "Invoice and payment",
+      "body": "Send a connected Stripe invoice and see accurate payment status on the job.",
+      "note": null,
+      "bullets": []
+     }
+    ],
+    "guardrail": "SideKick does not price jobs from uploaded photos.",
+    "faqTitle": "Frequently asked questions",
+    "faqs": [],
+    "cardBlurb": "Photo-rich requests turned into scheduled pickups.",
+    "navDescription": "Turn removal requests into a clear plan",
+    "formFields": [
+     {
+      "id": "6b188cc47403981a6779c8ff",
+      "text": "Contact"
+     },
+     {
+      "id": "6b188cc47403981a6779c900",
+      "text": "Pickup address"
+     },
+     {
+      "id": "6b188cc47403981a6779c901",
+      "text": "Type of items"
+     },
+     {
+      "id": "6b188cc47403981a6779c902",
+      "text": "Optional photos"
+     }
+    ],
+    "stages": [
+     {
+      "id": "6b188cc47403981a6779c903",
+      "text": "Request"
+     },
+     {
+      "id": "6b188cc47403981a6779c904",
+      "text": "Quote review"
+     },
+     {
+      "id": "6b188cc47403981a6779c905",
+      "text": "Scheduled"
+     },
+     {
+      "id": "6b188cc47403981a6779c906",
+      "text": "On site"
+     },
+     {
+      "id": "6b188cc47403981a6779c907",
+      "text": "Cleared"
+     },
+     {
+      "id": "6b188cc47403981a6779c908",
+      "text": "Invoiced"
+     }
+    ],
+    "stagesAreExamples": false,
+    "sample": {
+     "title": "Garage clear-out",
+     "service": "Junk Removal",
+     "detail": "Photos attached",
+     "crew": "Crew C"
+    },
+    "icon": "package-open",
+    "heroScreen": "junkJobs",
+    "asideScreen": "junkSchedule",
+    "heroImage": null,
+    "cardImage": null,
+    "meta": {
+     "title": "Junk Removal CRM | SideKick CRM",
+     "description": "Collect job details and photos, prepare a quote, assign the team and track each junk removal request through completion.",
+     "image": null
+    },
+    "slug": "junk-removal",
+    "order": 30,
+    "showInNav": true,
+    "createdBy": null,
+    "updatedAt": "2026-12-08T23:03:32.231Z",
+    "createdAt": "2026-12-08T23:03:32.231Z",
+    "_status": "published"
+   },
+   {
+    "id": 4,
+    "name": "Towing Services",
+    "navName": "Towing",
+    "heroTitle": "From incoming request",
+    "heroAccent": "to assigned tow.",
+    "intro": "Organize towing inquiries, assign available people and vehicles, and keep work status visible from dispatch to completion.",
+    "cta": "Explore Towing Workflow",
+    "sections": [
+     {
+      "id": "6b188cc47403981a6779c922",
+      "title": "Request intake",
+      "body": "Capture contact details, pickup and drop-off information and the vehicle details your team needs.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c923",
+      "title": "Towing lead queue",
+      "body": "Authorized staff see new, assigned and in-progress requests at a glance.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c924",
+      "title": "Dispatch workflow",
+      "body": "Assign a driver and a truck from the shared resource model so the same truck is never double-booked.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c925",
+      "title": "Work progress",
+      "body": "Status updates, notes and attachments stay on the job record.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c926",
+      "title": "Quote and invoice",
+      "body": "You control pricing, and invoices are created in the CRM first.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c927",
+      "title": "Mobile visibility",
+      "body": "Drivers see their assigned work and update the statuses they are permitted to change.",
+      "note": null,
+      "bullets": []
+     }
+    ],
+    "guardrail": "GPS tracking, route optimization, impound management and emergency dispatch guarantees are not offered.",
+    "faqTitle": "Frequently asked questions",
+    "faqs": [],
+    "cardBlurb": "Requests, drivers and trucks on one shared board.",
+    "navDescription": "Bring drivers, trucks and jobs together",
+    "formFields": [
+     {
+      "id": "6b188cc47403981a6779c928",
+      "text": "Contact"
+     },
+     {
+      "id": "6b188cc47403981a6779c929",
+      "text": "Pickup location"
+     },
+     {
+      "id": "6b188cc47403981a6779c92a",
+      "text": "Drop-off location"
+     },
+     {
+      "id": "6b188cc47403981a6779c92b",
+      "text": "Vehicle details"
+     }
+    ],
+    "stages": [
+     {
+      "id": "6b188cc47403981a6779c92c",
+      "text": "New"
+     },
+     {
+      "id": "6b188cc47403981a6779c92d",
+      "text": "Assigned"
+     },
+     {
+      "id": "6b188cc47403981a6779c92e",
+      "text": "En route"
+     },
+     {
+      "id": "6b188cc47403981a6779c92f",
+      "text": "In progress"
+     },
+     {
+      "id": "6b188cc47403981a6779c930",
+      "text": "Completed"
+     }
+    ],
+    "stagesAreExamples": false,
+    "sample": {
+     "title": "Sedan tow request",
+     "service": "Towing",
+     "detail": "Driver + truck assigned",
+     "crew": "Truck 2"
+    },
+    "icon": "truck",
+    "heroScreen": "towSchedule",
+    "asideScreen": "towJobs",
+    "heroImage": null,
+    "cardImage": null,
+    "meta": {
+     "title": "Towing Services CRM | SideKick CRM",
+     "description": "Organize towing inquiries, assign available drivers and trucks, and keep work status visible from dispatch to completion.",
+     "image": null
+    },
+    "slug": "towing",
+    "order": 40,
+    "showInNav": true,
+    "createdBy": null,
+    "updatedAt": "2026-12-08T23:03:32.239Z",
+    "createdAt": "2026-12-08T23:03:32.238Z",
+    "_status": "published"
+   },
+   {
+    "id": 5,
+    "name": "Painting",
+    "navName": "Painting",
+    "heroTitle": "Win the project.",
+    "heroAccent": "Organize the work.",
+    "intro": "From the first painting inquiry to a polished proposal and scheduled crew, keep your project details in one place.",
+    "cta": "Explore Painting CRM",
+    "sections": [
+     {
+      "id": "6b188cc47403981a6779c94a",
+      "title": "Capture the inquiry",
+      "body": "Collect customer details, property information, the painting work requested and reference photos.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c94b",
+      "title": "Scope and quote",
+      "body": "Review surfaces and preparation details, then price the job with your approved rules.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c94c",
+      "title": "Professional proposal",
+      "body": "Edit scope, images, colors and fonts, then request a signature.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c94d",
+      "title": "Crew scheduling",
+      "body": "Plan dates, set job stages and assign crews and resources.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c94e",
+      "title": "Project updates",
+      "body": "Progress, photos and notes stay linked to the job.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c94f",
+      "title": "Invoice",
+      "body": "Create the invoice in the CRM and track payment status from your own Stripe account.",
+      "note": null,
+      "bullets": []
+     }
+    ],
+    "guardrail": "Room measurement and material estimation formulas are not part of the current product.",
+    "faqTitle": "Frequently asked questions",
+    "faqs": [],
+    "cardBlurb": "Polished proposals and planned crews for every project.",
+    "navDescription": "Keep proposals and crews coordinated",
+    "formFields": [
+     {
+      "id": "6b188cc47403981a6779c950",
+      "text": "Customer details"
+     },
+     {
+      "id": "6b188cc47403981a6779c951",
+      "text": "Property"
+     },
+     {
+      "id": "6b188cc47403981a6779c952",
+      "text": "Painting work requested"
+     },
+     {
+      "id": "6b188cc47403981a6779c953",
+      "text": "Reference photos"
+     }
+    ],
+    "stages": [
+     {
+      "id": "6b188cc47403981a6779c954",
+      "text": "Inquiry"
+     },
+     {
+      "id": "6b188cc47403981a6779c955",
+      "text": "Scope review"
+     },
+     {
+      "id": "6b188cc47403981a6779c956",
+      "text": "Proposal sent"
+     },
+     {
+      "id": "6b188cc47403981a6779c957",
+      "text": "Scheduled"
+     },
+     {
+      "id": "6b188cc47403981a6779c958",
+      "text": "Painting"
+     },
+     {
+      "id": "6b188cc47403981a6779c959",
+      "text": "Complete"
+     }
+    ],
+    "stagesAreExamples": false,
+    "sample": {
+     "title": "Exterior repaint",
+     "service": "Painting",
+     "detail": "Proposal in review",
+     "crew": "Crew D"
+    },
+    "icon": "paintbrush",
+    "heroScreen": "paintJobs",
+    "asideScreen": "paintSchedule",
+    "heroImage": null,
+    "cardImage": null,
+    "meta": {
+     "title": "Painting Contractor CRM | SideKick CRM",
+     "description": "From the first painting inquiry to a polished proposal and scheduled crew, keep every project detail in one place.",
+     "image": null
+    },
+    "slug": "painting",
+    "order": 50,
+    "showInNav": true,
+    "createdBy": null,
+    "updatedAt": "2026-12-08T23:03:32.247Z",
+    "createdAt": "2026-12-08T23:03:32.247Z",
+    "_status": "published"
+   }
+  ],
+  "features": [
+   {
+    "id": 1,
+    "eyebrow": "AI & MCP",
+    "heroTitle": "Smart help.",
+    "heroAccent": "Your decisions.",
+    "intro": "Get useful recommendations while configuring your CRM, without giving up control over the final setup.",
+    "cta": "Request an AI Walkthrough",
+    "sections": [
+     {
+      "id": "6b188cc47403981a6779c973",
+      "title": "Curated niche onboarding",
+      "body": "Guided questions for the five selected industries produce a proposed setup you review.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c974",
+      "title": "Other services",
+      "body": "Describe your service. AI proposes only supported CRM fields and workflows, never invented ones.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c975",
+      "title": "Inline suggestions",
+      "body": "In everyday fields, you select, edit or ignore each recommendation.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c976",
+      "title": "Pricing assistance",
+      "body": "Editable suggestions for your price rules. Customer prices are never published automatically.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c977",
+      "title": "Document assistance",
+      "body": "Extract and organize content from your existing documents into editable proposals, where supported.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c978",
+      "title": "MCP, simply explained",
+      "body": "Authorized AI tools can use approved CRM actions through secure permissions. They never get direct database access.",
+      "note": "Capabilities are described only after they are implemented.",
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c97d",
+      "title": "Control and security",
+      "body": "Business and workspace roles, review gates, backend-only AI credentials and usage limits.",
+      "note": null,
+      "bullets": [
+       {
+        "id": "6b188cc47403981a6779c979",
+        "text": "RBAC at business and workspace level"
+       },
+       {
+        "id": "6b188cc47403981a6779c97a",
+        "text": "Explicit accept / edit / ignore gates"
+       },
+       {
+        "id": "6b188cc47403981a6779c97b",
+        "text": "Credentials stay on the backend"
+       },
+       {
+        "id": "6b188cc47403981a6779c97c",
+        "text": "Usage limits per business"
+       }
+      ]
+     }
+    ],
+    "guardrail": "Autonomous account changes are never the default. Every AI suggestion waits for a person.",
+    "faqTitle": "Frequently asked questions",
+    "faqs": [],
+    "visual": "screen",
+    "heroScreen": "assistant",
+    "showMcpConnections": true,
+    "icon": "sparkles",
+    "navDescription": "Helpful suggestions, human control",
+    "slug": "ai-mcp",
+    "order": 10,
+    "showInNav": true,
+    "createdBy": null,
+    "meta": {
+     "title": "SideKick AI & MCP | Helpful Suggestions, Human Control",
+     "description": "Get useful recommendations while configuring your CRM, without giving up control over the final setup.",
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:32.258Z",
+    "createdAt": "2026-12-08T23:03:32.258Z",
+    "_status": "published"
+   },
+   {
+    "id": 2,
+    "eyebrow": "Website builder",
+    "heroTitle": "A professional website.",
+    "heroAccent": "Without the complicated builder.",
+    "intro": "Start with your logo, choose your style, arrange your sections and publish a site that fits your services.",
+    "cta": "See the Builder",
+    "sections": [
+     {
+      "id": "6b188cc47403981a6779c999",
+      "title": "Guided setup",
+      "body": "Seven steps, in order.",
+      "note": null,
+      "bullets": [
+       {
+        "id": "6b188cc47403981a6779c992",
+        "text": "Logo"
+       },
+       {
+        "id": "6b188cc47403981a6779c993",
+        "text": "Colors"
+       },
+       {
+        "id": "6b188cc47403981a6779c994",
+        "text": "Fonts"
+       },
+       {
+        "id": "6b188cc47403981a6779c995",
+        "text": "Hero"
+       },
+       {
+        "id": "6b188cc47403981a6779c996",
+        "text": "Sections"
+       },
+       {
+        "id": "6b188cc47403981a6779c997",
+        "text": "Preview"
+       },
+       {
+        "id": "6b188cc47403981a6779c998",
+        "text": "Publish"
+       }
+      ]
+     },
+     {
+      "id": "6b188cc47403981a6779c99a",
+      "title": "Hero variants",
+      "body": "Image-led, video-led and a quote-request-focused variant.",
+      "note": "The third variant is proposed and pending.",
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c99b",
+      "title": "Editable components",
+      "body": "Service cards, about, gallery, testimonials, FAQ and contact content, where supported.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c99c",
+      "title": "Multiple services",
+      "body": "List several offerings even on a single-page site.",
+      "note": "Listing a service on your website is not the same as enabling an extra CRM workspace.",
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c99d",
+      "title": "Plan-based pages",
+      "body": "Basic includes one main page with manageable policy content. Higher plans support multiple pages.",
+      "note": "Target is up to ten pages; final allocation is pending.",
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c99e",
+      "title": "Static publishing",
+      "body": "Edit later and republish. Quote forms on your site connect to the correct CRM workspace.",
+      "note": null,
+      "bullets": []
+     }
+    ],
+    "guardrail": "The builder is web-only. Customers can view published sites on any mobile browser.",
+    "faqTitle": "Frequently asked questions",
+    "faqs": [],
+    "visual": "screen",
+    "heroScreen": "builder",
+    "showMcpConnections": null,
+    "icon": "panels-top-left",
+    "navDescription": "A site that looks like your business",
+    "slug": "website-builder",
+    "order": 20,
+    "showInNav": true,
+    "createdBy": null,
+    "meta": {
+     "title": "SideKick Website Builder | A Site That Looks Like Your Business",
+     "description": "Start with your logo, choose your style, arrange your sections and publish a site that fits your services.",
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:32.270Z",
+    "createdAt": "2026-12-08T23:03:32.270Z",
+    "_status": "published"
+   },
+   {
+    "id": 3,
+    "eyebrow": "Quotes & proposals",
+    "heroTitle": "Turn a request into a proposal",
+    "heroAccent": "worth saying yes to.",
+    "intro": "Create a clear quote, present your work professionally and keep the document connected to the lead.",
+    "cta": "Explore Proposal Workflows",
+    "sections": [
+     {
+      "id": "6b188cc47403981a6779c9b2",
+      "title": "Provider controls the quote",
+      "body": "A lead submission never forces automatic pricing or sending. You decide both.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c9b3",
+      "title": "Flexible quote details",
+      "body": "Service lines, quantities, approved pricing rules and manual overrides.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c9b4",
+      "title": "Proposal templates",
+      "body": "Branded themes, colors, fonts, images and editable sections.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c9b5",
+      "title": "Bring your own document",
+      "body": "AI-assisted content extraction into an editable template.",
+      "note": "No promise of pixel-perfect recreation.",
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c9b6",
+      "title": "Customer review and signature",
+      "body": "A private, document-specific link. No customer account required.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c9b7",
+      "title": "Versions matter",
+      "body": "The exact sent and signed version is preserved even when later drafts change.",
+      "note": null,
+      "bullets": []
+     }
+    ],
+    "guardrail": "Proposal editor visuals on this page are concept previews until real screenshots are approved.",
+    "faqTitle": "Frequently asked questions",
+    "faqs": [],
+    "visual": "screen",
+    "heroScreen": "proposal",
+    "showMcpConnections": null,
+    "icon": "file-signature",
+    "navDescription": "From request to approval",
+    "slug": "quotes-proposals",
+    "order": 30,
+    "showInNav": true,
+    "createdBy": null,
+    "meta": {
+     "title": "SideKick Quotes & Proposals | From Request to Approval",
+     "description": "Create a clear quote, present your work professionally and keep the document connected to the lead.",
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:32.276Z",
+    "createdAt": "2026-12-08T23:03:32.276Z",
+    "_status": "published"
+   },
+   {
+    "id": 4,
+    "eyebrow": "Jobs & scheduling",
+    "heroTitle": "The right work. The right crew.",
+    "heroAccent": "The right time.",
+    "intro": "Keep scheduled jobs, assignments and progress connected, whether your team is in the office or out on a job.",
+    "cta": "See the Workflow",
+    "sections": [
+     {
+      "id": "6b188cc47403981a6779c9cb",
+      "title": "From lead to work",
+      "body": "You create a job when you are ready. There is no compulsory automatic booking.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c9cc",
+      "title": "Job stages",
+      "body": "Service-specific steps and updates on one shared record.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c9cd",
+      "title": "Schedule and assign",
+      "body": "Appointments, employees or crews and available resources.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c9ce",
+      "title": "Shared resources",
+      "body": "Avoid overlapping use of a worker, truck or piece of equipment across service workspaces.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c9cf",
+      "title": "Dispatch where relevant",
+      "body": "A separate dispatch interface backed by the same scheduling and resource data.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c9d0",
+      "title": "Web + mobile parity",
+      "body": "The field team updates progress; the office sees the same status.",
+      "note": null,
+      "bullets": []
+     }
+    ],
+    "guardrail": "Route optimization, live GPS and offline sync are not promised.",
+    "faqTitle": "Frequently asked questions",
+    "faqs": [],
+    "visual": "screen",
+    "heroScreen": "schedule",
+    "showMcpConnections": null,
+    "icon": "calendar-check",
+    "navDescription": "The right crew at the right time",
+    "slug": "jobs-scheduling",
+    "order": 40,
+    "showInNav": true,
+    "createdBy": null,
+    "meta": {
+     "title": "SideKick Jobs & Scheduling | Keep Work Moving",
+     "description": "Keep scheduled jobs, assignments and progress connected, whether your team is in the office or out on a job.",
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:32.282Z",
+    "createdAt": "2026-12-08T23:03:32.282Z",
+    "_status": "published"
+   },
+   {
+    "id": 5,
+    "eyebrow": "Mobile app",
+    "heroTitle": "Your work doesn't stop at your desk.",
+    "heroAccent": "Neither should your CRM.",
+    "intro": "Open the same leads, quotes, jobs, schedules and invoices from a mobile experience built for busy service teams.",
+    "cta": "Request Mobile Demo",
+    "sections": [
+     {
+      "id": "6b188cc47403981a6779c9e4",
+      "title": "Same business, same data",
+      "body": "One shared backend across the Next.js web app and the React Native / Expo mobile app.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c9e5",
+      "title": "Manage leads on the go",
+      "body": "View, create, assign and update the records you are permitted to.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c9e6",
+      "title": "Jobs and schedules",
+      "body": "Review assigned work, upload photos and update stages.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c9e7",
+      "title": "Quotes and invoices",
+      "body": "Create and review permitted records. Customers pay through invoice links, not app-store billing.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c9e8",
+      "title": "Role-aware experience",
+      "body": "Owners, managers, staff, resellers and Super Admin functions, according to permissions.",
+      "note": null,
+      "bullets": []
+     },
+     {
+      "id": "6b188cc47403981a6779c9ee",
+      "title": "Web-only exceptions",
+      "body": "Some administrative work stays on the web.",
+      "note": "Mobile subscription-management UX is still undecided.",
+      "bullets": [
+       {
+        "id": "6b188cc47403981a6779c9e9",
+        "text": "Bulk import / export"
+       },
+       {
+        "id": "6b188cc47403981a6779c9ea",
+        "text": "Website builder and publishing"
+       },
+       {
+        "id": "6b188cc47403981a6779c9eb",
+        "text": "Website page management"
+       },
+       {
+        "id": "6b188cc47403981a6779c9ec",
+        "text": "Excel email campaigns"
+       },
+       {
+        "id": "6b188cc47403981a6779c9ed",
+        "text": "CRM plan purchasing"
+       }
+      ]
+     }
+    ],
+    "guardrail": "No app-store badges are shown until actual public listings exist.",
+    "faqTitle": "Frequently asked questions",
+    "faqs": [],
+    "visual": "mobile",
+    "heroScreen": null,
+    "showMcpConnections": null,
+    "icon": "smartphone",
+    "navDescription": "Your business in your pocket",
+    "slug": "mobile-app",
+    "order": 50,
+    "showInNav": true,
+    "createdBy": null,
+    "meta": {
+     "title": "SideKick CRM Mobile App | Your Business in Your Pocket",
+     "description": "Open the same leads, quotes, jobs, schedules and invoices from a mobile experience built for busy service teams.",
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:32.288Z",
+    "createdAt": "2026-12-08T23:03:32.288Z",
+    "_status": "published"
+   }
+  ],
+  "integrations": [
+   {
+    "id": 1,
+    "title": "Lead intake",
+    "logo": "inbox",
+    "summary": "Website quote forms, manual entry, configured webhooks and automation sources.",
+    "points": [
+     {
+      "id": "6b188cc47403981a6779ca01",
+      "text": "Website quote forms"
+     },
+     {
+      "id": "6b188cc47403981a6779ca02",
+      "text": "Manual entry"
+     },
+     {
+      "id": "6b188cc47403981a6779ca03",
+      "text": "Configured webhooks and automation sources"
+     },
+     {
+      "id": "6b188cc47403981a6779ca04",
+      "text": "Meta lead integration where supported"
+     }
+    ],
+    "sourceBrands": [
+     "meta",
+     "googleAds",
+     "callrail"
+    ],
+    "sourcesNote": "Connection options depend on the source and your setup. Confirm availability during your demo.",
+    "guideHref": null,
+    "hasPage": null,
+    "hero": {
+     "eyebrow": null,
+     "title": null,
+     "accent": null,
+     "body": null,
+     "ctas": []
+    },
+    "setupSteps": [],
+    "faqTitle": "Frequently asked questions",
+    "faqs": [],
+    "slug": "lead-intake",
+    "order": 10,
+    "createdBy": null,
+    "meta": {
+     "title": null,
+     "description": null,
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:32.298Z",
+    "createdAt": "2026-12-08T23:03:32.298Z",
+    "_status": "published"
+   },
+   {
+    "id": 2,
+    "title": "Stripe",
+    "logo": "stripe",
+    "summary": "You connect your own Stripe account. The CRM creates invoices and receives payment status for the exact lead.",
+    "points": [
+     {
+      "id": "6b188cc47403981a6779ca14",
+      "text": "Your account, your payouts"
+     },
+     {
+      "id": "6b188cc47403981a6779ca15",
+      "text": "CRM-first invoices"
+     },
+     {
+      "id": "6b188cc47403981a6779ca16",
+      "text": "Paid status synced to the right lead"
+     }
+    ],
+    "sourceBrands": [],
+    "sourcesNote": null,
+    "guideHref": null,
+    "hasPage": null,
+    "hero": {
+     "eyebrow": null,
+     "title": null,
+     "accent": null,
+     "body": null,
+     "ctas": []
+    },
+    "setupSteps": [],
+    "faqTitle": "Frequently asked questions",
+    "faqs": [],
+    "slug": "stripe",
+    "order": 20,
+    "createdBy": null,
+    "meta": {
+     "title": null,
+     "description": null,
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:32.309Z",
+    "createdAt": "2026-12-08T23:03:32.309Z",
+    "_status": "published"
+   },
+   {
+    "id": 3,
+    "title": "Email",
+    "logo": "gmail",
+    "summary": "You connect your own sending account. There is no shared SideKick marketing sender.",
+    "points": [
+     {
+      "id": "6b188cc47403981a6779ca25",
+      "text": "Your sending account and limits"
+     },
+     {
+      "id": "6b188cc47403981a6779ca26",
+      "text": "Excel campaign preparation and sending are web-only"
+     }
+    ],
+    "sourceBrands": [],
+    "sourcesNote": null,
+    "guideHref": null,
+    "hasPage": null,
+    "hero": {
+     "eyebrow": null,
+     "title": null,
+     "accent": null,
+     "body": null,
+     "ctas": []
+    },
+    "setupSteps": [],
+    "faqTitle": "Frequently asked questions",
+    "faqs": [],
+    "slug": "email",
+    "order": 30,
+    "createdBy": null,
+    "meta": {
+     "title": null,
+     "description": null,
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:32.315Z",
+    "createdAt": "2026-12-08T23:03:32.315Z",
+    "_status": "published"
+   },
+   {
+    "id": 4,
+    "title": "CallRail",
+    "logo": "callrail",
+    "summary": "A later optional integration. You sign up and pay CallRail directly and connect the account to your CRM.",
+    "points": [
+     {
+      "id": "6b188cc47403981a6779ca35",
+      "text": "Provider-paid, provider-owned"
+     },
+     {
+      "id": "6b188cc47403981a6779ca36",
+      "text": "No phone-number resale by SideKick"
+     }
+    ],
+    "sourceBrands": [],
+    "sourcesNote": null,
+    "guideHref": null,
+    "hasPage": null,
+    "hero": {
+     "eyebrow": null,
+     "title": null,
+     "accent": null,
+     "body": null,
+     "ctas": []
+    },
+    "setupSteps": [],
+    "faqTitle": "Frequently asked questions",
+    "faqs": [],
+    "slug": "callrail",
+    "order": 40,
+    "createdBy": null,
+    "meta": {
+     "title": null,
+     "description": null,
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:32.320Z",
+    "createdAt": "2026-12-08T23:03:32.320Z",
+    "_status": "published"
+   },
+   {
+    "id": 5,
+    "title": "MCP connections",
+    "logo": "mcp",
+    "summary": "Connect Claude, ChatGPT, Claude Code or Cursor to the workspaces you choose. Your SideKick permissions apply on every request.",
+    "points": [
+     {
+      "id": "6b188cc47403981a6779ca45",
+      "text": "You sign in on your own SideKick page"
+     },
+     {
+      "id": "6b188cc47403981a6779ca46",
+      "text": "Read only, unless you allow prepared changes"
+     },
+     {
+      "id": "6b188cc47403981a6779ca47",
+      "text": "Disconnect anytime in Settings"
+     }
+    ],
+    "sourceBrands": [],
+    "sourcesNote": null,
+    "guideHref": "/integrations/mcp",
+    "hasPage": null,
+    "hero": {
+     "eyebrow": null,
+     "title": null,
+     "accent": null,
+     "body": null,
+     "ctas": []
+    },
+    "setupSteps": [],
+    "faqTitle": "Frequently asked questions",
+    "faqs": [],
+    "slug": "mcp-connections",
+    "order": 50,
+    "createdBy": null,
+    "meta": {
+     "title": null,
+     "description": null,
+     "image": null
+    },
+    "updatedAt": "2026-12-08T23:03:32.326Z",
+    "createdAt": "2026-12-08T23:03:32.326Z",
+    "_status": "published"
+   }
+  ],
+  "landing-pages": [],
+  "testimonials": [
+   {
+    "id": 1,
+    "name": "Alex Morgan",
+    "role": "Owner",
+    "company": "Pressure washing",
+    "quote": "By the time I get home, the last thing I want is more admin. Having the request, quote and job together would make it much easier to pick up where I left off.",
+    "kind": "demo",
+    "approved": null,
+    "approvalNote": null,
+    "order": 10,
+    "createdBy": null,
+    "updatedAt": "2026-12-08T23:03:32.332Z",
+    "createdAt": "2026-12-08T23:03:32.332Z",
+    "_status": "published"
+   },
+   {
+    "id": 2,
+    "name": "Jamie Reed",
+    "role": "Crew lead",
+    "company": "Junk removal",
+    "quote": "Most mornings start with the same questions: where are we going, and what needs doing? One clear job record is exactly the kind of setup I\u2019d want for the crew.",
+    "kind": "demo",
+    "approved": null,
+    "approvalNote": null,
+    "order": 20,
+    "createdBy": null,
+    "updatedAt": "2026-12-08T23:03:32.336Z",
+    "createdAt": "2026-12-08T23:03:32.336Z",
+    "_status": "published"
+   },
+   {
+    "id": 3,
+    "name": "Sam Taylor",
+    "role": "Owner",
+    "company": "Painting",
+    "quote": "I care about the small details, from the first conversation to the finished room. I\u2019d want our quotes and follow-ups to feel just as considered as the work itself.",
+    "kind": "demo",
+    "approved": null,
+    "approvalNote": null,
+    "order": 30,
+    "createdBy": null,
+    "updatedAt": "2026-12-08T23:03:32.340Z",
+    "createdAt": "2026-12-08T23:03:32.340Z",
+    "_status": "published"
+   },
+   {
+    "id": 4,
+    "name": "Casey Brooks",
+    "role": "Dispatcher",
+    "company": "Towing",
+    "quote": "When the phone is busy, nobody has time to hunt through messages. Seeing the customer details and the next step in one place is what matters to me.",
+    "kind": "demo",
+    "approved": null,
+    "approvalNote": null,
+    "order": 40,
+    "createdBy": null,
+    "updatedAt": "2026-12-08T23:03:32.342Z",
+    "createdAt": "2026-12-08T23:03:32.342Z",
+    "_status": "published"
+   },
+   {
+    "id": 5,
+    "name": "Jordan Ellis",
+    "role": "Owner",
+    "company": "Concrete sealing",
+    "quote": "Every driveway is a little different. I\u2019d want the measurements, photos and notes close at hand, so I can put together a quote without starting from scratch.",
+    "kind": "demo",
+    "approved": null,
+    "approvalNote": null,
+    "order": 50,
+    "createdBy": null,
+    "updatedAt": "2026-12-08T23:03:32.345Z",
+    "createdAt": "2026-12-08T23:03:32.345Z",
+    "_status": "published"
+   },
+   {
+    "id": 6,
+    "name": "Riley Parker",
+    "role": "Operations lead",
+    "company": "Field services",
+    "quote": "We don\u2019t need another complicated system to look after. We need a clear view of the work, and a simple way for the office and the team to stay on the same page.",
+    "kind": "demo",
+    "approved": null,
+    "approvalNote": null,
+    "order": 60,
+    "createdBy": null,
+    "updatedAt": "2026-12-08T23:03:32.348Z",
+    "createdAt": "2026-12-08T23:03:32.348Z",
+    "_status": "published"
+   }
+  ],
+  "posts": [],
+  "categories": [],
+  "authors": [],
+  "tags": [],
+  "case-studies": [],
+  "redirects": []
+ },
+ "globals": {
+  "navigation": {
+   "id": 1,
+   "product": [
+    {
+     "id": "6b188cc47403981a6779ca87",
+     "label": "All Features",
+     "href": "/features",
+     "description": "Leads, quotes, jobs, invoices and more",
+     "icon": "layout-grid"
+    },
+    {
+     "id": "6b188cc47403981a6779ca88",
+     "label": "AI & MCP",
+     "href": "/features/ai-mcp",
+     "description": "Helpful suggestions, human control",
+     "icon": "sparkles"
+    },
+    {
+     "id": "6b188cc47403981a6779ca89",
+     "label": "Website Builder",
+     "href": "/features/website-builder",
+     "description": "A site that looks like your business",
+     "icon": "panels-top-left"
+    },
+    {
+     "id": "6b188cc47403981a6779ca8a",
+     "label": "Quotes & Proposals",
+     "href": "/features/quotes-proposals",
+     "description": "From request to approval",
+     "icon": "file-signature"
+    },
+    {
+     "id": "6b188cc47403981a6779ca8b",
+     "label": "Jobs & Scheduling",
+     "href": "/features/jobs-scheduling",
+     "description": "The right crew at the right time",
+     "icon": "calendar-check"
+    },
+    {
+     "id": "6b188cc47403981a6779ca8c",
+     "label": "Mobile App",
+     "href": "/features/mobile-app",
+     "description": "Your business in your pocket",
+     "icon": "smartphone"
+    },
+    {
+     "id": "6b188cc47403981a6779ca8d",
+     "label": "Integrations",
+     "href": "/integrations",
+     "description": "Connect the tools you use",
+     "icon": "plug"
+    }
+   ],
+   "industries": [
+    {
+     "id": "6b188cc47403981a6779ca8e",
+     "label": "All Industries",
+     "href": "/industries",
+     "description": "Find your service-business setup",
+     "icon": "layout-grid"
+    },
+    {
+     "id": "6b188cc47403981a6779ca8f",
+     "label": "Pressure Washing",
+     "href": "/industries/pressure-washing",
+     "description": "From property details to paid jobs",
+     "icon": "droplets"
+    },
+    {
+     "id": "6b188cc47403981a6779ca90",
+     "label": "Concrete Sealing",
+     "href": "/industries/concrete-sealing",
+     "description": "Keep every project stage in view",
+     "icon": "layers"
+    },
+    {
+     "id": "6b188cc47403981a6779ca91",
+     "label": "Junk Removal",
+     "href": "/industries/junk-removal",
+     "description": "Turn removal requests into a clear plan",
+     "icon": "package-open"
+    },
+    {
+     "id": "6b188cc47403981a6779ca92",
+     "label": "Towing Services",
+     "href": "/industries/towing",
+     "description": "Bring drivers, trucks and jobs together",
+     "icon": "truck"
+    },
+    {
+     "id": "6b188cc47403981a6779ca93",
+     "label": "Painting",
+     "href": "/industries/painting",
+     "description": "Keep proposals and crews coordinated",
+     "icon": "paintbrush"
+    }
+   ],
+   "solutions": [
+    {
+     "id": "6b188cc47403981a6779ca94",
+     "label": "For service businesses",
+     "href": "/features",
+     "description": "One place to run your day",
+     "icon": "briefcase-business"
+    },
+    {
+     "id": "6b188cc47403981a6779ca95",
+     "label": "For white-label partners",
+     "href": "/white-label",
+     "description": "Your brand. Your own CRM offering.",
+     "icon": "palette"
+    }
+   ],
+   "main": [
+    {
+     "id": "6b188cc47403981a6779ca96",
+     "label": "Pricing",
+     "href": "/pricing"
+    },
+    {
+     "id": "6b188cc47403981a6779ca97",
+     "label": "Referrals",
+     "href": "/referrals"
+    }
+   ],
+   "headerCta": [
+    {
+     "id": "6b188cc47403981a6779ca98",
+     "label": "Book a Demo",
+     "href": "/contact"
+    }
+   ],
+   "footerTagline": "One connected workflow for service businesses, from the first request to the paid invoice.",
+   "invitationKicker": "Built for the people who get things done.",
+   "invitationLines": "A little less admin.\nA lot more SideKick.",
+   "invitationCta": [
+    {
+     "id": "6b188cc47403981a6779ca99",
+     "label": "Let\u2019s talk about your business",
+     "href": "/contact"
+    }
+   ],
+   "footerColumns": [
+    {
+     "id": "6b188cc47403981a6779caa1",
+     "title": "Product",
+     "links": [
+      {
+       "id": "6b188cc47403981a6779ca9a",
+       "label": "All Features",
+       "href": "/features"
+      },
+      {
+       "id": "6b188cc47403981a6779ca9b",
+       "label": "AI & MCP",
+       "href": "/features/ai-mcp"
+      },
+      {
+       "id": "6b188cc47403981a6779ca9c",
+       "label": "Website Builder",
+       "href": "/features/website-builder"
+      },
+      {
+       "id": "6b188cc47403981a6779ca9d",
+       "label": "Quotes & Proposals",
+       "href": "/features/quotes-proposals"
+      },
+      {
+       "id": "6b188cc47403981a6779ca9e",
+       "label": "Jobs & Scheduling",
+       "href": "/features/jobs-scheduling"
+      },
+      {
+       "id": "6b188cc47403981a6779ca9f",
+       "label": "Mobile App",
+       "href": "/features/mobile-app"
+      },
+      {
+       "id": "6b188cc47403981a6779caa0",
+       "label": "Integrations",
+       "href": "/integrations"
+      }
+     ]
+    },
+    {
+     "id": "6b188cc47403981a6779caa8",
+     "title": "Industries",
+     "links": [
+      {
+       "id": "6b188cc47403981a6779caa2",
+       "label": "All Industries",
+       "href": "/industries"
+      },
+      {
+       "id": "6b188cc47403981a6779caa3",
+       "label": "Pressure Washing",
+       "href": "/industries/pressure-washing"
+      },
+      {
+       "id": "6b188cc47403981a6779caa4",
+       "label": "Concrete Sealing",
+       "href": "/industries/concrete-sealing"
+      },
+      {
+       "id": "6b188cc47403981a6779caa5",
+       "label": "Junk Removal",
+       "href": "/industries/junk-removal"
+      },
+      {
+       "id": "6b188cc47403981a6779caa6",
+       "label": "Towing Services",
+       "href": "/industries/towing"
+      },
+      {
+       "id": "6b188cc47403981a6779caa7",
+       "label": "Painting",
+       "href": "/industries/painting"
+      }
+     ]
+    },
+    {
+     "id": "6b188cc47403981a6779caab",
+     "title": "White-Label",
+     "links": [
+      {
+       "id": "6b188cc47403981a6779caa9",
+       "label": "White-Label CRM",
+       "href": "/white-label"
+      },
+      {
+       "id": "6b188cc47403981a6779caaa",
+       "label": "Discuss a partnership",
+       "href": "/contact?audience=reseller"
+      }
+     ]
+    },
+    {
+     "id": "6b188cc47403981a6779caaf",
+     "title": "Company",
+     "links": [
+      {
+       "id": "6b188cc47403981a6779caac",
+       "label": "About SideKick",
+       "href": "/about"
+      },
+      {
+       "id": "6b188cc47403981a6779caad",
+       "label": "Pricing",
+       "href": "/pricing"
+      },
+      {
+       "id": "6b188cc47403981a6779caae",
+       "label": "Contact / Book a Demo",
+       "href": "/contact"
+      }
+     ]
+    },
+    {
+     "id": "6b188cc47403981a6779cab2",
+     "title": "Referrals",
+     "links": [
+      {
+       "id": "6b188cc47403981a6779cab0",
+       "label": "Refer a business",
+       "href": "/referrals"
+      },
+      {
+       "id": "6b188cc47403981a6779cab1",
+       "label": "Ask about referrals",
+       "href": "/contact?topic=referral"
+      }
+     ]
+    },
+    {
+     "id": "6b188cc47403981a6779cab6",
+     "title": "Legal",
+     "links": [
+      {
+       "id": "6b188cc47403981a6779cab3",
+       "label": "Privacy Policy",
+       "href": "/privacy"
+      },
+      {
+       "id": "6b188cc47403981a6779cab4",
+       "label": "Terms of Service",
+       "href": "/terms"
+      },
+      {
+       "id": "6b188cc47403981a6779cab5",
+       "label": "Cookie Policy",
+       "href": "/cookies"
+      }
+     ]
+    }
+   ],
+   "bottomLink": [
+    {
+     "id": "6b188cc47403981a6779cab7",
+     "label": "Your tools. One connected workflow.",
+     "href": "/integrations"
+    }
+   ],
+   "updatedAt": "2026-12-08T23:03:32.358Z",
+   "createdAt": "2026-12-08T23:03:32.358Z",
+   "globalType": "navigation"
+  },
+  "shared-sections": {
+   "id": 1,
+   "mcp": {
+    "eyebrow": "MCP connections",
+    "title": "Ask your CRM from your AI app.",
+    "body": "Connect SideKick to the AI app you already use. It reads the work you can see, and anything it prepares waits for your approval.",
+    "items": [
+     {
+      "id": "6b188cc47403981a6779cac4",
+      "title": "Copy your address",
+      "body": "Find it in SideKick under Settings, then AI connections."
+     },
+     {
+      "id": "6b188cc47403981a6779cac5",
+      "title": "Sign in and choose",
+      "body": "Pick the business, the workspaces and whether the app may prepare changes."
+     },
+     {
+      "id": "6b188cc47403981a6779cac6",
+      "title": "Ask",
+      "body": "The app answers from your CRM, within your role\u2019s access."
+     }
+    ]
+   },
+   "testimonials": {
+    "title": "In their own words.",
+    "note": "Demo testimonials \u00b7 fictional people and illustrative quotes, not customer endorsements."
+   },
+   "notFound": {
+    "eyebrow": "404",
+    "title": "This page is not on the map.",
+    "body": "The link may be old or mistyped. Here are a few places to go instead.",
+    "ctas": [
+     {
+      "id": "6b188cc47403981a6779cac7",
+      "label": "Home",
+      "href": "/"
+     },
+     {
+      "id": "6b188cc47403981a6779cac8",
+      "label": "Features",
+      "href": "/features"
+     },
+     {
+      "id": "6b188cc47403981a6779cac9",
+      "label": "Contact",
+      "href": "/contact"
+     }
+    ]
+   },
+   "updatedAt": "2026-12-08T23:03:32.377Z",
+   "createdAt": "2026-12-08T23:03:32.377Z",
+   "globalType": "shared-sections"
+  },
+  "site-settings": {
+   "id": 1,
+   "siteName": "SideKick CRM",
+   "alternateName": null,
+   "tagline": null,
+   "titleSeparator": "|",
+   "titleTemplates": {
+    "default": "%%title%% %%sep%% %%sitename%%",
+    "posts": "%%title%% %%sep%% %%sitename%% Blog",
+    "categories": "%%title%% %%sep%% %%sitename%% Blog"
+   },
+   "defaultDescription": null,
+   "defaultOgImage": null,
+   "organizationName": "SideKick CRM",
+   "logo": null,
+   "socialProfiles": [],
+   "siteNoindex": null,
+   "verification": {
+    "google": null,
+    "bing": null,
+    "yandex": null,
+    "baidu": null
+   },
+   "robotsRules": [],
+   "analytics": {
+    "ga4MeasurementId": null,
+    "gtmContainerId": null,
+    "enabled": null
+   },
+   "updatedAt": "2026-12-08T23:50:24.213Z",
+   "createdAt": "2026-12-08T23:50:24.213Z",
+   "globalType": "site-settings"
+  }
+ }
+}

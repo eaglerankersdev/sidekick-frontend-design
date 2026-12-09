@@ -2,57 +2,48 @@ import type { Metadata } from "next";
 import { randomUUID } from "node:crypto";
 import Link from "next/link";
 import { ArrowRight, CalendarCheck, MailCheck, ShieldCheck } from "lucide-react";
+import { getPage } from "@/lib/cms";
+import { content, faqItems, type Section } from "@/lib/cms-section";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero, FAQ } from "@/components/marketing/ui";
 import { DemoLeadForm } from "@/components/marketing/DemoLeadForm";
 import { section, textLink, wrap } from "@/components/marketing/tw";
+import { faqPage, JsonLd } from "@/lib/jsonld";
 import { parsePlanKey } from "@/lib/pricing";
 
-export const metadata: Metadata = {
-  title: "Contact SideKick CRM | Book a Product Demo",
-  description: "Tell us what you do and what you'd like to manage better. We'll help you explore the right SideKick workflow.",
-  alternates: { canonical: "/contact" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata((await getPage("contact")).meta, "/contact");
+}
 
-const faqs = [
-  { q: "Where can I see pricing?", a: "Plans and monthly prices are on the pricing page. If you are not sure which plan fits, choose Not sure above and we will help you decide." },
-  { q: "Is my industry supported?", a: "Pressure washing, concrete sealing, towing, junk removal and painting have tailored setups. Other services can be configured from supported building blocks, with your review." },
-];
+const noteIcons = [<CalendarCheck key="c" aria-hidden />, <MailCheck key="m" aria-hidden />, <ShieldCheck key="s" aria-hidden />];
 
-const notes = [
-  {
-    icon: <CalendarCheck aria-hidden />,
-    title: "What the demo is",
-    body: "A guided preview of the workflow on a call, scheduled with you by email after you submit the form. There is no instant calendar booking yet.",
-  },
-  {
-    icon: <MailCheck aria-hidden />,
-    title: "What happens next",
-    body: "You see a confirmation here, and our team follows up by email to arrange a time. We do not promise a specific response time.",
-  },
-  {
-    icon: <ShieldCheck aria-hidden />,
-    title: "Your information",
-    body: (
-      <>
-        Used only to respond to your inquiry. See the{" "}
-        <Link href="/privacy" className="font-bold text-cobalt underline-offset-4 hover:underline">
-          privacy policy
-        </Link>
-        . The form includes spam protection.
-      </>
-    ),
-  },
-];
+/** Links the words "privacy policy" in an editor's note, as the coded note did. */
+function linkPrivacy(text: string) {
+  const [before, after] = text.split("privacy policy");
+  if (after === undefined) return text;
+  return (
+    <>
+      {before}
+      <Link href="/privacy" className="font-bold text-cobalt underline-offset-4 hover:underline">
+        privacy policy
+      </Link>
+      {after}
+    </>
+  );
+}
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ audience?: string; industry?: string; plan?: string | string[]; topic?: string }> }) {
   const sp = await searchParams;
+  const c = content(await getPage("contact"), "contact");
+  const { hero, notes: notesCopy } = c as unknown as Record<string, Section>;
+  const notes = (notesCopy.items ?? []).map((n, i) => ({ icon: noteIcons[i], title: n.title, body: linkPrivacy(n.body ?? "") }));
   return (
     <>
       <PageHero
-        eyebrow="Contact / Book a demo"
-        title="Let's see how SideKick"
-        accent="fits your business."
-        intro="Tell us what you do and what you'd like to manage better. We'll help you explore the right SideKick workflow."
+        eyebrow={hero.eyebrow ?? undefined}
+        title={hero.title ?? ""}
+        accent={hero.accent ?? undefined}
+        intro={hero.body ?? ""}
       />
 
       <section className={`${section} bg-white pt-10!`}>
@@ -90,7 +81,9 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         </div>
       </section>
 
-      <FAQ items={faqs} title="Before you book" />
+      {!!c.faqs?.length && <JsonLd data={faqPage(faqItems(c.faqs))} />}
+
+      <FAQ items={faqItems(c.faqs)} title={c.faqTitle ?? undefined} />
     </>
   );
 }

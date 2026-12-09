@@ -2,73 +2,30 @@ import { CrmScreen } from "@/components/marketing/CrmScreen";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { PageHero, FAQ, CTASection } from "@/components/marketing/ui";
+import { PageHero, FAQ, CTASection, HeroActions, ctaProps } from "@/components/marketing/ui";
 import { Browser } from "@/components/mocks/Mocks";
+import { getPage } from "@/lib/cms";
+import { content, faqItems, type Section } from "@/lib/cms-section";
+import { pageMetadata } from "@/lib/seo";
+import { faqPage, JsonLd } from "@/lib/jsonld";
 import s from "./features.module.css";
 
-export const metadata: Metadata = {
-  title: "SideKick CRM Features | Leads, Quotes, Jobs & More",
-  description:
-    "Running a service business takes more than a contact list. Keep your requests, team, work and payments in one connected workflow.",
-  alternates: { canonical: "/features" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata((await getPage("featuresOverview")).meta, "/features");
+}
 
-/* The five modules in the order work moves through them. */
-const flow = [
-  { title: "Leads", body: "Every inquiry becomes a record your team can assign, track and act on." },
-  { title: "Quotes", body: "Build the quote with your price rules and send it when you decide." },
-  { title: "Jobs", body: "Turn an accepted quote into a job with service-specific stages." },
-  { title: "Scheduling", body: "Put the right crew, truck and equipment on the right day." },
-  { title: "Invoices", body: "Create invoices in the CRM and collect through your Stripe account." },
-];
-
-/* The two modules that sit across every step. */
-const across = [
-  { title: "Employees & roles", body: "Custom roles with assigned, team or all access." },
-  { title: "Reporting", body: "Authorized reporting across leads, jobs and payments." },
-];
-
-const more = [
-  { title: "AI & MCP", body: "Suggestions you review, accept or ignore.", href: "/features/ai-mcp" },
-  { title: "Proposal editor", body: "Branded, editable proposals with signing links.", href: "/features/quotes-proposals" },
-  { title: "Website builder", body: "A guided site with a connected quote form.", href: "/features/website-builder" },
-  { title: "Mobile app", body: "Same records, in the field.", href: "/features/mobile-app" },
-  { title: "Integrations", body: "Your Stripe, your email sender and approved lead sources.", href: "/integrations" },
-];
-
-const faqs = [
-  {
-    q: "Do my customers need an account?",
-    a: "No. People who request service become lead records. They receive private, document-specific links for quotes, signatures and invoices, with nothing to sign up for.",
-  },
-  {
-    q: "Is the mobile app a separate system?",
-    a: "No. The web app and the mobile app share one backend, so a status change in the field shows up in the office immediately.",
-  },
-  {
-    q: "What limits a service workspace?",
-    a: "Your plan. Basic includes one service workspace, the middle plan up to two and the highest plan up to three. Staff and resources are shared across workspaces.",
-  },
-];
-
-export default function FeaturesPage() {
+export default async function FeaturesPage() {
+  const page = await getPage("featuresOverview");
+  const c = content(page, "featuresOverview");
+  const { hero, modules, modulesAcross, intake, workspaces, billing, billingInvoice, team, more, cta } = c as unknown as Record<string, Section>;
   return (
     <>
       <PageHero
-        eyebrow="All features"
-        title="Everything connected."
-        accent="Nothing scattered."
-        intro="Running a service business takes more than a contact list. Keep your requests, team, work and payments in one connected workflow."
-        actions={
-          <>
-            <Link href="/contact" className="btn btn--primary">
-              See SideKick in Action <ArrowRight aria-hidden />
-            </Link>
-            <Link href="/industries" className="btn btn--ghost">
-              Explore Industries
-            </Link>
-          </>
-        }
+        eyebrow={hero.eyebrow ?? undefined}
+        title={hero.title ?? ""}
+        accent={hero.accent ?? undefined}
+        intro={hero.body ?? ""}
+        actions={<HeroActions ctas={hero.ctas} />}
       >
         <Browser>
           <CrmScreen screen="dashboard" preload />
@@ -79,12 +36,12 @@ export default function FeaturesPage() {
       <section className="section section--white">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Core modules</span>
-            <h2>Seven modules. One record of the work.</h2>
-            <p>Each module does one job well and hands the next one what it needs.</p>
+            <span className="eyebrow">{modules.eyebrow}</span>
+            <h2>{modules.title}</h2>
+            <p>{modules.body}</p>
           </div>
           <ol role="list" className={s.flow} data-reveal-stagger>
-            {flow.map((m) => (
+            {(modules.items ?? []).map((m) => (
               <li key={m.title}>
                 <h3>{m.title}</h3>
                 <p>{m.body}</p>
@@ -92,7 +49,7 @@ export default function FeaturesPage() {
             ))}
           </ol>
           <div className={s.across} data-reveal>
-            {across.map((m) => (
+            {(modulesAcross.items ?? []).map((m) => (
               <div key={m.title}>
                 <h3>{m.title}</h3>
                 <p>{m.body}</p>
@@ -106,34 +63,18 @@ export default function FeaturesPage() {
       <section className="section">
         <div className="container split">
           <div data-reveal>
-            <span className="eyebrow">Lead intake</span>
-            <h2>Every request lands in one place.</h2>
-            <p className="lead">Website forms, manual entry and connected sources all create the same kind of lead record.</p>
+            <span className="eyebrow">{intake.eyebrow}</span>
+            <h2>{intake.title}</h2>
+            <p className="lead">{intake.body}</p>
             <ul role="list" className="check-list">
-              <li>
-                <Check aria-hidden />
-                <span>
-                  Website quote form <span className="muted">Branded, per service workspace.</span>
-                </span>
-              </li>
-              <li>
-                <Check aria-hidden />
-                <span>
-                  Manual entry <span className="muted">Phone calls and walk-ins, typed in by your team.</span>
-                </span>
-              </li>
-              <li>
-                <Check aria-hidden />
-                <span>
-                  Connected sources <span className="muted">Approved integrations, labelled by availability.</span>
-                </span>
-              </li>
-              <li>
-                <Check aria-hidden />
-                <span>
-                  Separate inquiries stay separate <span className="muted">Even when they come from the same person.</span>
-                </span>
-              </li>
+              {intake.items?.map((it) => (
+                <li key={it.title}>
+                  <Check aria-hidden />
+                  <span>
+                    {it.title} {it.detail && <span className="muted">{it.detail}</span>}
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
           <div data-reveal="scale">
@@ -146,12 +87,9 @@ export default function FeaturesPage() {
       <section className="section section--ice">
         <div className="container">
           <div className="section-head section-head--center">
-            <span className="eyebrow">Service workspaces</span>
-            <h2>One business. Up to three services.</h2>
-            <p>
-              A workspace is one service-specific configuration with its own leads, quotes and jobs. Your staff, trucks and equipment are
-              shared business resources.
-            </p>
+            <span className="eyebrow">{workspaces.eyebrow}</span>
+            <h2>{workspaces.title}</h2>
+            <p>{workspaces.body}</p>
           </div>
           <div className={s.workspaces} data-reveal-stagger>
             {(
@@ -175,7 +113,7 @@ export default function FeaturesPage() {
             ))}
           </div>
           <p className={s.shared} data-reveal>
-            Shared across every workspace: employees, roles, trucks, equipment and reporting.
+            {workspaces.note}
           </p>
         </div>
       </section>
@@ -185,11 +123,11 @@ export default function FeaturesPage() {
         <div className="container">
           <div className={s.billingHead}>
             <div data-reveal>
-              <span className="eyebrow">Quoting and invoicing</span>
-              <h2>You control the quote. The CRM creates the invoice.</h2>
+              <span className="eyebrow">{billing.eyebrow}</span>
+              <h2>{billing.title}</h2>
             </div>
             <div data-reveal>
-              <p className="lead">A submitted form never sends a price on its own. You build the quote and decide when to send it.</p>
+              <p className="lead">{billing.body}</p>
             </div>
           </div>
 
@@ -203,13 +141,13 @@ export default function FeaturesPage() {
               <div className={s.invoiceCard}>
                 <CrmScreen screen="invoice" className={s.shot} sizes="(max-width: 960px) 92vw, 460px" />
               </div>
-              <h3>Invoice from the accepted quote</h3>
-              <p>
-                When the work is done, create the invoice in the CRM. Payment runs through your own Stripe account.
-              </p>
-              <Link href="/features/quotes-proposals" className={s.detailLink}>
-                See quotes and proposals <ArrowRight aria-hidden />
-              </Link>
+              <h3>{billingInvoice.title}</h3>
+              <p>{billingInvoice.body}</p>
+              {billingInvoice.ctas?.[0] && (
+                <Link href={billingInvoice.ctas[0].href} className={s.detailLink}>
+                  {billingInvoice.ctas[0].label} <ArrowRight aria-hidden />
+                </Link>
+              )}
             </article>
           </div>
         </div>
@@ -219,22 +157,16 @@ export default function FeaturesPage() {
       <section className="section section--navy">
         <div className="container split">
           <div data-reveal>
-            <span className="eyebrow">Team control</span>
-            <h2>Custom roles, clear access.</h2>
-            <p className="lead">Decide who sees assigned records, their team's records or everything, and who can run reports.</p>
+            <span className="eyebrow">{team.eyebrow}</span>
+            <h2>{team.title}</h2>
+            <p className="lead">{team.body}</p>
             <ul role="list" className="check-list">
-              <li>
-                <Check aria-hidden />
-                <span>Custom roles per business</span>
-              </li>
-              <li>
-                <Check aria-hidden />
-                <span>Assigned / team / all access levels</span>
-              </li>
-              <li>
-                <Check aria-hidden />
-                <span>Authorized reporting</span>
-              </li>
+              {team.items?.map((it) => (
+                <li key={it.title}>
+                  <Check aria-hidden />
+                  <span>{it.title}</span>
+                </li>
+              ))}
             </ul>
           </div>
           <div className={s.roles} data-reveal="scale">
@@ -247,13 +179,13 @@ export default function FeaturesPage() {
       <section className="section section--white">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">More capabilities</span>
-            <h2>Growing with the platform.</h2>
+            <span className="eyebrow">{more.eyebrow}</span>
+            <h2>{more.title}</h2>
           </div>
           <ul role="list" className={s.more} data-reveal-stagger>
-            {more.map((m) => (
+            {(more.items ?? []).map((m) => (
               <li key={m.title}>
-                <Link href={m.href} className={s.moreRow}>
+                <Link href={m.href ?? "/features"} className={s.moreRow}>
                   <h3>{m.title}</h3>
                   <p>{m.body}</p>
                   <ArrowRight aria-hidden className={s.moreArrow} />
@@ -265,15 +197,11 @@ export default function FeaturesPage() {
       </section>
 
       {/* 7. FAQ */}
-      <FAQ items={faqs} />
+      {!!c.faqs?.length && <JsonLd data={faqPage(faqItems(c.faqs))} />}
+      <FAQ items={faqItems(c.faqs)} title={c.faqTitle ?? undefined} />
 
       {/* 8. CTA */}
-      <CTASection
-        title="See how the pieces connect."
-        body="A guided walkthrough of the workflow, from request to payment."
-        primary={{ label: "Book a Demo", href: "/contact" }}
-        secondary={{ label: "Explore Industries", href: "/industries" }}
-      />
+      <CTASection {...ctaProps(cta)} />
     </>
   );
 }

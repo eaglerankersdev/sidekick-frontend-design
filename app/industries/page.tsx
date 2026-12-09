@@ -3,44 +3,44 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Check, Users, FileText, Briefcase, CalendarDays, Receipt, BarChart3, Inbox } from "lucide-react";
-import { PageHero, CTASection, FeatureStatusBadge } from "@/components/marketing/ui";
+import { PageHero, CTASection, FeatureStatusBadge, ctaProps } from "@/components/marketing/ui";
 import { IndustrySwitcher } from "@/components/marketing/IndustrySwitcher";
-import { industries } from "@/content/industries";
+import { getPage, listIndustries } from "@/lib/cms";
+import { content, type Section } from "@/lib/cms-section";
+import { industryCardImage } from "@/lib/media";
+import { pageMetadata } from "@/lib/seo";
 import s from "./industries.module.css";
 
-export const metadata: Metadata = {
-  title: "SideKick CRM for Service Businesses | Explore Industries",
-  description:
-    "Every service business has its own way of quoting and getting jobs done. SideKick starts with a shared CRM foundation and adapts its setup to your service.",
-  alternates: { canonical: "/industries" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata((await getPage("industriesOverview")).meta, "/industries");
+}
 
-const shared = [
-  { icon: <Inbox />, label: "Lead intake" },
-  { icon: <Users />, label: "Assignments" },
-  { icon: <FileText />, label: "Quotes" },
-  { icon: <Briefcase />, label: "Jobs" },
-  { icon: <CalendarDays />, label: "Scheduling" },
-  { icon: <Receipt />, label: "Invoices" },
-  { icon: <BarChart3 />, label: "Reporting" },
-];
+/** Icons for the seven shared building blocks, in the order editors list them. */
+const sharedIcons = [<Inbox key="i" />, <Users key="u" />, <FileText key="f" />, <Briefcase key="b" />, <CalendarDays key="c" />, <Receipt key="r" />, <BarChart3 key="g" />];
 
-export default function IndustriesPage() {
+export default async function IndustriesPage() {
+  const [page, industries] = await Promise.all([getPage("industriesOverview"), listIndustries()]);
+  const { hero, otherCard, shared, changes, preview, otherServices, multiple, cta } = content(page, "industriesOverview") as unknown as Record<string, Section>;
+  const [primary, secondary] = hero.ctas ?? [];
   return (
     <>
       <PageHero
-        eyebrow="Industries"
-        title="Built around"
-        accent="the work you do."
-        intro="Every service business has its own way of quoting and getting jobs done. SideKick starts with a shared CRM foundation and adapts its setup to your service."
+        eyebrow={hero.eyebrow ?? undefined}
+        title={hero.title ?? ""}
+        accent={hero.accent ?? undefined}
+        intro={hero.body ?? ""}
         actions={
           <>
-            <a href="#industries" className="btn btn--primary">
-              Find Your Industry <ArrowRight aria-hidden />
-            </a>
-            <Link href="/contact" className="btn btn--ghost">
-              Book a Demo
-            </Link>
+            {primary && (
+              <a href={primary.href} className="btn btn--primary">
+                {primary.label} <ArrowRight aria-hidden />
+              </a>
+            )}
+            {secondary && (
+              <Link href={secondary.href} className="btn btn--ghost">
+                {secondary.label}
+              </Link>
+            )}
           </>
         }
       ><Image src="/illustrations/service-neighborhood.webp" alt="" width={1200} height={800} sizes="(max-width: 960px) 100vw, 650px" className={s.neighborhood} priority /></PageHero>
@@ -52,7 +52,7 @@ export default function IndustriesPage() {
             {industries.map((ind) => (
               <Link key={ind.slug} href={`/industries/${ind.slug}`} className={`card card--hover ${s.card}`}>
                 <div className={s.cardPhoto} aria-hidden>
-                  <Image src={`/images/industries/${ind.slug}.svg`} alt="" width={800} height={500} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px" />
+                  <Image src={industryCardImage(ind)} alt="" width={800} height={500} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px" />
                 </div>
                 <h3>{ind.name}</h3>
                 <p>{ind.cardBlurb}</p>
@@ -66,12 +66,14 @@ export default function IndustriesPage() {
                 <Image src="/images/industries/other-services.svg" alt="" width={800} height={500} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px" />
               </div>
               <h3>
-                Other services <FeatureStatusBadge feature="aiOnboarding" />
+                {otherCard.title} <FeatureStatusBadge feature="aiOnboarding" />
               </h3>
-              <p>Describe your service and SideKick proposes a setup from supported CRM building blocks, for you to review.</p>
-              <Link href="/contact" className="text-link">
-                Talk to us <ArrowRight aria-hidden />
-              </Link>
+              <p>{otherCard.body}</p>
+              {otherCard.ctas?.[0] && (
+                <Link href={otherCard.ctas[0].href} className="text-link">
+                  {otherCard.ctas[0].label} <ArrowRight aria-hidden />
+                </Link>
+              )}
             </div>
           </ResponsiveCarousel>
         </div>
@@ -82,41 +84,31 @@ export default function IndustriesPage() {
         <div className="container">
           <div className={s.twoCol}>
             <div className={`card ${s.col}`} data-reveal>
-              <span className="eyebrow">What every industry shares</span>
-              <h2>The same foundation.</h2>
-              <p className="lead">No niche gets a separate CRM. Everyone runs on the same platform and the same data model.</p>
+              <span className="eyebrow">{shared.eyebrow}</span>
+              <h2>{shared.title}</h2>
+              <p className="lead">{shared.body}</p>
               <ul role="list" className={s.sharedList}>
-                {shared.map((it) => (
-                  <li key={it.label}>
+                {(shared.items ?? []).map((it, i) => (
+                  <li key={it.title}>
                     <span className="icon-tile" style={{ marginBottom: 0 }}>
-                      {it.icon}
+                      {sharedIcons[i]}
                     </span>
-                    {it.label}
+                    {it.title}
                   </li>
                 ))}
               </ul>
             </div>
             <div className={`card ${s.col} ${s.colNavy}`} data-reveal data-delay="0.1">
-              <span className="eyebrow">What changes by service</span>
-              <h2>The setup on top.</h2>
-              <p className="lead">Each industry gets configuration that matches how its work is actually quoted and done.</p>
+              <span className="eyebrow">{changes.eyebrow}</span>
+              <h2>{changes.title}</h2>
+              <p className="lead">{changes.body}</p>
               <ul role="list" className="check-list">
-                <li>
-                  <Check aria-hidden />
-                  <span>Onboarding questions</span>
-                </li>
-                <li>
-                  <Check aria-hidden />
-                  <span>Relevant fields on the request form and lead</span>
-                </li>
-                <li>
-                  <Check aria-hidden />
-                  <span>Workflow stages on jobs</span>
-                </li>
-                <li>
-                  <Check aria-hidden />
-                  <span>Supported pricing configuration</span>
-                </li>
+                {changes.items?.map((it) => (
+                  <li key={it.title}>
+                    <Check aria-hidden />
+                    <span>{it.title}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -127,11 +119,11 @@ export default function IndustriesPage() {
       <section className="section section--ice">
         <div className="container">
           <div className="section-head section-head--center">
-            <span className="eyebrow">Preview</span>
-            <h2>Switch the service. Watch the setup change.</h2>
-            <p>Only configured features are shown for each niche.</p>
+            <span className="eyebrow">{preview.eyebrow}</span>
+            <h2>{preview.title}</h2>
+            <p>{preview.body}</p>
           </div>
-          <IndustrySwitcher />
+          <IndustrySwitcher industries={industries} />
         </div>
       </section>
 
@@ -140,29 +132,25 @@ export default function IndustriesPage() {
         <div className="container grid grid--2">
           <div className="card" data-reveal>
             <span className="eyebrow">
-              Other services <FeatureStatusBadge feature="aiOnboarding" />
+              {otherServices.eyebrow} <FeatureStatusBadge feature="aiOnboarding" />
             </span>
-            <h3>Not one of the five?</h3>
-            <p>
-              Describe what you do. SideKick proposes an onboarding setup assembled from supported CRM building blocks, and you review
-              every suggestion before it is applied.
-            </p>
+            <h3>{otherServices.title}</h3>
+            <p>{otherServices.body}</p>
           </div>
           <div className="card" data-reveal data-delay="0.1">
-            <span className="eyebrow">Multiple services</span>
-            <h3>One business, up to three workspaces.</h3>
-            <p>
-              Run pressure washing and concrete sealing side by side. Each service gets its own workspace, while staff, trucks and
-              equipment are shared. Your plan sets the allowance: 1, 2 or 3.
-            </p>
-            <Link href="/pricing" className="text-link" style={{ marginTop: 14 }}>
-              View plans <ArrowRight aria-hidden />
-            </Link>
+            <span className="eyebrow">{multiple.eyebrow}</span>
+            <h3>{multiple.title}</h3>
+            <p>{multiple.body}</p>
+            {multiple.ctas?.[0] && (
+              <Link href={multiple.ctas[0].href} className="text-link" style={{ marginTop: 14 }}>
+                {multiple.ctas[0].label} <ArrowRight aria-hidden />
+              </Link>
+            )}
           </div>
         </div>
       </section>
 
-      <CTASection title="Find your industry's workflow." body="Pick a niche above, or book a demo and we will walk through your service." />
+      <CTASection {...ctaProps(cta)} />
     </>
   );
 }

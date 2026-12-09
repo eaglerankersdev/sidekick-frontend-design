@@ -245,3 +245,31 @@ export function Guardrail({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
+
+/** CTASection props from a CMS "Closing call to action" section. */
+export function ctaProps(s: { title?: string | null; body?: string | null; ctas?: { label: string; href: string }[] | null }) {
+  return {
+    title: s.title ?? undefined,
+    body: s.body ?? undefined,
+    primary: s.ctas?.[0],
+    secondary: s.ctas?.[1],
+  };
+}
+
+/** The standard hero buttons: a primary action with an arrow, then an optional ghost button. */
+export function HeroActions({ ctas }: { ctas?: { label: string; href: string }[] | null }) {
+  const [primary, secondary] = ctas ?? [];
+  if (!primary) return null;
+  return (
+    <>
+      <Link href={primary.href} className="btn btn--primary">
+        {primary.label} <ArrowRight aria-hidden />
+      </Link>
+      {secondary && (
+        <Link href={secondary.href} className="btn btn--ghost">
+          {secondary.label}
+        </Link>
+      )}
+    </>
+  );
+}

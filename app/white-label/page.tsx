@@ -1,42 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check, Palette, Users, Database, Handshake, Server, Lock } from "lucide-react";
-import { PageHero, FAQ, CTASection, FeatureStatusBadge } from "@/components/marketing/ui";
+import { PageHero, FAQ, CTASection, FeatureStatusBadge, HeroActions, ctaProps } from "@/components/marketing/ui";
 import { BrandPreview } from "@/components/marketing/BrandPreview";
+import { getPage } from "@/lib/cms";
+import { content, faqItems, type Section } from "@/lib/cms-section";
+import { pageMetadata } from "@/lib/seo";
+import { faqPage, JsonLd } from "@/lib/jsonld";
 import s from "./white-label.module.css";
 
-export const metadata: Metadata = {
-  title: "White-Label CRM Platform for Resellers | SideKick CRM",
-  description:
-    "Offer a professional CRM under your own identity while SideKick provides the underlying software platform and hosting.",
-  alternates: { canonical: "/white-label" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata((await getPage("whiteLabel")).meta, "/white-label");
+}
 
-const faqs = [
-  { q: "Can I use my own domain?", a: "Yes. A reseller's CRM runs under the reseller's name, logo, colors and domain." },
-  { q: "Can my clients choose their service?", a: "Yes. Each client business configures its own service workspaces within the plan it has." },
-  { q: "What does the reseller manage?", a: "Reseller-level client management: onboarding client businesses, subscription status and authorized access to its own clients." },
-  { q: "Is there a minimum resale price?", a: "Commercial terms, including pricing and revenue sharing, are governed by the reseller agreement. Our sales and legal teams can walk you through them." },
-];
+const pillarIcons = [<Users key="u" />, <Database key="d" />, <Handshake key="h" />, <Server key="s" />];
 
-export default function WhiteLabelPage() {
+export default async function WhiteLabelPage() {
+  const c = content(await getPage("whiteLabel"), "whiteLabel");
+  const { hero, meaning, pillars, preview, cta } = c as unknown as Record<string, Section>;
   return (
     <>
       <PageHero
-        eyebrow="White-Label CRM"
-        title="Your brand."
-        accent="Your CRM business."
-        intro="Offer a professional CRM under your own identity while SideKick provides the underlying software platform and hosting."
-        actions={
-          <>
-            <Link href="/contact?audience=reseller" className="btn btn--primary">
-              Discuss White-Label Partnership <ArrowRight aria-hidden />
-            </Link>
-            <Link href="/features" className="btn btn--ghost">
-              See the Platform
-            </Link>
-          </>
-        }
+        eyebrow={hero.eyebrow ?? undefined}
+        title={hero.title ?? ""}
+        accent={hero.accent ?? undefined}
+        intro={hero.body ?? ""}
+        actions={<HeroActions ctas={hero.ctas} />}
       >
         <BrandPreview />
       </PageHero>
@@ -45,14 +34,11 @@ export default function WhiteLabelPage() {
       <section className="section section--white">
         <div className="container split">
           <div data-reveal>
-            <span className="eyebrow">What white-label means</span>
-            <h2>Your clients see you, not us.</h2>
-            <p className="lead">
-              The reseller's name, logo, colors, domain and client-facing identity. No SideKick branding is shown to your service-provider
-              clients during normal operation.
-            </p>
+            <span className="eyebrow">{meaning.eyebrow}</span>
+            <h2>{meaning.title}</h2>
+            <p className="lead">{meaning.body}</p>
             <ul role="list" className="check-list">
-              {["Your name and logo", "Your colors", "Your domain", "Your client-facing CRM identity"].map((x) => (
+              {(meaning.items ?? []).map((it) => it.title).map((x) => (
                 <li key={x}>
                   <Check aria-hidden />
                   <span>{x}</span>
@@ -86,28 +72,7 @@ export default function WhiteLabelPage() {
       <section className="section">
         <div className="container">
           <div className="grid grid--2" data-reveal-stagger>
-            {[
-              {
-                icon: <Users />,
-                title: "Manage service-provider clients",
-                body: "Reseller-level client management: client businesses, subscription status and authorized access to your own clients only.",
-              },
-              {
-                icon: <Database />,
-                title: "Businesses keep their work",
-                body: "Each CRM business owns its own leads, jobs, invoices and workspace records. They are not reseller-owned copies.",
-              },
-              {
-                icon: <Handshake />,
-                title: "Subscription and revenue model",
-                body: "Reseller commercial terms and revenue sharing are governed by agreement. No public percentages or margin claims.",
-              },
-              {
-                icon: <Server />,
-                title: "Hosted by SideKick",
-                body: "A shared multi-tenant platform with managed infrastructure. Not a dedicated deployment per client.",
-              },
-            ].map((c) => (
+            {(pillars.items ?? []).map((p, i) => ({ icon: pillarIcons[i], title: p.title, body: p.body })).map((c) => (
               <div key={c.title} className="card card--hover">
                 <span className="icon-tile">{c.icon}</span>
                 <h3>{c.title}</h3>
@@ -123,17 +88,19 @@ export default function WhiteLabelPage() {
         <div className="container">
           <div className="section-head section-head--center">
             <span className="eyebrow">
-              Branding preview <FeatureStatusBadge status="concept" />
+              {preview.eyebrow} <FeatureStatusBadge status="concept" />
             </span>
-            <h2>The same CRM. Any authorized brand.</h2>
-            <p>Pick a sample identity to see the interface restyled. Concept preview with sample brands.</p>
+            <h2>{preview.title}</h2>
+            <p>{preview.body}</p>
           </div>
           <BrandPreview dark />
         </div>
       </section>
 
-      <FAQ items={faqs} title="White-label questions" />
-      <CTASection title="Talk to our team." body="Commercial, legal and technical details for a white-label partnership." primary={{ label: "Talk to Our Team", href: "/contact?audience=reseller" }} />
+      {!!c.faqs?.length && <JsonLd data={faqPage(faqItems(c.faqs))} />}
+
+      <FAQ items={faqItems(c.faqs)} title={c.faqTitle ?? undefined} />
+      <CTASection {...ctaProps(cta)} />
       <span hidden>
         <Palette />
       </span>

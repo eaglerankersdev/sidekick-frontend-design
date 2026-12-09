@@ -9,10 +9,11 @@ import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ArrowRight } from "lucide-react";
-import { industries } from "@/content/industries";
+import type { Industry } from "@/lib/cms-types";
+import { industryCardImage } from "@/lib/media";
 import { NavIcon } from "./NavIcon";
 import { PreviewLabel } from "@/components/mocks/Mocks";
-import { CrmScreen, industryScreen, type CrmScreenName } from "./CrmScreen";
+import { CrmScreen, type CrmScreenName } from "./CrmScreen";
 import { prefersReducedMotion } from "@/lib/motion";
 import s from "./IndustrySwitcher.module.css";
 
@@ -21,22 +22,23 @@ type Tab = {
   facts: [string, string][]; href: string; cta: string; photo: string; screen: CrmScreenName | null;
 };
 
-const tabs: Tab[] = [
-  ...industries.map((ind) => ({
-    key: ind.slug, navName: ind.navName, icon: ind.icon, eyebrow: `${ind.name} CRM`, title: ind.heroTitle, accent: ind.heroAccent,
-    blurb: ind.cardBlurb,
-    facts: [["Request form asks for", ind.formFields.join(" · ")], [ind.stagesAreExamples ? "Example stages" : "Workflow stages", ind.stages.join(" → ")]] as [string, string][],
-    href: `/industries/${ind.slug}`, cta: `See ${ind.navName} CRM`, photo: `/images/industries/${ind.slug}.svg`, screen: industryScreen[ind.slug],
-  })),
+const toTab = (ind: Industry): Tab => ({
+  key: ind.slug, navName: ind.navName, icon: ind.icon, eyebrow: `${ind.name} CRM`, title: ind.heroTitle, accent: ind.heroAccent ?? "",
+  blurb: ind.cardBlurb,
+  facts: [["Request form asks for", (ind.formFields ?? []).map((f) => f.text).join(" · ")], [ind.stagesAreExamples ? "Example stages" : "Workflow stages", (ind.stages ?? []).map((st) => st.text).join(" → ")]],
+  href: `/industries/${ind.slug}`, cta: `See ${ind.navName} CRM`, photo: industryCardImage(ind), screen: (ind.heroScreen as CrmScreenName | null | undefined) ?? null,
+});
+
+const otherTab: Tab =
   {
     key: "other", navName: "Other services", icon: "sparkles", eyebrow: "Any service business", title: "Your services,", accent: "set up with you.",
     blurb: "Describe what you do and SideKick suggests services and how to measure them, built from the same CRM blocks. You review every suggestion.",
     facts: [["How it starts", "Describe your services in a sentence or two"], ["You stay in control", "Every suggestion needs your price before it is added as a draft"]],
     href: "/contact", cta: "Talk to us", photo: "/images/industries/other-services.svg", screen: "otherJobs",
-  },
-];
+  };
 
-export function IndustrySwitcher() {
+export function IndustrySwitcher({ industries }: { industries: Industry[] }) {
+  const tabs = [...industries.map(toTab), otherTab];
   const [idx, setIdx] = useState(0);
   const id = useId();
   const panel = useRef<HTMLDivElement>(null);

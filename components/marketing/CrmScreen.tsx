@@ -1,5 +1,4 @@
 import Image from "next/image";
-import type { IndustrySlug } from "@/content/industries";
 
 const screens = {
   dashboard: ["web-01-dashboard", 2880, 1800, "Star Services dashboard with lead counts, won work and quote acceptance"],
@@ -30,15 +29,6 @@ const screens = {
 } as const;
 
 export type CrmScreenName = keyof typeof screens;
-
-/** Real screens per industry, each from that industry's own demo workspace.  */
-export const industryScreen: Record<IndustrySlug, CrmScreenName | null> = {
-  "pressure-washing": "quote",
-  "concrete-sealing": "concreteJobs",
-  "junk-removal": "junkJobs",
-  towing: "towSchedule",
-  painting: "paintJobs",
-};
 
 export function CrmScreen({ screen, preload = false, className, sizes = "(max-width: 760px) 94vw, 55vw" }: {
   screen: CrmScreenName;

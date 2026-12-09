@@ -8,10 +8,15 @@ import { FocusModality } from "@/lib/focus-modality";
 import { SideKickPet } from "@/components/marketing/SideKickPet";
 import { Assistant } from "@/components/marketing/Assistant";
 import { SiteEntrance } from "@/components/marketing/SiteEntrance";
+import { PreviewBar } from "@/components/marketing/PreviewBar";
+import { LivePreviewRefresh } from "@/components/marketing/LivePreviewRefresh";
+import { getNavigation, getSettings } from "@/lib/cms";
+import { Analytics } from "@/components/marketing/Analytics";
+import { SITE_URL, isProductionSite } from "@/lib/seo";
+import { draftMode } from "next/headers";
+import type { NavLink } from "@/content/navigation";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sidekickcrm.example";
-
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "SideKick CRM | One Platform for Service Businesses",
@@ -27,13 +32,38 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.ico", apple: "/brand/apple-touch-icon.png" },
 };
 
+/** Verification codes and the owner's site-wide noindex switch come from SideKick CMS Site Settings. */
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings();
+  const v = s.verification ?? {};
+  const other: Record<string, string> = {};
+  if (v.bing) other["msvalidate.01"] = v.bing;
+  if (v.baidu) other["baidu-site-verification"] = v.baidu;
+  return {
+    ...baseMetadata,
+    ...(v.google || v.yandex || Object.keys(other).length ? { verification: { google: v.google ?? undefined, yandex: v.yandex ?? undefined, other } } : {}),
+    ...(s.siteNoindex ? { robots: { index: false, follow: false } } : {}),
+  };
+}
+
 export const viewport: Viewport = {
   themeColor: "#002052",
   width: "device-width",
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+const links = (items?: { label?: string | null; href?: string | null; description?: string | null; icon?: string | null }[] | null): NavLink[] =>
+  (items ?? []).filter((l) => l.label && l.href).map((l) => ({ label: l.label!, href: l.href!, description: l.description ?? undefined, icon: l.icon ?? undefined }));
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const [nav, preview, settings] = await Promise.all([getNavigation(), draftMode(), getSettings()]);
+  const headerNav = {
+    product: links(nav.product),
+    industries: links(nav.industries),
+    solutions: links(nav.solutions),
+    main: links(nav.main),
+    cta: nav.headerCta?.[0] ?? { label: "Book a Demo", href: "/contact" },
+  };
   return (
     <html lang="en" style={{ ["--font-sans" as string]: "'Quicksand Variable'" }}>
       <body>
@@ -41,13 +71,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Header />
+        {preview.isEnabled && <PreviewBar />}
+        {preview.isEnabled && process.env.CMS_URL && <LivePreviewRefresh cmsUrl={process.env.CMS_URL} />}
+        <Header nav={headerNav} />
         <main id="main">{children}</main>
         <Footer />
         <FocusModality />
         <MotionProvider />
         <SideKickPet />
         <Assistant />
+        {isProductionSite() && settings.analytics?.enabled && <Analytics ga4={settings.analytics.ga4MeasurementId} gtm={settings.analytics.gtmContainerId} />}
       </body>
     </html>
   );

@@ -2,21 +2,17 @@ import { CrmScreen } from "@/components/marketing/CrmScreen";
 import Link from "next/link";
 import { MCPConnections } from "./MCPConnections";
 import { ArrowRight } from "lucide-react";
-import { featurePages } from "@/content/feature-pages";
-import { PageHero, SectionList, CTASection, Guardrail, FeatureStatusBadge } from "./ui";
+import type { Feature, SharedSection } from "@/lib/cms-types";
+import { PageHero, SectionList, CTASection, Guardrail, FAQ } from "./ui";
+import type { CrmScreenName } from "./CrmScreen";
 import { TimelineMock, Phone, JobPhoneMock, Browser, PreviewLabel } from "@/components/mocks/Mocks";
+import { breadcrumbList, faqPage, JsonLd } from "@/lib/jsonld";
 import s from "./FeatureDetailPage.module.css";
 
-function Visual({ kind }: { kind: string }) {
-  switch (kind) {
-    case "ai":
-      return <CrmScreen screen="assistant" />;
-    case "builder":
-      return <CrmScreen screen="builder" />;
-    case "proposal":
-      return <CrmScreen screen="proposal" />;
-    case "schedule":
-      return <CrmScreen screen="schedule" />;
+function Visual({ f }: { f: Feature }) {
+  switch (f.visual) {
+    case "screen":
+      return f.heroScreen ? <CrmScreen screen={f.heroScreen as CrmScreenName} /> : null;
     case "mobile":
       return (
         <div className={s.mobile}>
@@ -37,30 +33,29 @@ function Visual({ kind }: { kind: string }) {
   }
 }
 
-export function FeatureDetailPage({ slug }: { slug: keyof typeof featurePages }) {
-  const f = featurePages[slug];
+export function FeatureDetailPage({ feature: f, all, shared }: { feature: Feature; all: Feature[]; shared: SharedSection }) {
+  const sections = (f.sections ?? []).map((sec) => ({ title: sec.title, body: sec.body, note: sec.note ?? undefined, bullets: sec.bullets?.length ? sec.bullets.map((b) => b.text) : undefined }));
   return (
     <>
+      <JsonLd data={[breadcrumbList([{ name: "Home", path: "/" }, { name: "Features", path: "/features" }, { name: f.eyebrow, path: `/features/${f.slug}` }]), ...(f.faqs?.length ? [faqPage(f.faqs)] : [])]} />
       <PageHero
         breadcrumbs={[{ label: "Features", href: "/features" }, { label: f.eyebrow }]}
         eyebrow={f.eyebrow}
         title={f.heroTitle}
-        accent={f.heroAccent}
+        accent={f.heroAccent ?? undefined}
         intro={f.intro}
         actions={
           <>
             <Link href="/contact" className="btn btn--primary">
               {f.cta} <ArrowRight aria-hidden />
             </Link>
-            <span style={{ display: "inline-flex", alignItems: "center" }}>
-              <FeatureStatusBadge feature={f.status} />
-            </span>
+            <span style={{ display: "inline-flex", alignItems: "center" }} />
           </>
         }
       >
         <div className={s.visual}>
           <PreviewLabel>{"Product preview · sample data"}</PreviewLabel>
-          <Visual kind={f.visual} />
+          <Visual f={f} />
         </div>
       </PageHero>
 
@@ -71,14 +66,14 @@ export function FeatureDetailPage({ slug }: { slug: keyof typeof featurePages })
             <h2>How it works.</h2>
           </div>
           <div className={s.layout}>
-            <SectionList items={f.sections} />
+            <SectionList items={sections} />
             <aside className={s.aside}>
-              <Guardrail>{f.guardrail}</Guardrail>
+              {f.guardrail && <Guardrail>{f.guardrail}</Guardrail>}
               <div className={`card ${s.asideCard}`}>
                 <h3>Related</h3>
                 <ul role="list" className={s.related}>
-                  {Object.values(featurePages)
-                    .filter((p) => p.slug !== slug)
+                  {all
+                    .filter((p) => p.slug !== f.slug)
                     .map((p) => (
                       <li key={p.slug}>
                         <Link href={`/features/${p.slug}`}>
@@ -98,7 +93,9 @@ export function FeatureDetailPage({ slug }: { slug: keyof typeof featurePages })
         </div>
       </section>
 
-      {slug === "ai-mcp" && <MCPConnections />}
+      {f.showMcpConnections && <MCPConnections copy={shared.mcp} />}
+
+      {!!f.faqs?.length && <FAQ items={f.faqs.map(({ q, a }) => ({ q, a }))} title={f.faqTitle ?? undefined} />}
 
       <CTASection title={`${f.cta}.`} body="We will show you what is available today and what is on the way." primary={{ label: f.cta, href: "/contact" }} secondary={{ label: "All features", href: "/features" }} />
     </>

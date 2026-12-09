@@ -10,45 +10,72 @@ import { HeroField } from "@/components/marketing/HeroField";
 import { HeroMascot } from "@/components/marketing/HeroMascot";
 import { WorkflowJourney } from "@/components/marketing/WorkflowJourney";
 import { IndustrySwitcher } from "@/components/marketing/IndustrySwitcher";
-import { CTASection, FeatureStatusBadge } from "@/components/marketing/ui";
+import { CTASection, FeatureStatusBadge, ctaProps } from "@/components/marketing/ui";
 import { Browser, Phone, JobPhoneMock, PreviewLabel } from "@/components/mocks/Mocks";
-import { industries } from "@/content/industries";
 import { IndustryMarquee } from "@/components/marketing/IndustryMarquee";
 import { Testimonials } from "@/components/marketing/Testimonials";
-import { demoTestimonials } from "@/content/testimonials";
 import { planCopy as plans } from "@/content/pricing";
 import { pricingVisible } from "@/lib/pricing";
+import { getPage, getShared, listIndustries, listTestimonials } from "@/lib/cms";
+import { content, type Section } from "@/lib/cms-section";
+import { pageMetadata } from "@/lib/seo";
+import { absolute, JsonLd } from "@/lib/jsonld";
+import { getSettings } from "@/lib/cms";
+import { mediaUrl } from "@/lib/media";
+import type { Media } from "@/lib/cms-types";
 import s from "./home.module.css";
 
-export const metadata: Metadata = {
-  title: "SideKick CRM | One Platform for Service Businesses",
-  description:
-    "From the first quote request to the final paid invoice, keep your service business moving on your desktop and wherever the work takes you.",
-  alternates: { canonical: "/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata((await getPage("home")).meta, "/");
+}
 
-export default function HomePage() {
+export default async function HomePage() {
   const showPlans = pricingVisible();
+  const [page, industries, testimonials, shared, settings] = await Promise.all([getPage("home"), listIndustries(), listTestimonials(), getShared(), getSettings()]);
+  const c = content(page, "home");
+  const { hero, heroStatus, audiences, workflow, workflowSteps, industries: ind, leads, ai, office, website, proposals, plans: plansCopy, cta } = c as Record<string, Section>;
+  const org = settings.organizationName ?? "SideKick CRM";
+  const sameAs = (settings.socialProfiles ?? []).map((p) => p.url);
   return (
     <>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: org,
+            url: absolute("/"),
+            logo: mediaUrl(settings.logo as Media | null) ?? absolute("/brand/sidekick-crm-logo.png"),
+            ...(sameAs.length ? { sameAs } : {}),
+          },
+          { "@context": "https://schema.org", "@type": "WebSite", name: settings.siteName ?? org, url: absolute("/") },
+          {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: "SideKick CRM",
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web",
+            description: c.hero?.body ?? undefined,
+            url: absolute("/"),
+          },
+        ]}
+      />
       <HeroParallax className={s.hero}>
         <div className={s.heroBg} aria-hidden><HeroField /></div>
         <div className={`container ${s.heroInner}`}>
           <div className={s.heroCopy} data-hero-layer="copy">
             <div className={s.heroIntro}>
-            <span className={s.kicker}>Less admin. More jobs done.</span>
-            <h1>Your business.<br /><span>Your SideKick.</span></h1>
-            <p className="lead">From the first service request to the paid invoice. Bring your leads, quotes, jobs and team together in one connected CRM.</p>
+            <span className={s.kicker}>{hero.eyebrow}</span>
+            <h1>{hero.title}<br /><span>{hero.accent}</span></h1>
+            <p className="lead">{hero.body}</p>
             </div>
             <div className={s.heroControls}>
             <div className="btn-row">
-              <Link href="/contact" className="btn btn--primary">Book a Demo <ArrowRight aria-hidden /></Link>
-              <Link href="#workflow" className={`btn btn--ghost ${s.watch}`}><Play aria-hidden /> See how it works</Link>
+              <Link href={hero.ctas![0].href} className="btn btn--primary">{hero.ctas![0].label} <ArrowRight aria-hidden /></Link>
+              {hero.ctas?.[1] && <Link href={hero.ctas[1].href} className={`btn btn--ghost ${s.watch}`}><Play aria-hidden /> {hero.ctas[1].label}</Link>}
             </div>
             <ul role="list" className={s.heroFacts}>
-              <li><Check aria-hidden /> Your workflow</li>
-              <li><Check aria-hidden /> Your team</li>
-              <li><Check aria-hidden /> Your control</li>
+              {hero.items?.map((it) => <li key={it.title}><Check aria-hidden /> {it.title}</li>)}
             </ul>
             </div>
           </div>
@@ -59,31 +86,30 @@ export default function HomePage() {
               <Browser url="Your SideKick workspace"><CrmScreen screen="dashboard" preload /></Browser>
             </div>
             <div className={s.heroPhone} data-hero-layer="phone"><Phone><JobPhoneMock /></Phone></div>
-            <div className={s.heroState} data-hero-layer="status"><span><CalendarCheck aria-hidden /></span><div><strong>Next stop: a job well done.</strong><small>From request to scheduled work</small></div></div>
+            <div className={s.heroState} data-hero-layer="status"><span><CalendarCheck aria-hidden /></span><div><strong>{heroStatus.title}</strong><small>{heroStatus.body}</small></div></div>
             <span className={s.heroLabel}><PreviewLabel /></span>
           </div>
         </div>
       </HeroParallax>
       <IndustryMarquee items={industries.map(ind => ({ name: ind.navName, icon: ind.icon }))} />
       <div className={`container ${s.audiences}`}>
-        <Link href="/features"><BriefcaseBusiness aria-hidden /><span><strong>I run a service business</strong><small>Less admin. More time for the work.</small></span><ArrowRight aria-hidden /></Link>
-        <Link href="/white-label"><Palette aria-hidden /><span><strong>I want to offer my own CRM</strong><small>Your brand, powered by SideKick.</small></span><ArrowRight aria-hidden /></Link>
+        {audiences.items?.map((a, i) => {
+          const Icon = i === 0 ? BriefcaseBusiness : Palette;
+          return <Link key={a.title} href={a.href ?? "/contact"}><Icon aria-hidden /><span><strong>{a.title}</strong><small>{a.detail}</small></span><ArrowRight aria-hidden /></Link>;
+        })}
       </div>
 
       {/* 2. One connected workflow */}
       <section className="section" id="workflow">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">One connected workflow</span>
+            <span className="eyebrow">{workflow.eyebrow}</span>
             <h2>
-              Request to payment, <span className="grad-text">without the handoffs.</span>
+              {workflow.title} <span className="grad-text">{workflow.accent}</span>
             </h2>
-            <p>
-              Every step hands the next one exactly what it needs. And at each step, you decide what happens: SideKick never sends a
-              quote, books a job or charges a card on its own.
-            </p>
+            <p>{workflow.body}</p>
           </div>
-          <WorkflowJourney />
+          <WorkflowJourney steps={workflowSteps.items ?? []} />
         </div>
       </section>
 
@@ -91,11 +117,11 @@ export default function HomePage() {
       <section className="section section--white" id="industries">
         <div className="container">
           <div className={s.industryHeading}>
-            <div className="section-head"><span className="eyebrow">Built around the work you do</span><h2>Your industry.<br />Your way of working.</h2><p>Five tailored setups. One connected foundation for everything that happens before, during and after the job.</p></div>
+            <div className="section-head"><span className="eyebrow">{ind.eyebrow}</span><h2>{ind.title}<br />{ind.accent}</h2><p>{ind.body}</p></div>
             <Image src="/illustrations/service-neighborhood.webp" alt="" width={1200} height={800} sizes="(max-width: 960px) 100vw, 550px" className={s.neighborhood} data-scroll-visual />
           </div>
-          <IndustrySwitcher />
-          <p className={s.industryMore}>Do something different? <Link href="/industries" className="text-link">Explore all industry setups <ArrowRight aria-hidden /></Link></p>
+          <IndustrySwitcher industries={industries} />
+          <p className={s.industryMore}>{ind.note} {ind.ctas?.[0] && <Link href={ind.ctas[0].href} className="text-link">{ind.ctas[0].label} <ArrowRight aria-hidden /></Link>}</p>
         </div>
       </section>
 
@@ -103,30 +129,18 @@ export default function HomePage() {
       <section className="section">
         <div className="container split">
           <div data-reveal>
-            <span className="eyebrow">Leads</span>
-            <h2>Keep every lead organized.</h2>
-            <p className="lead">
-              Unified lead records, clear assignment, status tracking and team permissions, so nothing sits in someone's inbox.
-            </p>
+            <span className="eyebrow">{leads.eyebrow}</span>
+            <h2>{leads.title}</h2>
+            <p className="lead">{leads.body}</p>
             <ul role="list" className="check-list">
-              <li>
-                <Check aria-hidden />
-                <span>
-                  One record per inquiry <span className="muted">Separate requests stay separate, even from the same person.</span>
-                </span>
-              </li>
-              <li>
-                <Check aria-hidden />
-                <span>
-                  Assignment and status <span className="muted">Know who owns each lead and where it stands.</span>
-                </span>
-              </li>
-              <li>
-                <Check aria-hidden />
-                <span>
-                  Team permissions <span className="muted">Assigned, team or all access, per role.</span>
-                </span>
-              </li>
+              {leads.items?.map((it) => (
+                <li key={it.title}>
+                  <Check aria-hidden />
+                  <span>
+                    {it.title} {it.detail && <span className="muted">{it.detail}</span>}
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
           <div data-reveal="scale">
@@ -151,16 +165,15 @@ export default function HomePage() {
         <div className="container split split--flip">
           <div data-reveal>
             <span className="eyebrow">
-              AI assistance <FeatureStatusBadge feature="aiSuggestions" />
+              {ai.eyebrow} <FeatureStatusBadge feature="aiSuggestions" />
             </span>
-            <h2>AI that recommends. You decide.</h2>
-            <p className="lead">
-              During onboarding and in everyday fields, SideKick can suggest a setup, a field or a value. Every suggestion waits for your
-              review: accept, edit or ignore.
-            </p>
-            <Link href="/features/ai-mcp" className="text-link" style={{ marginTop: 24 }}>
-              How AI and MCP work in SideKick <ArrowRight aria-hidden />
-            </Link>
+            <h2>{ai.title}</h2>
+            <p className="lead">{ai.body}</p>
+            {ai.ctas?.[0] && (
+              <Link href={ai.ctas[0].href} className="text-link" style={{ marginTop: 24 }}>
+                {ai.ctas[0].label} <ArrowRight aria-hidden />
+              </Link>
+            )}
           </div>
           <div data-reveal="scale">
             <CrmScreen screen="assistant" />
@@ -168,35 +181,29 @@ export default function HomePage() {
         </div>
       </section>
 
-      <MCPConnections />
+      <MCPConnections copy={shared.mcp} />
 
       {/* 6. Office to field */}
       <section className="section section--navy">
         <div className="container split">
           <div data-reveal>
-            <span className="eyebrow">Office to field</span>
-            <h2>The same job, on every screen.</h2>
-            <p className="lead">
-              Keep the office and the crew working from the same job record.
-            </p>
+            <span className="eyebrow">{office.eyebrow}</span>
+            <h2>{office.title}</h2>
+            <p className="lead">{office.body}</p>
             <ul role="list" className="check-list">
-              <li>
-                <Check aria-hidden />
-                <span>Leads, quotes, jobs, schedules and invoices on mobile</span>
-              </li>
-              <li>
-                <Check aria-hidden />
-                <span>Photos and status updates from the field</span>
-              </li>
-              <li>
-                <Check aria-hidden />
-                <span>Role-aware: people see what they are permitted to see</span>
-              </li>
+              {office.items?.map((it) => (
+                <li key={it.title}>
+                  <Check aria-hidden />
+                  <span>{it.title}</span>
+                </li>
+              ))}
             </ul>
             <div className="btn-row" style={{ marginTop: 28 }}>
-              <Link href="/features/mobile-app" className="btn btn--light">
-                Mobile app <ArrowRight aria-hidden />
-              </Link>
+              {office.ctas?.[0] && (
+                <Link href={office.ctas[0].href} className="btn btn--light">
+                  {office.ctas[0].label} <ArrowRight aria-hidden />
+                </Link>
+              )}
               <FeatureStatusBadge feature="mobileApp" />
             </div>
           </div>
@@ -232,16 +239,15 @@ export default function HomePage() {
         <div className="container split">
           <div data-reveal>
             <span className="eyebrow">
-              Website builder <FeatureStatusBadge feature="websiteBuilder" />
+              {website.eyebrow} <FeatureStatusBadge feature="websiteBuilder" />
             </span>
-            <h2>Your brand online, with a form that lands in your CRM.</h2>
-            <p className="lead">
-              A guided builder: logo, colors, fonts, hero, sections, preview, publish. Branded service sections and a quote request form
-              connected to the right workspace.
-            </p>
-            <Link href="/features/website-builder" className="text-link" style={{ marginTop: 24 }}>
-              See the builder <ArrowRight aria-hidden />
-            </Link>
+            <h2>{website.title}</h2>
+            <p className="lead">{website.body}</p>
+            {website.ctas?.[0] && (
+              <Link href={website.ctas[0].href} className="text-link" style={{ marginTop: 24 }}>
+                {website.ctas[0].label} <ArrowRight aria-hidden />
+              </Link>
+            )}
           </div>
           <div data-reveal="scale">
             <CrmScreen screen="builder" />
@@ -254,21 +260,22 @@ export default function HomePage() {
         <div className="container split split--flip">
           <div data-reveal>
             <span className="eyebrow">
-              Proposals <FeatureStatusBadge feature="proposalEditor" />
+              {proposals.eyebrow} <FeatureStatusBadge feature="proposalEditor" />
             </span>
-            <h2>Proposals that fit your business.</h2>
-            <p className="lead">
-              Create a proposal with your branding and send a private link for your customer to review and accept it. Send an invoice when the work
-              is done. No customer account needed.
-            </p>
+            <h2>{proposals.title}</h2>
+            <p className="lead">{proposals.body}</p>
             <div className={s.badges}>
-              <span>
-                <Globe aria-hidden /> Private document links
-              </span>
+              {proposals.items?.map((b) => (
+                <span key={b.title}>
+                  <Globe aria-hidden /> {b.title}
+                </span>
+              ))}
             </div>
-            <Link href="/features/quotes-proposals" className="text-link" style={{ marginTop: 24 }}>
-              Quotes and proposals <ArrowRight aria-hidden />
-            </Link>
+            {proposals.ctas?.[0] && (
+              <Link href={proposals.ctas[0].href} className="text-link" style={{ marginTop: 24 }}>
+                {proposals.ctas[0].label} <ArrowRight aria-hidden />
+              </Link>
+            )}
           </div>
           <div data-reveal="scale">
             <CrmScreen screen="proposal" />
@@ -276,19 +283,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Testimonials items={demoTestimonials} preview />
+      <Testimonials items={testimonials.map((t) => ({ id: String(t.id), name: t.name, role: t.role ?? "", company: t.company ?? "", quote: t.quote }))} heading={shared.testimonials} preview={testimonials.some((t) => t.kind === "demo")} />
 
       {/* 9. Plans for 1, 2 or 3 services (hidden while pricing is not public) */}
       {showPlans && (
       <section className="section">
         <div className="container">
           <div className="section-head section-head--center">
-            <span className="eyebrow">Plans</span>
-            <h2>Plans for 1, 2 or 3 services.</h2>
-            <p>
-              A service workspace is one service-specific setup with its own leads, quotes and jobs. Your team, trucks and equipment are
-              shared across all of them.
-            </p>
+            <span className="eyebrow">{plansCopy.eyebrow}</span>
+            <h2>{plansCopy.title}</h2>
+            <p>{plansCopy.body}</p>
           </div>
           <ResponsiveCarousel className={s.workspaces} label="Service workspaces">
             {plans.map((p) => (
@@ -310,22 +314,19 @@ export default function HomePage() {
             ))}
           </ResponsiveCarousel>
           <div className={s.plansCta} data-reveal>
-            <Link href="/pricing" className="btn btn--ghost">
-              View plans <ArrowRight aria-hidden />
-            </Link>
-            <span className="muted">See monthly prices and what each plan includes.</span>
+            {plansCopy.ctas?.[0] && (
+              <Link href={plansCopy.ctas[0].href} className="btn btn--ghost">
+                {plansCopy.ctas[0].label} <ArrowRight aria-hidden />
+              </Link>
+            )}
+            <span className="muted">{plansCopy.note}</span>
           </div>
         </div>
       </section>
       )}
 
       {/* 10. Final navy CTA */}
-      <CTASection
-        title="Every great business deserves a SideKick."
-        body="See the whole workflow with your services and your team in mind."
-        primary={{ label: "Book a Demo", href: "/contact" }}
-        secondary={{ label: "Explore Features", href: "/features" }}
-      />
+      <CTASection {...ctaProps(cta)} />
     </>
   );
 }

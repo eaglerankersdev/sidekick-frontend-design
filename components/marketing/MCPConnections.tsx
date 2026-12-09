@@ -56,13 +56,10 @@ const CONVOS: Convo[] = [
   },
 ];
 
-const STEPS = [
-  { title: "Copy your address", body: "Find it in SideKick under Settings, then AI connections." },
-  { title: "Sign in and choose", body: "Pick the business, the workspaces and whether the app may prepare changes." },
-  { title: "Ask", body: "The app answers from your CRM, within your role’s access." },
-];
+type Copy = { eyebrow?: string | null; title?: string | null; body?: string | null; items?: { title: string; body?: string | null }[] | null };
 
-export function MCPConnections() {
+/** Section text comes from the CMS (Shared sections); the sample conversations above stay coded. */
+export function MCPConnections({ copy }: { copy: Copy }) {
   const id = useId();
   const [active, setActive] = useState(0);
   const [thinking, setThinking] = useState(false);
@@ -88,12 +85,12 @@ export function MCPConnections() {
         <div className={s.heading}>
           <div>
             <span className="eyebrow" /* taste-skill-ignore: the site-wide section label */>
-              <Network aria-hidden /> MCP connections <FeatureStatusBadge feature="mcp" />
+              <Network aria-hidden /> {copy.eyebrow} <FeatureStatusBadge feature="mcp" />
             </span>
-            <h2 id={`${id}-heading`}>Ask your CRM from your AI app.</h2>
+            <h2 id={`${id}-heading`}>{copy.title}</h2>
           </div>
           <div>
-            <p>Connect SideKick to the AI app you already use. It reads the work you can see, and anything it prepares waits for your approval.</p>
+            <p>{copy.body}</p>
             <div className={s.clients}>
               <BrandBadge brand="claude" />
               <BrandBadge brand="chatgpt" />
@@ -193,7 +190,7 @@ export function MCPConnections() {
         </div>
 
         <ol className={s.steps}>
-          {STEPS.map((step, i) => (
+          {(copy.items ?? []).map((step, i) => (
             <li key={step.title}>
               <span className={s.num} aria-hidden>
                 {i + 1}

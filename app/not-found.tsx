@@ -1,17 +1,21 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { getShared } from "@/lib/cms";
+import { NotFoundBeacon } from "@/components/marketing/NotFoundBeacon";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const { notFound: c } = await getShared();
+  const [first, ...rest] = c.ctas ?? [];
   return (
     <section className="section" style={{ minHeight: "60vh", display: "grid", placeItems: "center", textAlign: "center" }}>
+      <NotFoundBeacon />
       <div className="container" style={{ maxWidth: 640 }}>
-        <span className="eyebrow" style={{ justifyContent: "center" }}>404</span>
-        <h1 style={{ fontSize: "var(--fs-h1)" }}>This page is not on the map.</h1>
-        <p className="lead" style={{ marginTop: 16 }}>The link may be old or mistyped. Here are a few places to go instead.</p>
+        <span className="eyebrow" style={{ justifyContent: "center" }}>{c.eyebrow}</span>
+        <h1 style={{ fontSize: "var(--fs-h1)" }}>{c.title}</h1>
+        <p className="lead" style={{ marginTop: 16 }}>{c.body}</p>
         <div className="btn-row" style={{ justifyContent: "center", marginTop: 28 }}>
-          <Link href="/" className="btn btn--primary">Home <ArrowRight aria-hidden /></Link>
-          <Link href="/features" className="btn btn--ghost">Features</Link>
-          <Link href="/contact" className="btn btn--ghost">Contact</Link>
+          {first && <Link href={first.href} className="btn btn--primary">{first.label} <ArrowRight aria-hidden /></Link>}
+          {rest.map((l) => <Link key={l.href} href={l.href} className="btn btn--ghost">{l.label}</Link>)}
         </div>
       </div>
     </section>

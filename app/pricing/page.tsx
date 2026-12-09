@@ -1,48 +1,47 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Info, Layers3 } from "lucide-react";
-import { PageHero, FAQ, CTASection, FeatureStatusBadge } from "@/components/marketing/ui";
+import { PageHero, FAQ, CTASection, FeatureStatusBadge, ctaProps } from "@/components/marketing/ui";
 import { ResponsiveCarousel } from "@/components/marketing/ResponsiveCarousel";
 import { BrandLogo } from "@/components/marketing/BrandLogo";
 import { AddOns, CompareTable, PlanCards } from "@/components/marketing/PricingPlans";
 import { btnGhost, btnPrimary, section, wrap } from "@/components/marketing/tw";
-import { pricingFaqs } from "@/content/pricing";
+import { getPage } from "@/lib/cms";
+import { content, faqItems, type Section } from "@/lib/cms-section";
+import { pageMetadata } from "@/lib/seo";
+import { faqPage, JsonLd } from "@/lib/jsonld";
 import { getPricing, pricingVisible } from "@/lib/pricing";
 
 // Always render on request: a build-time API hiccup must not freeze "prices unavailable" into the page.
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "SideKick CRM Pricing | Plans for Your Service Business",
-  description:
-    "Basic, Growth and Enterprise plans for service businesses. Choose the workspaces, team size, AI credits and website pages that match the services you run.",
-  alternates: { canonical: "/pricing" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata((await getPage("pricing")).meta, "/pricing");
+}
 
 const fine = "mt-7 flex max-w-[820px] items-start gap-2.5 text-[0.9rem] text-muted [&_svg]:mt-0.5 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:text-cobalt";
 
+type PricingCopy = Record<"hero" | "workspace" | "compare" | "providers" | "soonHero" | "soonCard" | "cta", Section>;
+
+const providerIcons = [<BrandLogo key="s" brand="stripe" />, <BrandLogo key="e" brand="gmail" />, <BrandLogo key="c" brand="callrail" />];
+const providerStatus = ["stripeInvoices", "emailSender", "callRail"] as const;
+
 export default async function PricingPage() {
-  if (!pricingVisible()) return <PricingSoon />;
+  const c = content(await getPage("pricing"), "pricing");
+  const copy = c as unknown as PricingCopy;
+  if (!pricingVisible()) return <PricingSoon copy={copy} />;
   const pricing = await getPricing();
+  const { hero, workspace, compare, providers, cta } = copy;
 
   return (
     <>
       <PageHero
-        eyebrow="Pricing"
-        title="Start with your service."
-        accent="Grow on your terms."
-        intro="Choose the workspace capacity that matches the services you manage. Your team and records stay connected as your business grows."
+        eyebrow={hero.eyebrow ?? undefined}
+        title={hero.title ?? ""}
+        accent={hero.accent ?? undefined}
+        intro={hero.body ?? ""}
         align="center"
-        actions={
-          <>
-            <Link href="#plans" className={btnPrimary}>
-              Compare plans <ArrowRight aria-hidden />
-            </Link>
-            <Link href="/contact" className={btnGhost}>
-              Talk to sales
-            </Link>
-          </>
-        }
+        actions={<TwActions ctas={hero.ctas} />}
       />
 
       {/* 1. Plans (live prices from the SideKick API) */}
@@ -74,15 +73,9 @@ export default async function PricingPage() {
       <section className={`${section} bg-canvas`}>
         <div className={`${wrap} grid items-center gap-7 sm:gap-[clamp(40px,6vw,88px)] lg:grid-cols-[1fr_1.08fr]`}>
           <div data-reveal>
-            <h2 className="text-h2 max-sm:text-[clamp(1.85rem,7.8vw,2.4rem)] max-sm:leading-[1.15]">One service, one configuration.</h2>
-            <p className="mt-[18px] text-lead leading-[1.55]">
-              A service workspace is one service-specific setup: its onboarding answers, its request form, its workflow stages, and its own
-              leads, quotes and jobs.
-            </p>
-            <p className="mt-3 text-lead leading-[1.55]">
-              Your business staff, roles, trucks and equipment are shared across every workspace, so one crew can serve two services without
-              being booked twice.
-            </p>
+            <h2 className="text-h2 max-sm:text-[clamp(1.85rem,7.8vw,2.4rem)] max-sm:leading-[1.15]">{workspace.title}</h2>
+            <p className="mt-[18px] text-lead leading-[1.55]">{workspace.body}</p>
+            <p className="mt-3 text-lead leading-[1.55]">{workspace.body2}</p>
           </div>
           <div className="grid gap-3.5 rounded-xl bg-white p-5 shadow-md ring-1 ring-line" data-reveal="scale" aria-hidden>
             <div className="grid gap-0.5 rounded-md bg-navy px-[18px] py-4 font-bold text-white">
@@ -114,9 +107,9 @@ export default async function PricingPage() {
           <div className={wrap}>
             <div className="mb-[clamp(28px,5vw,64px)] max-w-[760px]">
               <h2 id="compare-title" className="text-h2 max-sm:text-[clamp(1.85rem,7.8vw,2.4rem)] max-sm:leading-[1.15]">
-                Compare every plan.
+                {compare.title}
               </h2>
-              <p className="mt-[18px] text-lead leading-[1.55]">Every plan includes web and mobile access to the same CRM.</p>
+              <p className="mt-[18px] text-lead leading-[1.55]">{compare.body}</p>
             </div>
             <div data-reveal>
               <CompareTable pricing={pricing} />
@@ -129,16 +122,12 @@ export default async function PricingPage() {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Provider integrations</span>
-            <h2>Your accounts, their charges.</h2>
-            <p>Connected services may involve separate third-party fees billed by those providers.</p>
+            <span className="eyebrow">{providers.eyebrow}</span>
+            <h2>{providers.title}</h2>
+            <p>{providers.body}</p>
           </div>
           <ResponsiveCarousel className="grid grid--3" label="Provider integrations">
-            {[
-              { icon: <BrandLogo brand="stripe" />, title: "Stripe", body: "You connect your own Stripe account. Stripe's processing fees apply.", f: "stripeInvoices" as const },
-              { icon: <BrandLogo brand="gmail" />, title: "Email", body: "You connect your own sending account. Its plan and limits apply.", f: "emailSender" as const },
-              { icon: <BrandLogo brand="callrail" />, title: "CallRail", body: "Later optional integration. You sign up and pay CallRail directly.", f: "callRail" as const },
-            ].map((c) => (
+            {(providers.items ?? []).map((p, i) => ({ icon: providerIcons[i], title: p.title, body: p.body ?? "", f: providerStatus[i] })).map((c) => (
               <div key={c.title} className="card card--hover">
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "space-between", alignItems: "flex-start" }}>
                   {c.icon}
@@ -150,42 +139,32 @@ export default async function PricingPage() {
             ))}
           </ResponsiveCarousel>
           <p className={fine} data-reveal>
-            <Info aria-hidden /> Plan checkout is web-only. There is no native in-app subscription purchase.
+            <Info aria-hidden /> {providers.note}
           </p>
         </div>
       </section>
 
-      <FAQ items={pricingFaqs} title="Pricing questions" />
+      {!!c.faqs?.length && <JsonLd data={faqPage(faqItems(c.faqs))} />}
 
-      <CTASection
-        title="Not sure which plan fits?"
-        body="Tell us which services you run and we will map them to workspaces."
-        primary={{ label: "Talk to sales", href: "/contact" }}
-      />
+      <FAQ items={faqItems(c.faqs)} title={c.faqTitle ?? undefined} />
+
+      <CTASection {...ctaProps(cta)} />
     </>
   );
 }
 
 /** Production view until plans are public: no plan cards, prices or checkout links. */
-function PricingSoon() {
+function PricingSoon({ copy }: { copy: PricingCopy }) {
+  const { soonHero, soonCard } = copy;
   return (
     <>
       <PageHero
-        eyebrow="Pricing"
-        title="Pricing is"
-        accent="coming soon."
-        intro="Plans and prices aren't available on the website right now. Tell us about your business and we'll walk you through the options."
+        eyebrow={soonHero.eyebrow ?? undefined}
+        title={soonHero.title ?? ""}
+        accent={soonHero.accent ?? undefined}
+        intro={soonHero.body ?? ""}
         align="center"
-        actions={
-          <>
-            <Link href="/contact" className={btnPrimary}>
-              Talk to sales <ArrowRight aria-hidden />
-            </Link>
-            <Link href="/features" className={btnGhost}>
-              Explore features
-            </Link>
-          </>
-        }
+        actions={<TwActions ctas={soonHero.ctas} />}
       />
       <section className={`${section} bg-white pt-10!`} aria-label="Pricing availability">
         <div className={wrap}>
@@ -193,16 +172,35 @@ function PricingSoon() {
             <span className="grid size-14 place-items-center rounded-2xl bg-ice text-cobalt [&_svg]:size-7">
               <Info aria-hidden />
             </span>
-            <h2 className="text-[clamp(1.5rem,3vw,2rem)] leading-tight">Pricing isn&apos;t available right now</h2>
-            <p className="max-w-[52ch] text-lead leading-[1.55]">
-              We&apos;re finalising our plans. Book a demo and we&apos;ll show you SideKick with your services and share pricing with you directly.
-            </p>
-            <Link href="/contact" className={`${btnPrimary} mt-2`}>
-              Book a demo <ArrowRight aria-hidden />
-            </Link>
+            <h2 className="text-[clamp(1.5rem,3vw,2rem)] leading-tight">{soonCard.title}</h2>
+            <p className="max-w-[52ch] text-lead leading-[1.55]">{soonCard.body}</p>
+            {soonCard.ctas?.[0] && (
+              <Link href={soonCard.ctas[0].href} className={`${btnPrimary} mt-2`}>
+                {soonCard.ctas[0].label} <ArrowRight aria-hidden />
+              </Link>
+            )}
           </div>
         </div>
       </section>
+    </>
+  );
+}
+
+/** Hero buttons in the Tailwind styling this page uses. */
+function TwActions({ ctas }: { ctas?: { label: string; href: string }[] | null }) {
+  const [primary, secondary] = ctas ?? [];
+  return (
+    <>
+      {primary && (
+        <Link href={primary.href} className={btnPrimary}>
+          {primary.label} <ArrowRight aria-hidden />
+        </Link>
+      )}
+      {secondary && (
+        <Link href={secondary.href} className={btnGhost}>
+          {secondary.label}
+        </Link>
+      )}
     </>
   );
 }

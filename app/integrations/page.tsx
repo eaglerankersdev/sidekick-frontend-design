@@ -2,118 +2,78 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MCPConnections } from "@/components/marketing/MCPConnections";
 import { ArrowRight, Inbox, Check, Info } from "lucide-react";
-import { PageHero, CTASection, FeatureStatusBadge } from "@/components/marketing/ui";
-import { statusOf, type FeatureKey } from "@/content/feature-availability";
+import { PageHero, CTASection, HeroActions, ctaProps } from "@/components/marketing/ui";
+import { getPage, getShared, listIntegrations } from "@/lib/cms";
+import { content, type Section } from "@/lib/cms-section";
+import { pageMetadata } from "@/lib/seo";
 import s from "./integrations.module.css";
 import { BrandLogo, BrandBadge, type Brand } from "@/components/marketing/BrandLogo";
 
-export const metadata: Metadata = {
-  title: "SideKick CRM Integrations | Connect the Tools You Use",
-  description: "Bring approved lead sources and your own business accounts into the CRM, so information lands where your team can act on it.",
-  alternates: { canonical: "/integrations" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata((await getPage("integrationsOverview")).meta, "/integrations");
+}
 
-type Card = { icon: React.ReactNode; title: string; body: string; feature: FeatureKey; points: string[]; brands?: Brand[]; docs?: string; guide?: string };
+/** Brand logo or the inbox tile, as the cards were coded. */
+function CardIcon({ logo }: { logo?: string | null }) {
+  return !logo || logo === "inbox" ? (
+    <span className="icon-tile">
+      <Inbox />
+    </span>
+  ) : (
+    <BrandLogo brand={logo as Brand} />
+  );
+}
 
-const cards: Card[] = [
-  {
-    icon: <Inbox />,
-    title: "Lead intake",
-    brands: ["meta", "googleAds", "callrail"],
-    body: "Website quote forms, manual entry, configured webhooks and automation sources.",
-    feature: "webhooks",
-    points: ["Website quote forms", "Manual entry", "Configured webhooks and automation sources", "Meta lead integration where supported"],
-  },
-  {
-    icon: <BrandLogo brand="stripe" />,
-    title: "Stripe",
-    body: "You connect your own Stripe account. The CRM creates invoices and receives payment status for the exact lead.",
-    feature: "stripeInvoices",
-    points: ["Your account, your payouts", "CRM-first invoices", "Paid status synced to the right lead"],
-  },
-  {
-    icon: <BrandLogo brand="gmail" />,
-    title: "Email",
-    body: "You connect your own sending account. There is no shared SideKick marketing sender.",
-    feature: "emailSender",
-    points: ["Your sending account and limits", "Excel campaign preparation and sending are web-only"],
-  },
-  {
-    icon: <BrandLogo brand="callrail" />,
-    title: "CallRail",
-    body: "A later optional integration. You sign up and pay CallRail directly and connect the account to your CRM.",
-    feature: "callRail",
-    points: ["Provider-paid, provider-owned", "No phone-number resale by SideKick"],
-  },
-  {
-    icon: <BrandLogo brand="mcp" />,
-    title: "MCP connections",
-    body: "Connect Claude, ChatGPT, Claude Code or Cursor to the workspaces you choose. Your SideKick permissions apply on every request.",
-    feature: "mcp",
-    points: ["You sign in on your own SideKick page", "Read only, unless you allow prepared changes", "Disconnect anytime in Settings"],
-    guide: "/integrations/mcp",
-  },
-];
-
-export default function IntegrationsPage() {
+export default async function IntegrationsPage() {
+  const [page, cards, shared] = await Promise.all([getPage("integrationsOverview"), listIntegrations(), getShared()]);
+  const { hero, cards: cardsCopy, cta } = content(page, "integrationsOverview") as unknown as Record<string, Section>;
   return (
     <>
       <PageHero
-        eyebrow="Integrations"
-        title="Keep the tools you use."
-        accent="Connect the work that matters."
-        intro="Bring approved lead sources and your own business accounts into the CRM, so information lands where your team can act on it."
+        eyebrow={hero.eyebrow ?? undefined}
+        title={hero.title ?? ""}
+        accent={hero.accent ?? undefined}
+        intro={hero.body ?? ""}
         align="center"
-        actions={
-          <Link href="/contact" className="btn btn--primary">
-            Ask About an Integration <ArrowRight aria-hidden />
-          </Link>
-        }
+        actions={<HeroActions ctas={hero.ctas} />}
       />
 
       <section className="section section--white" style={{ paddingTop: 40 }}>
         <div className="container">
           <div className={s.cards} data-reveal-stagger>
             {cards.map((c) => (
-              <article key={c.title} className={`card card--hover ${s.card} ${c.brands ? s.leadCard : ""}`}>
+              <article key={c.id} className={`card card--hover ${s.card} ${c.sourceBrands?.length ? s.leadCard : ""}`}>
                 <div className={s.cardHead}>
-                  {c.title === "Lead intake" ? <span className="icon-tile">{c.icon}</span> : c.icon}
-                  <FeatureStatusBadge feature={c.feature} />
+                  <CardIcon logo={c.logo} />
                 </div>
                 <h3>{c.title}</h3>
-                <p>{c.body}</p>
-                {c.brands && <div className={s.sources}><span>Lead source examples</span><div>{c.brands.map(brand => <BrandBadge key={brand} brand={brand} />)}</div><small>Connection options depend on the source and your setup. Confirm availability during your demo.</small></div>}
+                <p>{c.summary}</p>
+                {!!c.sourceBrands?.length && <div className={s.sources}><span>Lead source examples</span><div>{c.sourceBrands.map(brand => <BrandBadge key={brand} brand={brand as Brand} />)}</div>{c.sourcesNote && <small>{c.sourcesNote}</small>}</div>}
                 <ul role="list" className="check-list" style={{ marginTop: 16, gap: 8 }}>
-                  {c.points.map((p) => (
-                    <li key={p}>
+                  {(c.points ?? []).map((p) => (
+                    <li key={p.text}>
                       <Check aria-hidden />
-                      <span style={{ fontSize: "0.95rem" }}>{p}</span>
+                      <span style={{ fontSize: "0.95rem" }}>{p.text}</span>
                     </li>
                   ))}
                 </ul>
-                {c.guide && (
-                  <Link href={c.guide} className="text-link" style={{ marginTop: 14 }}>
+                {c.guideHref && (
+                  <Link href={c.guideHref} className="text-link" style={{ marginTop: 14 }}>
                     Connection guide <ArrowRight aria-hidden />
                   </Link>
-                )}
-                {c.docs && statusOf(c.feature) === "available" && (
-                  <a href={c.docs} className="text-link" style={{ marginTop: 14 }}>
-                    Documentation <ArrowRight aria-hidden />
-                  </a>
                 )}
               </article>
             ))}
           </div>
           <p className={s.fine} data-reveal>
-            <Info aria-hidden /> Not offered: one-click integration with every automation platform, unlimited email sending, phone-number resale,
-            SMS, WhatsApp or automatic contact merging.
+            <Info aria-hidden /> {cardsCopy.note}
           </p>
         </div>
       </section>
 
-      <MCPConnections />
+      <MCPConnections copy={shared.mcp} />
 
-      <CTASection title="Need a specific integration?" body="Tell us what you use and we will show you how it connects to SideKick." primary={{ label: "Ask About an Integration", href: "/contact" }} />
+      <CTASection {...ctaProps(cta)} />
     </>
   );
 }

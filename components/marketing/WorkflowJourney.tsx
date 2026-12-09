@@ -15,14 +15,15 @@ import { PreviewLabel } from "@/components/mocks/Mocks";
 import { REDUCED } from "@/lib/motion";
 import s from "./WorkflowJourney.module.css";
 
-const steps = [
-  { icon: Inbox, title: "Request", body: "A branded form or a manual entry captures the inquiry.", key: "request" },
-  { icon: Users, title: "Lead", body: "Every request becomes its own lead record with status, source and assignment.", key: "lead" },
-  { icon: FileText, title: "Quote", body: "You prepare the quote with your approved price rules, and you decide when to send it.", key: "quote" },
-  { icon: Briefcase, title: "Job", body: "Create the job when you are ready. Nothing is booked automatically.", key: "job" },
-  { icon: CalendarDays, title: "Schedule", body: "Assign crews, trucks and equipment from a shared resource pool.", key: "schedule" },
-  { icon: Receipt, title: "Invoice", body: "Create the invoice in the CRM, tied to the exact lead and job.", key: "invoice" },
-  { icon: CreditCard, title: "Payment", body: "Collect through your own Stripe account. Paid status syncs back.", key: "payment" },
+/** Icons, screens and sample records are coded; titles and text come from the CMS (Homepage → Workflow steps). */
+const STEP_META = [
+  { icon: Inbox, key: "request" },
+  { icon: Users, key: "lead" },
+  { icon: FileText, key: "quote" },
+  { icon: Briefcase, key: "job" },
+  { icon: CalendarDays, key: "schedule" },
+  { icon: Receipt, key: "invoice" },
+  { icon: CreditCard, key: "payment" },
 ];
 
 function Visual({ k }: { k: string }) {
@@ -64,7 +65,8 @@ function MobileRecord({ index }: { index: number }) {
   </div>;
 }
 
-export function WorkflowJourney() {
+export function WorkflowJourney({ steps: copy }: { steps: { title: string; body?: string | null }[] }) {
+  const steps = STEP_META.map((m, i) => ({ ...m, title: copy[i]?.title ?? "", body: copy[i]?.body ?? "" }));
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
