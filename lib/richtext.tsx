@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Check, Circle } from "lucide-react";
+import { ArrowRight, Check, Circle, Info, Lightbulb, TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Media } from "./cms-types";
 import { mediaUrl } from "./media";
@@ -19,7 +19,19 @@ type Node = {
   headerState?: number;
   children?: Node[];
   value?: unknown;
-  fields?: { linkType?: "custom" | "internal"; url?: string; newTab?: boolean; doc?: { relationTo?: string; value?: unknown } };
+  fields?: {
+    linkType?: "custom" | "internal";
+    url?: string;
+    newTab?: boolean;
+    doc?: { relationTo?: string; value?: unknown };
+    blockType?: string;
+    tone?: string;
+    title?: string;
+    body?: string;
+    label?: string;
+    href?: string;
+    caption?: string;
+  };
 };
 export type RichTextData = { root?: Node } | null | undefined;
 
@@ -69,6 +81,68 @@ function formatText(text: string, format: number, key: number) {
   if (format & 32) el = <sub>{el}</sub>;
   if (format & 64) el = <sup>{el}</sup>;
   return <span key={key}>{el}</span>;
+}
+
+const YOUTUBE = /^https:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/;
+const CALLOUT = {
+  tip: { Icon: Lightbulb, label: "Tip", cls: "bg-ice text-navy", icon: "text-cobalt" },
+  note: { Icon: Info, label: "Note", cls: "bg-canvas text-navy ring-1 ring-line ring-inset", icon: "text-navy" },
+  warning: { Icon: TriangleAlert, label: "Watch out", cls: "bg-[#fff6e5] text-navy", icon: "text-[#9a6200]" },
+} as const;
+
+/** Editor blocks: each has a fixed design here; the CMS only supplies the words and a checked link. */
+function renderBlock(f: NonNullable<Node["fields"]>, key: number): ReactNode {
+  if (f.blockType === "callout" && f.body) {
+    const t = CALLOUT[(f.tone as keyof typeof CALLOUT) ?? "tip"] ?? CALLOUT.tip;
+    return (
+      <aside key={key} className={`mt-8 flex gap-4 rounded-xl px-5 py-4 ${t.cls}`}>
+        <t.Icon aria-hidden className={`mt-0.5 size-5 shrink-0 ${t.icon}`} />
+        <div>
+          <p className="font-bold">{f.title || t.label}</p>
+          <p className="mt-1 text-[1rem] leading-relaxed">{f.body}</p>
+        </div>
+      </aside>
+    );
+  }
+  if (f.blockType === "cta" && f.title && f.href && f.label && SAFE_URL.test(f.href)) {
+    const internal = f.href.startsWith("/");
+    const cls = "btn btn--primary mt-5";
+    return (
+      <aside key={key} className="mt-10 rounded-2xl bg-navy px-7 py-7 text-white">
+        <p className="text-[1.35rem] leading-snug font-bold text-balance">{f.title}</p>
+        {f.body && <p className="mt-2 max-w-[56ch] text-white/80">{f.body}</p>}
+        {internal ? (
+          <Link href={f.href} className={cls}>
+            {f.label} <ArrowRight aria-hidden />
+          </Link>
+        ) : (
+          <a href={f.href} className={cls} rel="noopener">
+            {f.label} <ArrowRight aria-hidden />
+          </a>
+        )}
+      </aside>
+    );
+  }
+  if (f.blockType === "video" && f.url) {
+    const id = YOUTUBE.exec(f.url)?.[1];
+    if (!id) return null;
+    return (
+      <figure key={key} className="mt-8">
+        <div className="aspect-video overflow-hidden rounded-xl bg-navy">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${id}`}
+            title={f.caption || "Video"}
+            loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            className="size-full border-0"
+          />
+        </div>
+        {f.caption && <figcaption className="mt-2 text-[0.9rem] text-muted">{f.caption}</figcaption>}
+      </figure>
+    );
+  }
+  return null;
 }
 
 export function RichText({ data, className }: { data: RichTextData; className?: string }) {
@@ -167,6 +241,8 @@ export function RichText({ data, className }: { data: RichTextData; className?: 
           </Cell>
         );
       }
+      case "block":
+        return renderBlock(n.fields ?? {}, key);
       default:
         return null;
     }

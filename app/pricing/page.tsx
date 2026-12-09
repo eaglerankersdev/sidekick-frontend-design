@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Info, Layers3 } from "lucide-react";
-import { PageHero, FAQ, CTASection, FeatureStatusBadge, ctaProps } from "@/components/marketing/ui";
+import { PageHero, CTASection, FeatureStatusBadge, ctaProps } from "@/components/marketing/ui";
+import { FAQ } from "@/components/marketing/SiteFAQ";
 import { ResponsiveCarousel } from "@/components/marketing/ResponsiveCarousel";
 import { BrandLogo } from "@/components/marketing/BrandLogo";
 import { AddOns, CompareTable, PlanCards } from "@/components/marketing/PricingPlans";

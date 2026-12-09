@@ -11,14 +11,28 @@ import { HomeLink } from "./HomeLink";
 import s from "./Header.module.css";
 
 type MenuKey = "product" | "industries" | "solutions";
-export type HeaderNav = { product: NavLink[]; industries: NavLink[]; solutions: NavLink[]; main: NavLink[]; cta: { label: string; href: string } };
+export type HeaderText = {
+  productLabel: string;
+  industriesLabel: string;
+  solutionsLabel: string;
+  productHeading: string;
+  industriesHeading: string;
+  solutionsHeading: string;
+  productFootTitle: string;
+  productFootText: string;
+  productFootHref: string;
+  loginLabel: string;
+  mobileLinks: { label: string; href: string }[];
+  mobileTagline: string;
+};
+export type HeaderNav = { product: NavLink[]; industries: NavLink[]; solutions: NavLink[]; main: NavLink[]; cta: { label: string; href: string }; text: HeaderText };
 
 /** Menus come from the CMS (Navigation and Footer). Layout, motion and accessibility stay coded. */
 export function Header({ nav }: { nav: HeaderNav }) {
   const menus = [
-    { key: "product" as const, label: "Product", items: nav.product },
-    { key: "industries" as const, label: "Industries", items: nav.industries },
-    { key: "solutions" as const, label: "Solutions", items: nav.solutions },
+    { key: "product" as const, label: nav.text.productLabel, heading: nav.text.productHeading, items: nav.product },
+    { key: "industries" as const, label: nav.text.industriesLabel, heading: nav.text.industriesHeading, items: nav.industries },
+    { key: "solutions" as const, label: nav.text.solutionsLabel, heading: nav.text.solutionsHeading, items: nav.solutions },
   ];
   const mainNav = nav.main;
   const pathname = usePathname();
@@ -167,14 +181,14 @@ export function Header({ nav }: { nav: HeaderNav }) {
                 <div id={`nav-${menu.key}`} hidden={open !== menu.key} className={s.dropdown}>
                   <div className={s.panel}>
                     <div className={s.panelHeading}>
-                      <span>{menu.key === "product" ? "A little less admin. A lot more business." : menu.key === "industries" ? "Built around the work you do." : "Find your way to SideKick."}</span>
+                      <span>{menu.heading}</span>
                       <span className={s.panelHint}>{menu.label}</span>
                     </div>
                     <div className={`${s.panelGrid} ${menu.key === "solutions" ? s.solutionGrid : ""}`}>
                       {menu.items.map((item) => <MenuLink key={item.href} item={item} onClick={() => setOpen(null)} pathname={pathname} />)}
                     </div>
-                    {menu.key === "product" && <Link href="/features/ai-mcp" onClick={() => setOpen(null)} className={s.panelFoot}>
-                      <Network aria-hidden /><span><strong>Your CRM, connected on your terms.</strong><small>Explore AI assistance and planned MCP connections</small></span><ArrowRight aria-hidden />
+                    {menu.key === "product" && nav.text.productFootHref && <Link href={nav.text.productFootHref} onClick={() => setOpen(null)} className={s.panelFoot}>
+                      <Network aria-hidden /><span><strong>{nav.text.productFootTitle}</strong><small>{nav.text.productFootText}</small></span><ArrowRight aria-hidden />
                     </Link>}
                   </div>
                 </div>
@@ -184,7 +198,7 @@ export function Header({ nav }: { nav: HeaderNav }) {
           </ul>
         </nav>
         <div className={s.actions}>
-          {LOGIN_URL && <a href={LOGIN_URL} className={s.login}>Log in</a>}
+          {LOGIN_URL && <a href={LOGIN_URL} className={s.login}>{nav.text.loginLabel}</a>}
           <Link href={nav.cta.href} className={`btn btn--primary btn--sm ${s.demo}`}>{nav.cta.label} <ArrowRight aria-hidden /></Link>
           <button ref={burger} type="button" className={s.burger} aria-expanded={mobileOpen} aria-controls="mobile-menu" aria-label="Open menu" onClick={() => setMobileOpen(true)}><MenuIcon open={mobileOpen} /></button>
         </div>
@@ -199,12 +213,12 @@ export function Header({ nav }: { nav: HeaderNav }) {
               <summary>{menu.label}<ChevronDown aria-hidden /></summary>
               <div className={s.accBody}>{menu.items.map((item) => <MenuLink key={item.href} item={item} onClick={() => setMobileOpen(false)} pathname={pathname} />)}</div>
             </details>)}
-            <Link href="/pricing" className={s.sheetLink} onClick={() => setMobileOpen(false)}>Pricing<ArrowRight aria-hidden /></Link>
-            <div className={s.sheetSecondary}><Link href="/about" onClick={() => setMobileOpen(false)}>About SideKick</Link><Link href="/contact" onClick={() => setMobileOpen(false)}>Contact</Link></div>
+            {mainNav.map((item) => <Link key={item.href} href={item.href} className={s.sheetLink} onClick={() => setMobileOpen(false)}>{item.label}<ArrowRight aria-hidden /></Link>)}
+            {nav.text.mobileLinks.length > 0 && <div className={s.sheetSecondary}>{nav.text.mobileLinks.map((l) => <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)}>{l.label}</Link>)}</div>}
             <div className={s.sheetActions}>
-              {LOGIN_URL && <a href={LOGIN_URL} className="btn btn--ghost">Log in</a>}
+              {LOGIN_URL && <a href={LOGIN_URL} className="btn btn--ghost">{nav.text.loginLabel}</a>}
               <Link href={nav.cta.href} onClick={() => setMobileOpen(false)} className="btn btn--primary">{nav.cta.label}<ArrowRight aria-hidden /></Link>
-              <p>Built for the people who get things done.</p>
+              {nav.text.mobileTagline && <p>{nav.text.mobileTagline}</p>}
             </div>
           </nav>
         </div>

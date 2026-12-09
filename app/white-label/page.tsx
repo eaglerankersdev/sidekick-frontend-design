@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check, Palette, Users, Database, Handshake, Server, Lock } from "lucide-react";
-import { PageHero, FAQ, CTASection, FeatureStatusBadge, HeroActions, ctaProps } from "@/components/marketing/ui";
+import { PageHero, CTASection, FeatureStatusBadge, HeroActions, ctaProps } from "@/components/marketing/ui";
+import { FAQ } from "@/components/marketing/SiteFAQ";
 import { BrandPreview } from "@/components/marketing/BrandPreview";
 import { getPage } from "@/lib/cms";
 import { content, faqItems, type Section } from "@/lib/cms-section";

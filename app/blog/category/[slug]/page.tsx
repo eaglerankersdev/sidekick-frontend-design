@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PostRows } from "@/components/blog/PostList";
+import { BlogTopics } from "@/components/blog/BlogTopics";
+import { PostGrid } from "@/components/blog/PostList";
 import { PageHero } from "@/components/marketing/ui";
-import { findPage, getCategory, listPosts } from "@/lib/cms";
+import { blogTopics, findPage, getCategory, getShared, listPosts } from "@/lib/cms";
 import { breadcrumbList, JsonLd } from "@/lib/jsonld";
 import { seoFor } from "@/lib/seo-server";
 
@@ -18,15 +19,16 @@ export default async function CategoryPage({ params }: Props) {
   const category = await getCategory((await params).slug);
   const index = await findPage("blog");
   if (!category || !index) notFound();
-  const posts = await listPosts({ category: category.id, limit: 48 });
+  const [posts, topics, shared] = await Promise.all([listPosts({ category: category.id, limit: 48 }), blogTopics(), getShared().catch(() => null)]);
   if (posts.totalDocs === 0) notFound();
   return (
     <>
       <JsonLd data={breadcrumbList([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: category.title, path: `/blog/category/${category.slug}` }])} />
       <PageHero breadcrumbs={[{ label: "Blog", href: "/blog" }, { label: category.title }]} title={category.title} intro={category.description ?? ""} />
-      <section className="section section--white" style={{ paddingTop: 24 }}>
+      <BlogTopics categories={topics} active={category.slug} allLabel={shared?.labels?.blogAll ?? undefined} />
+      <section className="section section--white" style={{ paddingTop: 40 }}>
         <div className="container">
-          <PostRows posts={posts.docs} headingLevel="h2" />
+          <PostGrid posts={posts.docs} headingLevel="h2" />
         </div>
       </section>
     </>

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/quicksand";
 import "./globals.css";
-import { Header } from "@/components/marketing/Header";
+import { Header, type HeaderText } from "@/components/marketing/Header";
 import { Footer } from "@/components/marketing/Footer";
 import { MotionProvider } from "@/lib/motion";
 import { FocusModality } from "@/lib/focus-modality";
@@ -55,6 +55,26 @@ export const viewport: Viewport = {
 const links = (items?: { label?: string | null; href?: string | null; description?: string | null; icon?: string | null }[] | null): NavLink[] =>
   (items ?? []).filter((l) => l.label && l.href).map((l) => ({ label: l.label!, href: l.href!, description: l.description ?? undefined, icon: l.icon ?? undefined }));
 
+/** Header words from the CMS; the previous coded wording fills any field left empty. */
+function headerText(t?: Record<string, unknown> | null): HeaderText {
+  const v = (k: string, fallback: string) => (typeof t?.[k] === "string" && (t[k] as string).trim() ? (t[k] as string) : fallback);
+  const extra = ((t?.mobileLinks as { label?: string; href?: string }[] | undefined) ?? []).filter((l) => l.label && l.href) as { label: string; href: string }[];
+  return {
+    productLabel: v("productLabel", "Product"),
+    industriesLabel: v("industriesLabel", "Industries"),
+    solutionsLabel: v("solutionsLabel", "Solutions"),
+    productHeading: v("productHeading", "A little less admin. A lot more business."),
+    industriesHeading: v("industriesHeading", "Built around the work you do."),
+    solutionsHeading: v("solutionsHeading", "Find your way to SideKick."),
+    productFootTitle: v("productFootTitle", "Your CRM, connected on your terms."),
+    productFootText: v("productFootText", "Explore AI assistance and planned MCP connections"),
+    productFootHref: v("productFootHref", "/features/ai-mcp"),
+    loginLabel: v("loginLabel", "Log in"),
+    mobileLinks: extra.length ? extra : [{ label: "About SideKick", href: "/about" }, { label: "Contact", href: "/contact" }],
+    mobileTagline: v("mobileTagline", "Built for the people who get things done."),
+  };
+}
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [nav, preview, settings] = await Promise.all([getNavigation(), draftMode(), getSettings()]);
   const headerNav = {
@@ -63,6 +83,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     solutions: links(nav.solutions),
     main: links(nav.main),
     cta: nav.headerCta?.[0] ?? { label: "Book a Demo", href: "/contact" },
+    text: headerText(nav.headerText),
   };
   return (
     <html lang="en" style={{ ["--font-sans" as string]: "'Quicksand Variable'" }}>

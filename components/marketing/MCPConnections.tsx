@@ -56,7 +56,7 @@ const CONVOS: Convo[] = [
   },
 ];
 
-type Copy = { eyebrow?: string | null; title?: string | null; body?: string | null; items?: { title: string; body?: string | null }[] | null };
+type Copy = { eyebrow?: string | null; title?: string | null; body?: string | null; items?: { title: string; body?: string | null }[] | null; ctas?: { label?: string | null; href?: string | null }[] | null };
 
 /** Section text comes from the CMS (Shared sections); the sample conversations above stay coded. */
 export function MCPConnections({ copy }: { copy: Copy }) {
@@ -211,8 +211,8 @@ export function MCPConnections({ copy }: { copy: Copy }) {
             ))}
           </ul>
           <div className={s.links}>
-            <Link href="/integrations/mcp" className="text-link">
-              Read the connection guide <ArrowRight aria-hidden />
+            <Link href={copy.ctas?.[0]?.href || "/integrations/mcp"} className="text-link">
+              {copy.ctas?.[0]?.label || "Read the connection guide"} <ArrowRight aria-hidden />
             </Link>
           </div>
         </div>

@@ -1,13 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { socialLinks } from "@/content/navigation";
-import { getNavigation } from "@/lib/cms";
+import { getNavigation, getSettings } from "@/lib/cms";
 import styles from "./Footer.module.css";
 import { HomeLink } from "./HomeLink";
 
 export async function Footer() {
-  const nav = await getNavigation();
+  const [nav, settings] = await Promise.all([getNavigation(), getSettings()]);
+  // Social profiles come from Site Settings (verified profiles only).
+  const socialLinks = (settings.socialProfiles ?? []).filter((p) => p.label && p.url).map((p) => ({ label: p.label, href: p.url }));
   const invitation = nav.invitationCta?.[0];
   const bottom = nav.bottomLink?.[0];
   return (
@@ -23,7 +24,7 @@ export async function Footer() {
               <ul role="list" className={styles.social}>
                 {socialLinks.map((s) => (
                   <li key={s.href}>
-                    <a href={s.href}>{s.label}</a>
+                    <a href={s.href} rel="me noopener">{s.label}</a>
                   </li>
                 ))}
               </ul>
@@ -51,7 +52,7 @@ export async function Footer() {
         </nav>
       </div>
       <div className={`container ${styles.bottom}`}>
-        <span>© {new Date().getFullYear()} SideKick CRM. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} {nav.copyright || "SideKick CRM. All rights reserved."}</span>
         {bottom && <Link href={bottom.href} className={styles.fine}>{bottom.label} <ArrowUpRight aria-hidden /></Link>}
       </div>
     </footer>

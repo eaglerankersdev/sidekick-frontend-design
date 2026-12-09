@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ArrowRight, Check, Users, FileText, Briefcase, CalendarDays, Receipt, BarChart3, Inbox } from "lucide-react";
 import { PageHero, CTASection, FeatureStatusBadge, ctaProps } from "@/components/marketing/ui";
 import { IndustrySwitcher } from "@/components/marketing/IndustrySwitcher";
-import { getPage, listIndustries } from "@/lib/cms";
+import { getPage, listIndustries, getShared } from "@/lib/cms";
 import { content, type Section } from "@/lib/cms-section";
 import { industryCardImage } from "@/lib/media";
 import { pageMetadata } from "@/lib/seo";
@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const sharedIcons = [<Inbox key="i" />, <Users key="u" />, <FileText key="f" />, <Briefcase key="b" />, <CalendarDays key="c" />, <Receipt key="r" />, <BarChart3 key="g" />];
 
 export default async function IndustriesPage() {
-  const [page, industries] = await Promise.all([getPage("industriesOverview"), listIndustries()]);
+  const [page, industries, sharedSections] = await Promise.all([getPage("industriesOverview"), listIndustries(), getShared()]);
   const { hero, otherCard, shared, changes, preview, otherServices, multiple, cta } = content(page, "industriesOverview") as unknown as Record<string, Section>;
   const [primary, secondary] = hero.ctas ?? [];
   return (
@@ -123,7 +123,7 @@ export default async function IndustriesPage() {
             <h2>{preview.title}</h2>
             <p>{preview.body}</p>
           </div>
-          <IndustrySwitcher industries={industries} />
+          <IndustrySwitcher industries={industries} shared={sharedSections} />
         </div>
       </section>
 

@@ -120,7 +120,7 @@ export default async function HomePage() {
             <div className="section-head"><span className="eyebrow">{ind.eyebrow}</span><h2>{ind.title}<br />{ind.accent}</h2><p>{ind.body}</p></div>
             <Image src="/illustrations/service-neighborhood.webp" alt="" width={1200} height={800} sizes="(max-width: 960px) 100vw, 550px" className={s.neighborhood} data-scroll-visual />
           </div>
-          <IndustrySwitcher industries={industries} />
+          <IndustrySwitcher industries={industries} shared={shared} />
           <p className={s.industryMore}>{ind.note} {ind.ctas?.[0] && <Link href={ind.ctas[0].href} className="text-link">{ind.ctas[0].label} <ArrowRight aria-hidden /></Link>}</p>
         </div>
       </section>

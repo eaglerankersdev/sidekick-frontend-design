@@ -59,7 +59,7 @@ export default async function IntegrationsPage() {
                 </ul>
                 {c.guideHref && (
                   <Link href={c.guideHref} className="text-link" style={{ marginTop: 14 }}>
-                    Connection guide <ArrowRight aria-hidden />
+                    {c.guideLabel ?? "Connection guide"} <ArrowRight aria-hidden />
                   </Link>
                 )}
               </article>

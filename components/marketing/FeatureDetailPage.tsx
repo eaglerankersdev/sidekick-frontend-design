@@ -2,14 +2,20 @@ import { CrmScreen } from "@/components/marketing/CrmScreen";
 import Link from "next/link";
 import { MCPConnections } from "./MCPConnections";
 import { ArrowRight } from "lucide-react";
-import type { Feature, SharedSection } from "@/lib/cms-types";
-import { PageHero, SectionList, CTASection, Guardrail, FAQ } from "./ui";
+import Image from "next/image";
+import type { Feature, Media, SharedSection } from "@/lib/cms-types";
+import { mediaUrl } from "@/lib/media";
+import { PageHero, SectionList, CTASection, Guardrail } from "./ui";
+import { FAQ } from "./SiteFAQ";
 import type { CrmScreenName } from "./CrmScreen";
 import { TimelineMock, Phone, JobPhoneMock, Browser, PreviewLabel } from "@/components/mocks/Mocks";
 import { breadcrumbList, faqPage, JsonLd } from "@/lib/jsonld";
 import s from "./FeatureDetailPage.module.css";
 
 function Visual({ f }: { f: Feature }) {
+  const image = f.heroImage && typeof f.heroImage === "object" ? (f.heroImage as Media) : null;
+  const src = image && f.visual !== "mobile" ? mediaUrl(image, "feature") : null;
+  if (image && src) return <Image src={src} alt={image.alt ?? ""} width={image.width ?? 1200} height={image.height ?? 800} preload sizes="(max-width: 960px) 92vw, 620px" className="block h-auto w-full rounded-[20px] bg-white" />;
   switch (f.visual) {
     case "screen":
       return f.heroScreen ? <CrmScreen screen={f.heroScreen as CrmScreenName} /> : null;
@@ -46,15 +52,21 @@ export function FeatureDetailPage({ feature: f, all, shared }: { feature: Featur
         intro={f.intro}
         actions={
           <>
-            <Link href="/contact" className="btn btn--primary">
+            <Link href={f.ctaHref || "/contact"} className="btn btn--primary">
               {f.cta} <ArrowRight aria-hidden />
             </Link>
-            <span style={{ display: "inline-flex", alignItems: "center" }} />
+            {f.secondaryLabel && f.secondaryHref ? (
+              <Link href={f.secondaryHref} className="btn btn--ghost">
+                {f.secondaryLabel}
+              </Link>
+            ) : (
+              <span style={{ display: "inline-flex", alignItems: "center" }} />
+            )}
           </>
         }
       >
         <div className={s.visual}>
-          <PreviewLabel>{"Product preview · sample data"}</PreviewLabel>
+          {(f.previewLabel ?? "Product preview · sample data") && <PreviewLabel>{f.previewLabel ?? "Product preview · sample data"}</PreviewLabel>}
           <Visual f={f} />
         </div>
       </PageHero>
@@ -62,15 +74,15 @@ export function FeatureDetailPage({ feature: f, all, shared }: { feature: Featur
       <section className="section section--white">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">In detail</span>
-            <h2>How it works.</h2>
+            <span className="eyebrow">{f.detailEyebrow ?? "In detail"}</span>
+            <h2>{f.detailTitle ?? "How it works."}</h2>
           </div>
           <div className={s.layout}>
             <SectionList items={sections} />
             <aside className={s.aside}>
               {f.guardrail && <Guardrail>{f.guardrail}</Guardrail>}
               <div className={`card ${s.asideCard}`}>
-                <h3>Related</h3>
+                <h3>{f.relatedTitle ?? "Related"}</h3>
                 <ul role="list" className={s.related}>
                   {all
                     .filter((p) => p.slug !== f.slug)
@@ -81,11 +93,13 @@ export function FeatureDetailPage({ feature: f, all, shared }: { feature: Featur
                         </Link>
                       </li>
                     ))}
-                  <li>
-                    <Link href="/integrations">
-                      Integrations <ArrowRight aria-hidden />
-                    </Link>
-                  </li>
+                  {(f.relatedLinks === undefined || f.relatedLinks === null ? [{ label: "Integrations", href: "/integrations" }] : f.relatedLinks).map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href}>
+                        {l.label} <ArrowRight aria-hidden />
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </aside>
@@ -97,7 +111,12 @@ export function FeatureDetailPage({ feature: f, all, shared }: { feature: Featur
 
       {!!f.faqs?.length && <FAQ items={f.faqs.map(({ q, a }) => ({ q, a }))} title={f.faqTitle ?? undefined} />}
 
-      <CTASection title={`${f.cta}.`} body="We will show you what is available today and what is on the way." primary={{ label: f.cta, href: "/contact" }} secondary={{ label: "All features", href: "/features" }} />
+      <CTASection
+        title={f.closingTitle || `${f.cta}.`}
+        body={f.closingBody ?? "We will show you what is available today and what is on the way."}
+        primary={{ label: f.closingLabel || f.cta, href: f.closingHref || "/contact" }}
+        secondary={f.closingSecondaryLabel === null || f.closingSecondaryLabel === "" ? undefined : { label: f.closingSecondaryLabel ?? "All features", href: f.closingSecondaryHref || "/features" }}
+      />
     </>
   );
 }
