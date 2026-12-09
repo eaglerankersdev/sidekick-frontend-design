@@ -7,6 +7,7 @@ import { NavIcon } from "./NavIcon";
 import { Browser, PreviewLabel } from "@/components/mocks/Mocks";
 import Image from "next/image";
 import { CrmScreen, type CrmScreenName } from "./CrmScreen";
+import { breadcrumbList, faqPage, JsonLd } from "@/lib/jsonld";
 import s from "./IndustryPage.module.css";
 
 function HeroVisual({ ind }: { ind: Industry }) {
@@ -38,6 +39,7 @@ export function IndustryPage({ industry: ind, all }: { industry: Industry; all: 
   const sections = (ind.sections ?? []).map((sec) => ({ title: sec.title, body: sec.body, note: sec.note ?? undefined, bullets: sec.bullets?.length ? sec.bullets.map((b) => b.text) : undefined }));
   return (
     <>
+      <JsonLd data={[breadcrumbList([{ name: "Home", path: "/" }, { name: "Industries", path: "/industries" }, { name: ind.name, path: `/industries/${ind.slug}` }]), ...(ind.faqs?.length ? [faqPage(ind.faqs)] : [])]} />
       <PageHero
         breadcrumbs={[{ label: "Industries", href: "/industries" }, { label: ind.name }]}
         eyebrow={`${ind.name} CRM`}

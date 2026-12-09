@@ -2,6 +2,19 @@ import { revalidateTag } from "next/cache";
 import { after } from "next/server";
 import { verify } from "@/lib/signing";
 
+/** Listing pages that show items of a collection; visited after a refresh so they rebuild straight away. */
+const LISTINGS: Record<string, string[]> = {
+  industries: ["/", "/industries"],
+  features: ["/features"],
+  integrations: ["/integrations"],
+  testimonials: ["/"],
+  blog: ["/blog"],
+  "case-studies": ["/case-studies"],
+  nav: ["/"],
+  shared: ["/"],
+  settings: ["/"],
+};
+
 /**
  * Called by SideKick CMS when published content changes. Body: {"tags": string[], "ts": unix seconds},
  * header x-sidekick-signature = HMAC-SHA256(REVALIDATE_SECRET, body). Stale or unsigned calls are rejected.
@@ -26,7 +39,7 @@ export async function POST(request: Request) {
 
   // Visit changed pages once so the next reader already gets the fresh version.
   const origin = new URL(request.url).origin;
-  const paths = tags.filter((t) => t.startsWith("path:")).map((t) => t.slice(5));
+  const paths = [...new Set([...tags.filter((t) => t.startsWith("path:")).map((t) => t.slice(5)), ...tags.flatMap((t) => LISTINGS[t] ?? [])])];
   after(() => Promise.allSettled(paths.map((p) => fetch(new URL(p, origin), { cache: "no-store" }))));
   return Response.json({ revalidated: tags });
 }

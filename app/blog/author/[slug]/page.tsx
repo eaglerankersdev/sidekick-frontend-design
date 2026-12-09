@@ -7,14 +7,14 @@ import { findPage, getAuthor, listPosts } from "@/lib/cms";
 import type { Media } from "@/lib/cms-types";
 import { absolute, breadcrumbList, JsonLd } from "@/lib/jsonld";
 import { mediaUrl } from "@/lib/media";
-import { pageMetadata } from "@/lib/seo";
+import { seoFor } from "@/lib/seo-server";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const author = await getAuthor((await params).slug);
   if (!author) return {};
-  return pageMetadata(author.meta ?? { title: `${author.name} | SideKick CRM Blog`, description: author.bio }, `/blog/author/${author.slug}`);
+  return seoFor({ ...author.meta, description: author.meta?.description ?? author.bio }, `/blog/author/${author.slug}`, author.name, { kind: "posts" });
 }
 
 export default async function AuthorPage({ params }: Props) {

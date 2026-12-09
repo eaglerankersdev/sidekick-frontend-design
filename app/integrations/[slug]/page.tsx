@@ -1,27 +1,27 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { notFound } from "next/navigation";
 import { CTASection, FAQ, HeroActions, PageHero } from "@/components/marketing/ui";
 import { getIntegration } from "@/lib/cms";
 import type { Section } from "@/lib/cms-section";
 import type { Media } from "@/lib/cms-types";
 import { breadcrumbList, faqPage, JsonLd } from "@/lib/jsonld";
 import { mediaUrl } from "@/lib/media";
-import { pageMetadata } from "@/lib/seo";
+import { resolveMissing } from "@/lib/missing";
+import { seoFor } from "@/lib/seo-server";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const integration = await getIntegration(slug);
-  return integration ? pageMetadata(integration.meta, `/integrations/${slug}`) : {};
+  return integration ? seoFor(integration.meta, `/integrations/${slug}`, integration.title) : {};
 }
 
 /** Setup guide for an integration with "Own page" on. The MCP guide keeps its coded route. */
 export default async function IntegrationPage({ params }: Props) {
   const { slug } = await params;
   const integration = await getIntegration(slug);
-  if (!integration) notFound();
+  if (!integration) return resolveMissing(`/integrations/${slug}`);
   const hero = (integration.hero ?? {}) as Section;
   const faqs = (integration.faqs ?? []).map(({ q, a }) => ({ q, a }));
   return (

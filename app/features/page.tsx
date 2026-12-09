@@ -7,6 +7,7 @@ import { Browser } from "@/components/mocks/Mocks";
 import { getPage } from "@/lib/cms";
 import { content, faqItems, type Section } from "@/lib/cms-section";
 import { pageMetadata } from "@/lib/seo";
+import { faqPage, JsonLd } from "@/lib/jsonld";
 import s from "./features.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -196,6 +197,7 @@ export default async function FeaturesPage() {
       </section>
 
       {/* 7. FAQ */}
+      {!!c.faqs?.length && <JsonLd data={faqPage(faqItems(c.faqs))} />}
       <FAQ items={faqItems(c.faqs)} title={c.faqTitle ?? undefined} />
 
       {/* 8. CTA */}

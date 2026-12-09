@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { notFound } from "next/navigation";
 import { Breadcrumbs, CTASection, FAQ, ctaProps } from "@/components/marketing/ui";
 import { findPage, getCaseStudy } from "@/lib/cms";
 import type { Section } from "@/lib/cms-section";
@@ -8,19 +7,21 @@ import type { Media, Testimonial } from "@/lib/cms-types";
 import { breadcrumbList, faqPage, JsonLd } from "@/lib/jsonld";
 import { mediaUrl } from "@/lib/media";
 import { RichText } from "@/lib/richtext";
-import { pageMetadata } from "@/lib/seo";
+import { resolveMissing } from "@/lib/missing";
+import { seoFor } from "@/lib/seo-server";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cs = await getCaseStudy((await params).slug);
-  return cs ? pageMetadata(cs.meta ?? { title: cs.title, description: cs.summary }, `/case-studies/${cs.slug}`) : {};
+  return cs ? seoFor({ ...cs.meta, description: cs.meta?.description ?? cs.summary }, `/case-studies/${cs.slug}`, cs.title) : {};
 }
 
 export default async function CaseStudyPage({ params }: Props) {
-  const cs = await getCaseStudy((await params).slug);
+  const { slug } = await params;
+  const cs = await getCaseStudy(slug);
   const index = await findPage("caseStudies");
-  if (!cs || !index) notFound();
+  if (!cs || !index) return resolveMissing(`/case-studies/${slug}`);
   const image = typeof cs.featuredImage === "object" ? (cs.featuredImage as Media) : null;
   const src = mediaUrl(image, "hero");
   // Only an approved real customer quote belongs in a case study, never a demonstration quote.

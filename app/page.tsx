@@ -19,6 +19,10 @@ import { pricingVisible } from "@/lib/pricing";
 import { getPage, getShared, listIndustries, listTestimonials } from "@/lib/cms";
 import { content, type Section } from "@/lib/cms-section";
 import { pageMetadata } from "@/lib/seo";
+import { absolute, JsonLd } from "@/lib/jsonld";
+import { getSettings } from "@/lib/cms";
+import { mediaUrl } from "@/lib/media";
+import type { Media } from "@/lib/cms-types";
 import s from "./home.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,11 +31,35 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage() {
   const showPlans = pricingVisible();
-  const [page, industries, testimonials, shared] = await Promise.all([getPage("home"), listIndustries(), listTestimonials(), getShared()]);
+  const [page, industries, testimonials, shared, settings] = await Promise.all([getPage("home"), listIndustries(), listTestimonials(), getShared(), getSettings()]);
   const c = content(page, "home");
   const { hero, heroStatus, audiences, workflow, workflowSteps, industries: ind, leads, ai, office, website, proposals, plans: plansCopy, cta } = c as Record<string, Section>;
+  const org = settings.organizationName ?? "SideKick CRM";
+  const sameAs = (settings.socialProfiles ?? []).map((p) => p.url);
   return (
     <>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: org,
+            url: absolute("/"),
+            logo: mediaUrl(settings.logo as Media | null) ?? absolute("/brand/sidekick-crm-logo.png"),
+            ...(sameAs.length ? { sameAs } : {}),
+          },
+          { "@context": "https://schema.org", "@type": "WebSite", name: settings.siteName ?? org, url: absolute("/") },
+          {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: "SideKick CRM",
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web",
+            description: c.hero?.body ?? undefined,
+            url: absolute("/"),
+          },
+        ]}
+      />
       <HeroParallax className={s.hero}>
         <div className={s.heroBg} aria-hidden><HeroField /></div>
         <div className={`container ${s.heroInner}`}>

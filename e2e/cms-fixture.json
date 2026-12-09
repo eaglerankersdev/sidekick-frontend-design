@@ -6488,7 +6488,8 @@
   "categories": [],
   "authors": [],
   "tags": [],
-  "case-studies": []
+  "case-studies": [],
+  "redirects": []
  },
  "globals": {
   "navigation": {
@@ -6850,6 +6851,39 @@
    "updatedAt": "2026-12-08T23:03:32.377Z",
    "createdAt": "2026-12-08T23:03:32.377Z",
    "globalType": "shared-sections"
+  },
+  "site-settings": {
+   "id": 1,
+   "siteName": "SideKick CRM",
+   "alternateName": null,
+   "tagline": null,
+   "titleSeparator": "|",
+   "titleTemplates": {
+    "default": "%%title%% %%sep%% %%sitename%%",
+    "posts": "%%title%% %%sep%% %%sitename%% Blog",
+    "categories": "%%title%% %%sep%% %%sitename%% Blog"
+   },
+   "defaultDescription": null,
+   "defaultOgImage": null,
+   "organizationName": "SideKick CRM",
+   "logo": null,
+   "socialProfiles": [],
+   "siteNoindex": null,
+   "verification": {
+    "google": null,
+    "bing": null,
+    "yandex": null,
+    "baidu": null
+   },
+   "robotsRules": [],
+   "analytics": {
+    "ga4MeasurementId": null,
+    "gtmContainerId": null,
+    "enabled": null
+   },
+   "updatedAt": "2026-12-08T23:50:24.213Z",
+   "createdAt": "2026-12-08T23:50:24.213Z",
+   "globalType": "site-settings"
   }
  }
 }

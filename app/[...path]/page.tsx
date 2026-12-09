@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { CrmScreen, type CrmScreenName } from "@/components/marketing/CrmScreen";
 import { Testimonials } from "@/components/marketing/Testimonials";
@@ -12,7 +11,8 @@ import type { Section } from "@/lib/cms-section";
 import type { Feature, Industry, LandingPage, Media, Testimonial } from "@/lib/cms-types";
 import { breadcrumbList, faqPage, JsonLd } from "@/lib/jsonld";
 import { mediaUrl } from "@/lib/media";
-import { pageMetadata } from "@/lib/seo";
+import { resolveMissing } from "@/lib/missing";
+import { seoFor } from "@/lib/seo-server";
 
 type Props = { params: Promise<{ path: string[] }> };
 
@@ -27,7 +27,7 @@ async function find(path: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = toPath((await params).path);
   const page = await find(path);
-  return page ? pageMetadata(page.meta, path) : {};
+  return page ? seoFor(page.meta, path, page.title) : {};
 }
 
 function relatedHref(rel: NonNullable<LandingPage["related"]>[number]) {
@@ -41,7 +41,7 @@ function relatedHref(rel: NonNullable<LandingPage["related"]>[number]) {
 export default async function LandingPageRoute({ params }: Props) {
   const path = toPath((await params).path);
   const [page, shared] = await Promise.all([find(path), getShared()]);
-  if (!page) notFound();
+  if (!page) return resolveMissing(path);
   const hero = page.hero as Section;
   const benefits = page.benefits as Section;
   const image = typeof page.heroImage === "object" ? (page.heroImage as Media) : null;

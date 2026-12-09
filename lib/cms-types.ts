@@ -35,6 +35,8 @@ export interface Config {
     tags: Tag;
     testimonials: Testimonial;
     media: Media;
+    redirects: Redirect;
+    'not-found-hits': NotFoundHit;
     users: User;
     'service-accounts': ServiceAccount;
     'audit-log': AuditLog;
@@ -58,6 +60,8 @@ export interface Config {
     tags: TagsSelect<false> | TagsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    redirects: RedirectsSelect<false> | RedirectsSelect<true>;
+    'not-found-hits': NotFoundHitsSelect<false> | NotFoundHitsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'service-accounts': ServiceAccountsSelect<false> | ServiceAccountsSelect<true>;
     'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
@@ -72,12 +76,16 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    'site-settings': SiteSetting;
     navigation: Navigation;
     'shared-sections': SharedSection;
+    'link-report': LinkReport;
   };
   globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     'shared-sections': SharedSectionsSelect<false> | SharedSectionsSelect<true>;
+    'link-report': LinkReportSelect<false> | LinkReportSelect<true>;
   };
   locale: null;
   widgets: {
@@ -1282,14 +1290,60 @@ export interface Page {
         }[]
       | null;
   };
+  seoScore?: ('good' | 'ok' | 'problem') | null;
+  readabilityScore?: ('good' | 'ok' | 'problem') | null;
   createdBy?: (number | null) | User;
   meta?: {
+    /**
+     * The main search phrase this page answers. Optional; one page per phrase.
+     */
+    focusKeyphrase?: string | null;
+    /**
+     * Shorter label for breadcrumbs. Defaults to the page name.
+     */
+    breadcrumbTitle?: string | null;
+    relatedKeyphrases?:
+      | {
+          phrase: string;
+          id?: string | null;
+        }[]
+      | null;
     title?: string | null;
     description?: string | null;
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
     image?: (number | null) | Media;
+    /**
+     * Defaults to the SEO title.
+     */
+    ogTitle?: string | null;
+    /**
+     * Defaults to the meta description.
+     */
+    ogDescription?: string | null;
+    twitterTitle?: string | null;
+    twitterCard?: ('summary_large_image' | 'summary') | null;
+    twitterDescription?: string | null;
+    noindex?: boolean | null;
+    nofollow?: boolean | null;
+    noarchive?: boolean | null;
+    nosnippet?: boolean | null;
+    excludeFromSitemap?: boolean | null;
+    maxImagePreview?: ('large' | 'standard' | 'none') | null;
+    /**
+     * Leave empty: the page points to its own address. Only override for true duplicates.
+     */
+    canonical?: string | null;
+    /**
+     * Structured data always describes only what is visible on the page.
+     */
+    schemaType?:
+      ('auto' | 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'Article' | 'NewsArticle') | null;
+    /**
+     * Your most important pages; suggested first for internal links.
+     */
+    cornerstone?: boolean | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -1557,12 +1611,56 @@ export interface Industry {
    */
   cardImage?: (number | null) | Media;
   meta?: {
+    /**
+     * The main search phrase this page answers. Optional; one page per phrase.
+     */
+    focusKeyphrase?: string | null;
+    /**
+     * Shorter label for breadcrumbs. Defaults to the page name.
+     */
+    breadcrumbTitle?: string | null;
+    relatedKeyphrases?:
+      | {
+          phrase: string;
+          id?: string | null;
+        }[]
+      | null;
     title?: string | null;
     description?: string | null;
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
     image?: (number | null) | Media;
+    /**
+     * Defaults to the SEO title.
+     */
+    ogTitle?: string | null;
+    /**
+     * Defaults to the meta description.
+     */
+    ogDescription?: string | null;
+    twitterTitle?: string | null;
+    twitterCard?: ('summary_large_image' | 'summary') | null;
+    twitterDescription?: string | null;
+    noindex?: boolean | null;
+    nofollow?: boolean | null;
+    noarchive?: boolean | null;
+    nosnippet?: boolean | null;
+    excludeFromSitemap?: boolean | null;
+    maxImagePreview?: ('large' | 'standard' | 'none') | null;
+    /**
+     * Leave empty: the page points to its own address. Only override for true duplicates.
+     */
+    canonical?: string | null;
+    /**
+     * Structured data always describes only what is visible on the page.
+     */
+    schemaType?:
+      ('auto' | 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'Article' | 'NewsArticle') | null;
+    /**
+     * Your most important pages; suggested first for internal links.
+     */
+    cornerstone?: boolean | null;
   };
   /**
    * The last part of the web address. Lowercase letters, numbers and hyphens.
@@ -1573,6 +1671,8 @@ export interface Industry {
    */
   order?: number | null;
   showInNav?: boolean | null;
+  seoScore?: ('good' | 'ok' | 'problem') | null;
+  readabilityScore?: ('good' | 'ok' | 'problem') | null;
   createdBy?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
@@ -1674,14 +1774,60 @@ export interface Feature {
   slug: string;
   order?: number | null;
   showInNav?: boolean | null;
+  seoScore?: ('good' | 'ok' | 'problem') | null;
+  readabilityScore?: ('good' | 'ok' | 'problem') | null;
   createdBy?: (number | null) | User;
   meta?: {
+    /**
+     * The main search phrase this page answers. Optional; one page per phrase.
+     */
+    focusKeyphrase?: string | null;
+    /**
+     * Shorter label for breadcrumbs. Defaults to the page name.
+     */
+    breadcrumbTitle?: string | null;
+    relatedKeyphrases?:
+      | {
+          phrase: string;
+          id?: string | null;
+        }[]
+      | null;
     title?: string | null;
     description?: string | null;
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
     image?: (number | null) | Media;
+    /**
+     * Defaults to the SEO title.
+     */
+    ogTitle?: string | null;
+    /**
+     * Defaults to the meta description.
+     */
+    ogDescription?: string | null;
+    twitterTitle?: string | null;
+    twitterCard?: ('summary_large_image' | 'summary') | null;
+    twitterDescription?: string | null;
+    noindex?: boolean | null;
+    nofollow?: boolean | null;
+    noarchive?: boolean | null;
+    nosnippet?: boolean | null;
+    excludeFromSitemap?: boolean | null;
+    maxImagePreview?: ('large' | 'standard' | 'none') | null;
+    /**
+     * Leave empty: the page points to its own address. Only override for true duplicates.
+     */
+    canonical?: string | null;
+    /**
+     * Structured data always describes only what is visible on the page.
+     */
+    schemaType?:
+      ('auto' | 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'Article' | 'NewsArticle') | null;
+    /**
+     * Your most important pages; suggested first for internal links.
+     */
+    cornerstone?: boolean | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -1756,14 +1902,60 @@ export interface Integration {
    */
   slug: string;
   order?: number | null;
+  seoScore?: ('good' | 'ok' | 'problem') | null;
+  readabilityScore?: ('good' | 'ok' | 'problem') | null;
   createdBy?: (number | null) | User;
   meta?: {
+    /**
+     * The main search phrase this page answers. Optional; one page per phrase.
+     */
+    focusKeyphrase?: string | null;
+    /**
+     * Shorter label for breadcrumbs. Defaults to the page name.
+     */
+    breadcrumbTitle?: string | null;
+    relatedKeyphrases?:
+      | {
+          phrase: string;
+          id?: string | null;
+        }[]
+      | null;
     title?: string | null;
     description?: string | null;
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
     image?: (number | null) | Media;
+    /**
+     * Defaults to the SEO title.
+     */
+    ogTitle?: string | null;
+    /**
+     * Defaults to the meta description.
+     */
+    ogDescription?: string | null;
+    twitterTitle?: string | null;
+    twitterCard?: ('summary_large_image' | 'summary') | null;
+    twitterDescription?: string | null;
+    noindex?: boolean | null;
+    nofollow?: boolean | null;
+    noarchive?: boolean | null;
+    nosnippet?: boolean | null;
+    excludeFromSitemap?: boolean | null;
+    maxImagePreview?: ('large' | 'standard' | 'none') | null;
+    /**
+     * Leave empty: the page points to its own address. Only override for true duplicates.
+     */
+    canonical?: string | null;
+    /**
+     * Structured data always describes only what is visible on the page.
+     */
+    schemaType?:
+      ('auto' | 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'Article' | 'NewsArticle') | null;
+    /**
+     * Your most important pages; suggested first for internal links.
+     */
+    cornerstone?: boolean | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -1904,14 +2096,60 @@ export interface LandingPage {
         }[]
       | null;
   };
+  seoScore?: ('good' | 'ok' | 'problem') | null;
+  readabilityScore?: ('good' | 'ok' | 'problem') | null;
   createdBy?: (number | null) | User;
   meta?: {
+    /**
+     * The main search phrase this page answers. Optional; one page per phrase.
+     */
+    focusKeyphrase?: string | null;
+    /**
+     * Shorter label for breadcrumbs. Defaults to the page name.
+     */
+    breadcrumbTitle?: string | null;
+    relatedKeyphrases?:
+      | {
+          phrase: string;
+          id?: string | null;
+        }[]
+      | null;
     title?: string | null;
     description?: string | null;
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
     image?: (number | null) | Media;
+    /**
+     * Defaults to the SEO title.
+     */
+    ogTitle?: string | null;
+    /**
+     * Defaults to the meta description.
+     */
+    ogDescription?: string | null;
+    twitterTitle?: string | null;
+    twitterCard?: ('summary_large_image' | 'summary') | null;
+    twitterDescription?: string | null;
+    noindex?: boolean | null;
+    nofollow?: boolean | null;
+    noarchive?: boolean | null;
+    nosnippet?: boolean | null;
+    excludeFromSitemap?: boolean | null;
+    maxImagePreview?: ('large' | 'standard' | 'none') | null;
+    /**
+     * Leave empty: the page points to its own address. Only override for true duplicates.
+     */
+    canonical?: string | null;
+    /**
+     * Structured data always describes only what is visible on the page.
+     */
+    schemaType?:
+      ('auto' | 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'Article' | 'NewsArticle') | null;
+    /**
+     * Your most important pages; suggested first for internal links.
+     */
+    cornerstone?: boolean | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -1996,12 +2234,56 @@ export interface Post {
       }[]
     | null;
   meta?: {
+    /**
+     * The main search phrase this page answers. Optional; one page per phrase.
+     */
+    focusKeyphrase?: string | null;
+    /**
+     * Shorter label for breadcrumbs. Defaults to the page name.
+     */
+    breadcrumbTitle?: string | null;
+    relatedKeyphrases?:
+      | {
+          phrase: string;
+          id?: string | null;
+        }[]
+      | null;
     title?: string | null;
     description?: string | null;
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
     image?: (number | null) | Media;
+    /**
+     * Defaults to the SEO title.
+     */
+    ogTitle?: string | null;
+    /**
+     * Defaults to the meta description.
+     */
+    ogDescription?: string | null;
+    twitterTitle?: string | null;
+    twitterCard?: ('summary_large_image' | 'summary') | null;
+    twitterDescription?: string | null;
+    noindex?: boolean | null;
+    nofollow?: boolean | null;
+    noarchive?: boolean | null;
+    nosnippet?: boolean | null;
+    excludeFromSitemap?: boolean | null;
+    maxImagePreview?: ('large' | 'standard' | 'none') | null;
+    /**
+     * Leave empty: the page points to its own address. Only override for true duplicates.
+     */
+    canonical?: string | null;
+    /**
+     * Structured data always describes only what is visible on the page.
+     */
+    schemaType?:
+      ('auto' | 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'Article' | 'NewsArticle') | null;
+    /**
+     * Your most important pages; suggested first for internal links.
+     */
+    cornerstone?: boolean | null;
   };
   /**
    * The last part of the web address. Lowercase letters, numbers and hyphens.
@@ -2023,6 +2305,8 @@ export interface Post {
    */
   updatedDate?: string | null;
   readingTime?: number | null;
+  seoScore?: ('good' | 'ok' | 'problem') | null;
+  readabilityScore?: ('good' | 'ok' | 'problem') | null;
   createdBy?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
@@ -2050,14 +2334,60 @@ export interface Author {
    * The last part of the web address. Lowercase letters, numbers and hyphens.
    */
   slug: string;
+  seoScore?: ('good' | 'ok' | 'problem') | null;
+  readabilityScore?: ('good' | 'ok' | 'problem') | null;
   createdBy?: (number | null) | User;
   meta?: {
+    /**
+     * The main search phrase this page answers. Optional; one page per phrase.
+     */
+    focusKeyphrase?: string | null;
+    /**
+     * Shorter label for breadcrumbs. Defaults to the page name.
+     */
+    breadcrumbTitle?: string | null;
+    relatedKeyphrases?:
+      | {
+          phrase: string;
+          id?: string | null;
+        }[]
+      | null;
     title?: string | null;
     description?: string | null;
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
     image?: (number | null) | Media;
+    /**
+     * Defaults to the SEO title.
+     */
+    ogTitle?: string | null;
+    /**
+     * Defaults to the meta description.
+     */
+    ogDescription?: string | null;
+    twitterTitle?: string | null;
+    twitterCard?: ('summary_large_image' | 'summary') | null;
+    twitterDescription?: string | null;
+    noindex?: boolean | null;
+    nofollow?: boolean | null;
+    noarchive?: boolean | null;
+    nosnippet?: boolean | null;
+    excludeFromSitemap?: boolean | null;
+    maxImagePreview?: ('large' | 'standard' | 'none') | null;
+    /**
+     * Leave empty: the page points to its own address. Only override for true duplicates.
+     */
+    canonical?: string | null;
+    /**
+     * Structured data always describes only what is visible on the page.
+     */
+    schemaType?:
+      ('auto' | 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'Article' | 'NewsArticle') | null;
+    /**
+     * Your most important pages; suggested first for internal links.
+     */
+    cornerstone?: boolean | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -2077,14 +2407,60 @@ export interface Category {
    * The last part of the web address. Lowercase letters, numbers and hyphens.
    */
   slug: string;
+  seoScore?: ('good' | 'ok' | 'problem') | null;
+  readabilityScore?: ('good' | 'ok' | 'problem') | null;
   createdBy?: (number | null) | User;
   meta?: {
+    /**
+     * The main search phrase this page answers. Optional; one page per phrase.
+     */
+    focusKeyphrase?: string | null;
+    /**
+     * Shorter label for breadcrumbs. Defaults to the page name.
+     */
+    breadcrumbTitle?: string | null;
+    relatedKeyphrases?:
+      | {
+          phrase: string;
+          id?: string | null;
+        }[]
+      | null;
     title?: string | null;
     description?: string | null;
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
     image?: (number | null) | Media;
+    /**
+     * Defaults to the SEO title.
+     */
+    ogTitle?: string | null;
+    /**
+     * Defaults to the meta description.
+     */
+    ogDescription?: string | null;
+    twitterTitle?: string | null;
+    twitterCard?: ('summary_large_image' | 'summary') | null;
+    twitterDescription?: string | null;
+    noindex?: boolean | null;
+    nofollow?: boolean | null;
+    noarchive?: boolean | null;
+    nosnippet?: boolean | null;
+    excludeFromSitemap?: boolean | null;
+    maxImagePreview?: ('large' | 'standard' | 'none') | null;
+    /**
+     * Leave empty: the page points to its own address. Only override for true duplicates.
+     */
+    canonical?: string | null;
+    /**
+     * Structured data always describes only what is visible on the page.
+     */
+    schemaType?:
+      ('auto' | 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'Article' | 'NewsArticle') | null;
+    /**
+     * Your most important pages; suggested first for internal links.
+     */
+    cornerstone?: boolean | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -2206,18 +2582,99 @@ export interface CaseStudy {
    * SEO Manager or owner only.
    */
   claimsVerified?: boolean | null;
+  seoScore?: ('good' | 'ok' | 'problem') | null;
+  readabilityScore?: ('good' | 'ok' | 'problem') | null;
   createdBy?: (number | null) | User;
   meta?: {
+    /**
+     * The main search phrase this page answers. Optional; one page per phrase.
+     */
+    focusKeyphrase?: string | null;
+    /**
+     * Shorter label for breadcrumbs. Defaults to the page name.
+     */
+    breadcrumbTitle?: string | null;
+    relatedKeyphrases?:
+      | {
+          phrase: string;
+          id?: string | null;
+        }[]
+      | null;
     title?: string | null;
     description?: string | null;
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
     image?: (number | null) | Media;
+    /**
+     * Defaults to the SEO title.
+     */
+    ogTitle?: string | null;
+    /**
+     * Defaults to the meta description.
+     */
+    ogDescription?: string | null;
+    twitterTitle?: string | null;
+    twitterCard?: ('summary_large_image' | 'summary') | null;
+    twitterDescription?: string | null;
+    noindex?: boolean | null;
+    nofollow?: boolean | null;
+    noarchive?: boolean | null;
+    nosnippet?: boolean | null;
+    excludeFromSitemap?: boolean | null;
+    maxImagePreview?: ('large' | 'standard' | 'none') | null;
+    /**
+     * Leave empty: the page points to its own address. Only override for true duplicates.
+     */
+    canonical?: string | null;
+    /**
+     * Structured data always describes only what is visible on the page.
+     */
+    schemaType?:
+      ('auto' | 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'Article' | 'NewsArticle') | null;
+    /**
+     * Your most important pages; suggested first for internal links.
+     */
+    cornerstone?: boolean | null;
   };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Send old addresses to new ones. Changing a published page’s address adds one here automatically.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects".
+ */
+export interface Redirect {
+  id: number;
+  from: string;
+  type: '301' | '302' | '307' | '308' | '410' | '451';
+  to?: string | null;
+  source?: ('manual' | 'auto' | 'import') | null;
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Addresses visitors reached that do not exist. Add a redirect for the ones that matter.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "not-found-hits".
+ */
+export interface NotFoundHit {
+  id: number;
+  path: string;
+  hits?: number | null;
+  firstSeen?: string | null;
+  lastSeen?: string | null;
+  /**
+   * Tick once a redirect or fix is in place.
+   */
+  resolved?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Owner only. The website uses one of these keys to show drafts in preview. It can read content, never change it.
@@ -2424,6 +2881,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'redirects';
+        value: number | Redirect;
+      } | null)
+    | ({
+        relationTo: 'not-found-hits';
+        value: number | NotFoundHit;
       } | null)
     | ({
         relationTo: 'users';
@@ -3503,13 +3968,37 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  seoScore?: T;
+  readabilityScore?: T;
   createdBy?: T;
   meta?:
     | T
     | {
+        focusKeyphrase?: T;
+        breadcrumbTitle?: T;
+        relatedKeyphrases?:
+          | T
+          | {
+              phrase?: T;
+              id?: T;
+            };
         title?: T;
         description?: T;
         image?: T;
+        ogTitle?: T;
+        ogDescription?: T;
+        twitterTitle?: T;
+        twitterCard?: T;
+        twitterDescription?: T;
+        noindex?: T;
+        nofollow?: T;
+        noarchive?: T;
+        nosnippet?: T;
+        excludeFromSitemap?: T;
+        maxImagePreview?: T;
+        canonical?: T;
+        schemaType?: T;
+        cornerstone?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -3580,13 +4069,37 @@ export interface IndustriesSelect<T extends boolean = true> {
   meta?:
     | T
     | {
+        focusKeyphrase?: T;
+        breadcrumbTitle?: T;
+        relatedKeyphrases?:
+          | T
+          | {
+              phrase?: T;
+              id?: T;
+            };
         title?: T;
         description?: T;
         image?: T;
+        ogTitle?: T;
+        ogDescription?: T;
+        twitterTitle?: T;
+        twitterCard?: T;
+        twitterDescription?: T;
+        noindex?: T;
+        nofollow?: T;
+        noarchive?: T;
+        nosnippet?: T;
+        excludeFromSitemap?: T;
+        maxImagePreview?: T;
+        canonical?: T;
+        schemaType?: T;
+        cornerstone?: T;
       };
   slug?: T;
   order?: T;
   showInNav?: T;
+  seoScore?: T;
+  readabilityScore?: T;
   createdBy?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3633,13 +4146,37 @@ export interface FeaturesSelect<T extends boolean = true> {
   slug?: T;
   order?: T;
   showInNav?: T;
+  seoScore?: T;
+  readabilityScore?: T;
   createdBy?: T;
   meta?:
     | T
     | {
+        focusKeyphrase?: T;
+        breadcrumbTitle?: T;
+        relatedKeyphrases?:
+          | T
+          | {
+              phrase?: T;
+              id?: T;
+            };
         title?: T;
         description?: T;
         image?: T;
+        ogTitle?: T;
+        ogDescription?: T;
+        twitterTitle?: T;
+        twitterCard?: T;
+        twitterDescription?: T;
+        noindex?: T;
+        nofollow?: T;
+        noarchive?: T;
+        nosnippet?: T;
+        excludeFromSitemap?: T;
+        maxImagePreview?: T;
+        canonical?: T;
+        schemaType?: T;
+        cornerstone?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -3696,13 +4233,37 @@ export interface IntegrationsSelect<T extends boolean = true> {
       };
   slug?: T;
   order?: T;
+  seoScore?: T;
+  readabilityScore?: T;
   createdBy?: T;
   meta?:
     | T
     | {
+        focusKeyphrase?: T;
+        breadcrumbTitle?: T;
+        relatedKeyphrases?:
+          | T
+          | {
+              phrase?: T;
+              id?: T;
+            };
         title?: T;
         description?: T;
         image?: T;
+        ogTitle?: T;
+        ogDescription?: T;
+        twitterTitle?: T;
+        twitterCard?: T;
+        twitterDescription?: T;
+        noindex?: T;
+        nofollow?: T;
+        noarchive?: T;
+        nosnippet?: T;
+        excludeFromSitemap?: T;
+        maxImagePreview?: T;
+        canonical?: T;
+        schemaType?: T;
+        cornerstone?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -3785,13 +4346,37 @@ export interface LandingPagesSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  seoScore?: T;
+  readabilityScore?: T;
   createdBy?: T;
   meta?:
     | T
     | {
+        focusKeyphrase?: T;
+        breadcrumbTitle?: T;
+        relatedKeyphrases?:
+          | T
+          | {
+              phrase?: T;
+              id?: T;
+            };
         title?: T;
         description?: T;
         image?: T;
+        ogTitle?: T;
+        ogDescription?: T;
+        twitterTitle?: T;
+        twitterCard?: T;
+        twitterDescription?: T;
+        noindex?: T;
+        nofollow?: T;
+        noarchive?: T;
+        nosnippet?: T;
+        excludeFromSitemap?: T;
+        maxImagePreview?: T;
+        canonical?: T;
+        schemaType?: T;
+        cornerstone?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -3831,9 +4416,31 @@ export interface PostsSelect<T extends boolean = true> {
   meta?:
     | T
     | {
+        focusKeyphrase?: T;
+        breadcrumbTitle?: T;
+        relatedKeyphrases?:
+          | T
+          | {
+              phrase?: T;
+              id?: T;
+            };
         title?: T;
         description?: T;
         image?: T;
+        ogTitle?: T;
+        ogDescription?: T;
+        twitterTitle?: T;
+        twitterCard?: T;
+        twitterDescription?: T;
+        noindex?: T;
+        nofollow?: T;
+        noarchive?: T;
+        nosnippet?: T;
+        excludeFromSitemap?: T;
+        maxImagePreview?: T;
+        canonical?: T;
+        schemaType?: T;
+        cornerstone?: T;
       };
   slug?: T;
   authors?: T;
@@ -3843,6 +4450,8 @@ export interface PostsSelect<T extends boolean = true> {
   publishedDate?: T;
   updatedDate?: T;
   readingTime?: T;
+  seoScore?: T;
+  readabilityScore?: T;
   createdBy?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3893,13 +4502,37 @@ export interface CaseStudiesSelect<T extends boolean = true> {
       };
   slug?: T;
   claimsVerified?: T;
+  seoScore?: T;
+  readabilityScore?: T;
   createdBy?: T;
   meta?:
     | T
     | {
+        focusKeyphrase?: T;
+        breadcrumbTitle?: T;
+        relatedKeyphrases?:
+          | T
+          | {
+              phrase?: T;
+              id?: T;
+            };
         title?: T;
         description?: T;
         image?: T;
+        ogTitle?: T;
+        ogDescription?: T;
+        twitterTitle?: T;
+        twitterCard?: T;
+        twitterDescription?: T;
+        noindex?: T;
+        nofollow?: T;
+        noarchive?: T;
+        nosnippet?: T;
+        excludeFromSitemap?: T;
+        maxImagePreview?: T;
+        canonical?: T;
+        schemaType?: T;
+        cornerstone?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -3921,13 +4554,37 @@ export interface AuthorsSelect<T extends boolean = true> {
         id?: T;
       };
   slug?: T;
+  seoScore?: T;
+  readabilityScore?: T;
   createdBy?: T;
   meta?:
     | T
     | {
+        focusKeyphrase?: T;
+        breadcrumbTitle?: T;
+        relatedKeyphrases?:
+          | T
+          | {
+              phrase?: T;
+              id?: T;
+            };
         title?: T;
         description?: T;
         image?: T;
+        ogTitle?: T;
+        ogDescription?: T;
+        twitterTitle?: T;
+        twitterCard?: T;
+        twitterDescription?: T;
+        noindex?: T;
+        nofollow?: T;
+        noarchive?: T;
+        nosnippet?: T;
+        excludeFromSitemap?: T;
+        maxImagePreview?: T;
+        canonical?: T;
+        schemaType?: T;
+        cornerstone?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -3943,13 +4600,37 @@ export interface CategoriesSelect<T extends boolean = true> {
   noindex?: T;
   order?: T;
   slug?: T;
+  seoScore?: T;
+  readabilityScore?: T;
   createdBy?: T;
   meta?:
     | T
     | {
+        focusKeyphrase?: T;
+        breadcrumbTitle?: T;
+        relatedKeyphrases?:
+          | T
+          | {
+              phrase?: T;
+              id?: T;
+            };
         title?: T;
         description?: T;
         image?: T;
+        ogTitle?: T;
+        ogDescription?: T;
+        twitterTitle?: T;
+        twitterCard?: T;
+        twitterDescription?: T;
+        noindex?: T;
+        nofollow?: T;
+        noarchive?: T;
+        nosnippet?: T;
+        excludeFromSitemap?: T;
+        maxImagePreview?: T;
+        canonical?: T;
+        schemaType?: T;
+        cornerstone?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -4050,6 +4731,32 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects_select".
+ */
+export interface RedirectsSelect<T extends boolean = true> {
+  from?: T;
+  type?: T;
+  to?: T;
+  source?: T;
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "not-found-hits_select".
+ */
+export interface NotFoundHitsSelect<T extends boolean = true> {
+  path?: T;
+  hits?: T;
+  firstSeen?: T;
+  lastSeen?: T;
+  resolved?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -4182,6 +4889,77 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Defaults for every page. Page-level SEO fields override these.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  siteName: string;
+  alternateName?: string | null;
+  tagline?: string | null;
+  titleSeparator?: ('|' | '-' | '–' | '·' | '•') | null;
+  /**
+   * Used when a page has no SEO title. Variables: %%title%%, %%sitename%%, %%sep%%, %%primary_category%%, %%page%%.
+   */
+  titleTemplates?: {
+    default?: string | null;
+    posts?: string | null;
+    categories?: string | null;
+  };
+  defaultDescription?: string | null;
+  defaultOgImage?: (number | null) | Media;
+  organizationName?: string | null;
+  /**
+   * Used in Organization structured data. Leave empty to use the coded logo.
+   */
+  logo?: (number | null) | Media;
+  /**
+   * Only profiles the company owns. Shown in the footer and Organization data.
+   */
+  socialProfiles?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Emergency switch. Preview and staging sites are always hidden regardless.
+   */
+  siteNoindex?: boolean | null;
+  /**
+   * Paste only the code from the verification tag, not the whole tag.
+   */
+  verification?: {
+    google?: string | null;
+    bing?: string | null;
+    yandex?: string | null;
+    baidu?: string | null;
+  };
+  /**
+   * Paths to keep crawlers out of. The sitemap line and protected areas are added automatically.
+   */
+  robotsRules?:
+    | {
+        rule: 'Disallow' | 'Allow';
+        path: string;
+        id?: string | null;
+      }[]
+    | null;
+  analytics?: {
+    ga4MeasurementId?: string | null;
+    gtmContainerId?: string | null;
+    /**
+     * Turn on only after the consent and cookie approach is approved.
+     */
+    enabled?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * Menu labels and destinations. Changes go live as soon as you save.
@@ -4366,6 +5144,78 @@ export interface SharedSection {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "link-report".
+ */
+export interface LinkReport {
+  id: number;
+  report?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  siteName?: T;
+  alternateName?: T;
+  tagline?: T;
+  titleSeparator?: T;
+  titleTemplates?:
+    | T
+    | {
+        default?: T;
+        posts?: T;
+        categories?: T;
+      };
+  defaultDescription?: T;
+  defaultOgImage?: T;
+  organizationName?: T;
+  logo?: T;
+  socialProfiles?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  siteNoindex?: T;
+  verification?:
+    | T
+    | {
+        google?: T;
+        bing?: T;
+        yandex?: T;
+        baidu?: T;
+      };
+  robotsRules?:
+    | T
+    | {
+        rule?: T;
+        path?: T;
+        id?: T;
+      };
+  analytics?:
+    | T
+    | {
+        ga4MeasurementId?: T;
+        gtmContainerId?: T;
+        enabled?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "navigation_select".
  */
 export interface NavigationSelect<T extends boolean = true> {
@@ -4483,6 +5333,16 @@ export interface SharedSectionsSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "link-report_select".
+ */
+export interface LinkReportSelect<T extends boolean = true> {
+  report?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

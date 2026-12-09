@@ -10,12 +10,13 @@ import { Assistant } from "@/components/marketing/Assistant";
 import { SiteEntrance } from "@/components/marketing/SiteEntrance";
 import { PreviewBar } from "@/components/marketing/PreviewBar";
 import { LivePreviewRefresh } from "@/components/marketing/LivePreviewRefresh";
-import { getNavigation } from "@/lib/cms";
-import { SITE_URL } from "@/lib/seo";
+import { getNavigation, getSettings } from "@/lib/cms";
+import { Analytics } from "@/components/marketing/Analytics";
+import { SITE_URL, isProductionSite } from "@/lib/seo";
 import { draftMode } from "next/headers";
 import type { NavLink } from "@/content/navigation";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "SideKick CRM | One Platform for Service Businesses",
@@ -31,6 +32,20 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.ico", apple: "/brand/apple-touch-icon.png" },
 };
 
+/** Verification codes and the owner's site-wide noindex switch come from SideKick CMS Site Settings. */
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings();
+  const v = s.verification ?? {};
+  const other: Record<string, string> = {};
+  if (v.bing) other["msvalidate.01"] = v.bing;
+  if (v.baidu) other["baidu-site-verification"] = v.baidu;
+  return {
+    ...baseMetadata,
+    ...(v.google || v.yandex || Object.keys(other).length ? { verification: { google: v.google ?? undefined, yandex: v.yandex ?? undefined, other } } : {}),
+    ...(s.siteNoindex ? { robots: { index: false, follow: false } } : {}),
+  };
+}
+
 export const viewport: Viewport = {
   themeColor: "#002052",
   width: "device-width",
@@ -41,7 +56,7 @@ const links = (items?: { label?: string | null; href?: string | null; descriptio
   (items ?? []).filter((l) => l.label && l.href).map((l) => ({ label: l.label!, href: l.href!, description: l.description ?? undefined, icon: l.icon ?? undefined }));
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [nav, preview] = await Promise.all([getNavigation(), draftMode()]);
+  const [nav, preview, settings] = await Promise.all([getNavigation(), draftMode(), getSettings()]);
   const headerNav = {
     product: links(nav.product),
     industries: links(nav.industries),
@@ -65,6 +80,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <MotionProvider />
         <SideKickPet />
         <Assistant />
+        {isProductionSite() && settings.analytics?.enabled && <Analytics ga4={settings.analytics.ga4MeasurementId} gtm={settings.analytics.gtmContainerId} />}
       </body>
     </html>
   );

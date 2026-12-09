@@ -6,6 +6,7 @@ import { BrandLogo, type Brand } from "@/components/marketing/BrandLogo";
 import { getPage } from "@/lib/cms";
 import { content, faqItems, type Section } from "@/lib/cms-section";
 import { pageMetadata } from "@/lib/seo";
+import { faqPage, JsonLd } from "@/lib/jsonld";
 import s from "./mcp.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -195,6 +196,8 @@ export default async function McpGuidePage() {
           </div>
         </div>
       </section>
+
+      {!!c.faqs?.length && <JsonLd data={faqPage(faqItems(c.faqs))} />}
 
       <FAQ items={faqItems(c.faqs)} title={c.faqTitle ?? undefined} />
 

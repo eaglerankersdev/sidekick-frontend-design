@@ -5,6 +5,7 @@ import { ArrowRight, Gift, ShieldCheck, ThumbsUp, Users } from "lucide-react";
 import { getPage } from "@/lib/cms";
 import { content, faqItems, type Section } from "@/lib/cms-section";
 import { pageMetadata } from "@/lib/seo";
+import { faqPage, JsonLd } from "@/lib/jsonld";
 import { PageHero, FAQ, CTASection, ctaProps } from "@/components/marketing/ui";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -102,6 +103,8 @@ export default async function ReferralsPage() {
           </ol>
         </div>
       </section>
+
+      {!!c.faqs?.length && <JsonLd data={faqPage(faqItems(c.faqs))} />}
 
       <FAQ items={faqItems(c.faqs)} title={c.faqTitle ?? undefined} />
 

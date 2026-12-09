@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getShared } from "@/lib/cms";
+import { NotFoundBeacon } from "@/components/marketing/NotFoundBeacon";
 
 export default async function NotFound() {
   const { notFound: c } = await getShared();
   const [first, ...rest] = c.ctas ?? [];
   return (
     <section className="section" style={{ minHeight: "60vh", display: "grid", placeItems: "center", textAlign: "center" }}>
+      <NotFoundBeacon />
       <div className="container" style={{ maxWidth: 640 }}>
         <span className="eyebrow" style={{ justifyContent: "center" }}>{c.eyebrow}</span>
         <h1 style={{ fontSize: "var(--fs-h1)" }}>{c.title}</h1>

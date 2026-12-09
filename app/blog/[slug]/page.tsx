@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { authorsOf, formatDate, PostMeta, PostRows, primaryCategory } from "@/components/blog/PostList";
 import { Breadcrumbs, CTASection, FAQ, ctaProps } from "@/components/marketing/ui";
@@ -11,7 +10,8 @@ import type { Media, Post, Tag } from "@/lib/cms-types";
 import { absolute, breadcrumbList, faqPage, JsonLd } from "@/lib/jsonld";
 import { mediaUrl } from "@/lib/media";
 import { outline, RichText } from "@/lib/richtext";
-import { pageMetadata } from "@/lib/seo";
+import { resolveMissing } from "@/lib/missing";
+import { seoFor } from "@/lib/seo-server";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,16 +26,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPost((await params).slug);
   if (!post) return {};
-  const meta = pageMetadata(post.meta ?? { title: post.title, description: post.excerpt }, `/blog/${post.slug}`);
+  const meta = await seoFor({ ...post.meta, description: post.meta?.description ?? post.excerpt }, `/blog/${post.slug}`, post.title, { kind: "posts" });
   const image = mediaUrl(post.featuredImage as Media, "feature");
   return {
     ...meta,
-    title: post.meta?.title ?? post.title,
-    description: post.meta?.description ?? post.excerpt,
     openGraph: {
       type: "article",
-      title: post.meta?.title ?? post.title,
-      description: post.meta?.description ?? post.excerpt,
+      title: post.meta?.ogTitle ?? (meta.title as string | undefined) ?? post.title,
+      description: post.meta?.ogDescription ?? post.meta?.description ?? post.excerpt,
       publishedTime: post.publishedDate ?? undefined,
       modifiedTime: post.updatedDate ?? post.publishedDate ?? undefined,
       authors: authorsOf(post).map((a) => a.name),
@@ -53,9 +51,10 @@ async function related(post: Post) {
 }
 
 export default async function PostPage({ params }: Props) {
-  const post = await getPost((await params).slug);
+  const { slug } = await params;
+  const post = await getPost(slug);
   const index = await findPage("blog");
-  if (!post || !index) notFound();
+  if (!post || !index) return resolveMissing(`/blog/${slug}`);
   const category = primaryCategory(post);
   const authors = authorsOf(post);
   const toc = outline(post.content as never);

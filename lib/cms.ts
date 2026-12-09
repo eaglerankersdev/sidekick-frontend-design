@@ -1,5 +1,5 @@
 import { draftMode } from "next/headers";
-import type { Author, CaseStudy, Category, Feature, Industry, Integration, LandingPage, Navigation, Page, Post, SharedSection, Testimonial } from "./cms-types";
+import type { Author, CaseStudy, Category, Feature, Industry, Integration, LandingPage, Navigation, Page, Post, SharedSection, SiteSetting, Testimonial } from "./cms-types";
 
 /**
  * Read-only client for SideKick CMS. Published content is cached under tags the CMS refreshes on publish
@@ -127,4 +127,22 @@ export async function findPage<K extends NonNullable<Page["template"]>>(template
 export async function landingPaths() {
   const { docs } = await cms<List<{ path: string }>>("landing-pages", { limit: "1000", depth: "0", "select[path]": "true" }, ["landing-pages"]);
   return new Set(docs.map((d) => d.path));
+}
+
+type Redirect = { from: string; to?: string | null; type: string };
+/** All redirects as one cached list (refreshed by the CMS on every redirect change). */
+export async function redirectMap() {
+  const { docs } = await cms<List<Redirect>>("redirects", { limit: "5000", depth: "0", pagination: "false" }, ["redirects"]);
+  return new Map(docs.map((r) => [r.from, r]));
+}
+
+export const getSettings = () => cms<SiteSetting>("globals/site-settings", { depth: "1" }, ["settings"]);
+
+type SitemapDoc = { id: number | string; categories?: (number | string)[] | null; authors?: (number | string)[] | null; slug?: string; path?: string; template?: string; updatedAt: string; updatedDate?: string | null; publishedDate?: string | null; hasPage?: boolean | null; noindex?: boolean | null; legal?: { approvalReference?: string | null } | null; meta?: { noindex?: boolean | null; excludeFromSitemap?: boolean | null } | null };
+/** Published documents of a collection with only the fields the sitemap needs. */
+export async function sitemapDocs(collection: string) {
+  const select = ["slug", "path", "template", "categories", "authors", "updatedAt", "updatedDate", "publishedDate", "hasPage", "noindex", "legal", "meta"];
+  const params: Record<string, string> = { limit: "5000", depth: "0", pagination: "false" };
+  select.forEach((f) => (params[`select[${f}]`] = "true"));
+  return (await cms<List<SitemapDoc>>(collection, params, [collection, "sitemap"])).docs;
 }

@@ -6,6 +6,7 @@ import type { Feature, SharedSection } from "@/lib/cms-types";
 import { PageHero, SectionList, CTASection, Guardrail, FAQ } from "./ui";
 import type { CrmScreenName } from "./CrmScreen";
 import { TimelineMock, Phone, JobPhoneMock, Browser, PreviewLabel } from "@/components/mocks/Mocks";
+import { breadcrumbList, faqPage, JsonLd } from "@/lib/jsonld";
 import s from "./FeatureDetailPage.module.css";
 
 function Visual({ f }: { f: Feature }) {
@@ -36,6 +37,7 @@ export function FeatureDetailPage({ feature: f, all, shared }: { feature: Featur
   const sections = (f.sections ?? []).map((sec) => ({ title: sec.title, body: sec.body, note: sec.note ?? undefined, bullets: sec.bullets?.length ? sec.bullets.map((b) => b.text) : undefined }));
   return (
     <>
+      <JsonLd data={[breadcrumbList([{ name: "Home", path: "/" }, { name: "Features", path: "/features" }, { name: f.eyebrow, path: `/features/${f.slug}` }]), ...(f.faqs?.length ? [faqPage(f.faqs)] : [])]} />
       <PageHero
         breadcrumbs={[{ label: "Features", href: "/features" }, { label: f.eyebrow }]}
         eyebrow={f.eyebrow}

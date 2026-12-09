@@ -4,14 +4,14 @@ import { PostRows } from "@/components/blog/PostList";
 import { PageHero } from "@/components/marketing/ui";
 import { findPage, getCategory, listPosts } from "@/lib/cms";
 import { breadcrumbList, JsonLd } from "@/lib/jsonld";
-import { pageMetadata } from "@/lib/seo";
+import { seoFor } from "@/lib/seo-server";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = await getCategory((await params).slug);
   if (!category) return {};
-  return pageMetadata(category.meta ?? { title: `${category.title} | SideKick CRM Blog`, description: category.description }, `/blog/category/${category.slug}`, { noindex: !!category.noindex });
+  return seoFor({ ...category.meta, description: category.meta?.description ?? category.description }, `/blog/category/${category.slug}`, category.title, { noindex: !!category.noindex, kind: "categories" });
 }
 
 export default async function CategoryPage({ params }: Props) {

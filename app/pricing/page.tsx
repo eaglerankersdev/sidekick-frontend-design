@@ -9,6 +9,7 @@ import { btnGhost, btnPrimary, section, wrap } from "@/components/marketing/tw";
 import { getPage } from "@/lib/cms";
 import { content, faqItems, type Section } from "@/lib/cms-section";
 import { pageMetadata } from "@/lib/seo";
+import { faqPage, JsonLd } from "@/lib/jsonld";
 import { getPricing, pricingVisible } from "@/lib/pricing";
 
 // Always render on request: a build-time API hiccup must not freeze "prices unavailable" into the page.
@@ -142,6 +143,8 @@ export default async function PricingPage() {
           </p>
         </div>
       </section>
+
+      {!!c.faqs?.length && <JsonLd data={faqPage(faqItems(c.faqs))} />}
 
       <FAQ items={faqItems(c.faqs)} title={c.faqTitle ?? undefined} />
 

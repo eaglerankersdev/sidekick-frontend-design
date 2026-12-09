@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 import { PageHero, FAQ } from "@/components/marketing/ui";
 import { DemoLeadForm } from "@/components/marketing/DemoLeadForm";
 import { section, textLink, wrap } from "@/components/marketing/tw";
+import { faqPage, JsonLd } from "@/lib/jsonld";
 import { parsePlanKey } from "@/lib/pricing";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -79,6 +80,8 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           </aside>
         </div>
       </section>
+
+      {!!c.faqs?.length && <JsonLd data={faqPage(faqItems(c.faqs))} />}
 
       <FAQ items={faqItems(c.faqs)} title={c.faqTitle ?? undefined} />
     </>
