@@ -80,7 +80,7 @@ export function toView(s: SignupStatus): StatusView {
   return { state: "error" };
 }
 
-export type CheckoutField = "name" | "email" | "phone" | "businessName" | "acceptTerms";
+export type CheckoutField = "name" | "email" | "phone" | "businessName" | "acceptTerms" | "referralCode";
 
 export type CheckoutState =
   | { status: "idle" }
@@ -93,7 +93,14 @@ export const FIELD_MESSAGES: Record<CheckoutField, string> = {
   phone: "Please enter a phone number we can reach you on.",
   businessName: "Please enter your business name.",
   acceptTerms: "Please agree to the Terms and Privacy Policy to continue.",
+  referralCode: "This referral code can't be used for this signup. Check it with the person who shared it, or remove it to continue without one.",
 };
+
+/** P5-02: a referral code from a share link (`?ref=`), upper-cased; null when it isn't one. The API decides if it can be used. */
+export function parseRef(v: string | string[] | undefined | null): string | null {
+  const s = (Array.isArray(v) ? v[0] : v)?.trim() ?? "";
+  return /^[A-Za-z0-9]{8,16}$/.test(s) ? s.toUpperCase() : null;
+}
 
 export const CHECKOUT_MESSAGES = {
   fix: "Please fix the highlighted fields.",

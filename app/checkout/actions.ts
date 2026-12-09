@@ -11,6 +11,7 @@ import {
   FIELD_MESSAGES,
   SIGNUP_COOKIE_MAX_AGE,
   SIGNUP_COOKIE_PATH,
+  parseRef,
   createdSchema,
   issueFields,
   safeRedirectUrl,
@@ -28,6 +29,7 @@ export async function startCheckout(_prev: CheckoutState, formData: FormData): P
   const businessName = field("businessName");
   const acceptTerms = formData.get("acceptTerms") === "on";
   const addons = addonsPayload(parseAddons(formData));
+  const referralCode = parseRef(field("referralCode"));
   const sentKey = field("idempotencyKey");
   const idempotencyKey = UUID.test(sentKey) ? sentKey : randomUUID();
 
@@ -59,7 +61,7 @@ export async function startCheckout(_prev: CheckoutState, formData: FormData): P
         "Idempotency-Key": idempotencyKey,
         ...(clientIp ? { "x-sidekick-client-ip": clientIp } : {}),
       },
-      body: JSON.stringify({ planKey, name, email, phone, businessName, acceptTerms: true, ...(addons ? { addons } : {}) }),
+      body: JSON.stringify({ planKey, name, email, phone, businessName, acceptTerms: true, ...(addons ? { addons } : {}), ...(referralCode ? { referralCode } : {}) }),
       cache: "no-store",
       signal: AbortSignal.timeout(15_000),
     });

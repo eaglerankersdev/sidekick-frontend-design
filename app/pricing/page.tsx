@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Info, Layers3 } from "lucide-react";
+import { ArrowRight, Info, Layers3, UserPlus } from "lucide-react";
 import { PageHero, CTASection, FeatureStatusBadge, ctaProps } from "@/components/marketing/ui";
 import { FAQ } from "@/components/marketing/SiteFAQ";
 import { ResponsiveCarousel } from "@/components/marketing/ResponsiveCarousel";
@@ -12,6 +12,7 @@ import { content, faqItems, type Section } from "@/lib/cms-section";
 import { pageMetadata } from "@/lib/seo";
 import { faqPage, JsonLd } from "@/lib/jsonld";
 import { getPricing, pricingVisible } from "@/lib/pricing";
+import { parseRef } from "@/lib/signup";
 
 // Always render on request: a build-time API hiccup must not freeze "prices unavailable" into the page.
 export const dynamic = "force-dynamic";
@@ -27,7 +28,8 @@ type PricingCopy = Record<"hero" | "workspace" | "compare" | "providers" | "soon
 const providerIcons = [<BrandLogo key="s" brand="stripe" />, <BrandLogo key="e" brand="gmail" />, <BrandLogo key="c" brand="callrail" />];
 const providerStatus = ["stripeInvoices", "emailSender", "callRail"] as const;
 
-export default async function PricingPage() {
+export default async function PricingPage({ searchParams }: { searchParams: Promise<{ ref?: string | string[] }> }) {
+  const ref = parseRef((await searchParams).ref);
   const c = content(await getPage("pricing"), "pricing");
   const copy = c as unknown as PricingCopy;
   if (!pricingVisible()) return <PricingSoon copy={copy} />;
@@ -48,7 +50,15 @@ export default async function PricingPage() {
       {/* 1. Plans (live prices from the SideKick API) */}
       <section id="plans" aria-label="Plans" className={`${section} bg-white pt-10!`}>
         <div className={wrap}>
-          <PlanCards pricing={pricing} />
+          {ref ? (
+            <p role="status" className="mx-auto mb-8 flex max-w-[640px] items-start gap-2.5 rounded-md bg-ice px-4 py-3.5 text-navy [&>svg]:mt-0.5 [&>svg]:size-[18px] [&>svg]:shrink-0 [&>svg]:text-cobalt">
+              <UserPlus aria-hidden />
+              <span>
+                <b>A SideKick customer referred you.</b> Pick a plan and code {ref} goes with you to checkout.
+              </span>
+            </p>
+          ) : null}
+          <PlanCards pricing={pricing} referralCode={ref} />
           {pricing ? (
             <p className={fine}>
               <Info aria-hidden /> Prices in {pricing.currency.toUpperCase()}, billed monthly. Plans are bought and managed on the web.

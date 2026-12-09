@@ -25,7 +25,7 @@ export function WorkspaceBlocks({ n, onDark }: { n: number; onDark?: boolean }) 
   );
 }
 
-function PlanCard({ copy, plan, currency }: { copy: PlanCopy; plan?: LivePlan; currency?: string }) {
+function PlanCard({ copy, plan, currency, referralCode }: { copy: PlanCopy; plan?: LivePlan; currency?: string; referralCode?: string | null }) {
   const dark = !!copy.featured;
   const priced = plan && currency && isPurchasable(plan) ? formatMoney(plan.priceMinor!, currency) : null;
   const name = plan?.name ?? copy.name;
@@ -74,7 +74,7 @@ function PlanCard({ copy, plan, currency }: { copy: PlanCopy; plan?: LivePlan; c
       <div className="mt-6 grid gap-2.5">
         {priced ? (
           <>
-            <Link href={`/checkout?plan=${copy.key}`} className={dark ? btnLight : btnPrimary}>
+            <Link href={`/checkout?plan=${copy.key}${referralCode ? `&ref=${referralCode}` : ""}`} className={dark ? btnLight : btnPrimary}>
               Get started <ArrowRight aria-hidden />
             </Link>
             <Link href={`/contact?plan=${copy.key}`} className={dark ? btnOutlineLight : btnGhost}>
@@ -100,11 +100,11 @@ function PlanCard({ copy, plan, currency }: { copy: PlanCopy; plan?: LivePlan; c
   );
 }
 
-export function PlanCards({ pricing }: { pricing: Pricing | null }) {
+export function PlanCards({ pricing, referralCode = null }: { pricing: Pricing | null; referralCode?: string | null }) {
   return (
     <div className="grid items-stretch gap-5 lg:grid-cols-3 lg:gap-6">
       {planCopy.map((copy) => (
-        <PlanCard key={copy.key} copy={copy} plan={pricing?.plans.find((p) => p.key === copy.key)} currency={pricing?.currency} />
+        <PlanCard key={copy.key} copy={copy} plan={pricing?.plans.find((p) => p.key === copy.key)} currency={pricing?.currency} referralCode={referralCode} />
       ))}
     </div>
   );
