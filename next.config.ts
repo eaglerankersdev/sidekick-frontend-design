@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return production ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
   },
+  // One address for search engines and visitors: www.sidekickgrp.com/<anything> → sidekickgrp.com/<anything>.
+  async redirects() {
+    return [{ source: "/:path*", has: [{ type: "host", value: "www.sidekickgrp.com" }], destination: "https://sidekickgrp.com/:path*", permanent: true }];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     // Local development only: the CMS runs on localhost. Production's CMS is public, so the SSRF guard stays on.
