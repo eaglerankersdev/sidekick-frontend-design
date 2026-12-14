@@ -7,7 +7,7 @@ import { BrandLogo, type Brand } from "@/components/marketing/BrandLogo";
 import { getPage } from "@/lib/cms";
 import { content, faqItems, type Section } from "@/lib/cms-section";
 import { pageMetadata } from "@/lib/seo";
-import { faqPage, JsonLd } from "@/lib/jsonld";
+import { faqPage, JsonLd, PageSchema } from "@/lib/jsonld";
 import s from "./mcp.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -74,10 +74,12 @@ function withCode(text: string) {
 }
 
 export default async function McpGuidePage() {
-  const c = content(await getPage("mcpGuide"), "mcpGuide");
+  const page = await getPage("mcpGuide");
+  const c = content(page, "mcpGuide");
   const { hero, before, connect, choose, can, cannot, lasts, disconnect, cta } = c as unknown as Record<string, Section>;
   return (
     <>
+      <PageSchema meta={page.meta} path="/integrations/mcp" name={page.title} />
       <PageHero
         breadcrumbs={[{ label: "Integrations", href: "/integrations" }, { label: "MCP connection guide" }]}
         eyebrow={hero.eyebrow ?? undefined}

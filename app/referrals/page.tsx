@@ -5,7 +5,7 @@ import { ArrowRight, Gift, ShieldCheck, ThumbsUp, Users } from "lucide-react";
 import { getPage } from "@/lib/cms";
 import { content, faqItems, type Section } from "@/lib/cms-section";
 import { pageMetadata } from "@/lib/seo";
-import { faqPage, JsonLd } from "@/lib/jsonld";
+import { faqPage, JsonLd, PageSchema } from "@/lib/jsonld";
 import { PageHero, CTASection, ctaProps } from "@/components/marketing/ui";
 import { FAQ } from "@/components/marketing/SiteFAQ";
 
@@ -22,13 +22,15 @@ const stepArt = [
 ];
 
 export default async function ReferralsPage() {
-  const c = content(await getPage("referrals"), "referrals");
+  const page = await getPage("referrals");
+  const c = content(page, "referrals");
   const { hero, benefits: benefitCopy, steps: stepCopy, cta } = c as unknown as Record<string, Section>;
   const [primary, secondary] = hero.ctas ?? [];
   const benefits = (benefitCopy.items ?? []).map((b, i) => ({ icon: benefitIcons[i] ?? Gift, title: b.title, body: b.body }));
   const steps = (stepCopy.items ?? []).map((st, i) => ({ ...stepArt[i % stepArt.length], title: st.title, body: st.body }));
   return (
     <>
+      <PageSchema meta={page.meta} path="/referrals" name={page.title} />
       <PageHero
         eyebrow={hero.eyebrow ?? undefined}
         title={hero.title ?? ""}

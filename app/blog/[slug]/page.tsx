@@ -7,7 +7,7 @@ import { FAQ } from "@/components/marketing/SiteFAQ";
 import { findPage, getPost, getShared, listPosts } from "@/lib/cms";
 import type { Section } from "@/lib/cms-section";
 import type { Media, Post, Tag } from "@/lib/cms-types";
-import { absolute, breadcrumbList, faqPage, JsonLd } from "@/lib/jsonld";
+import { absolute, articleType, breadcrumbList, crumbName, faqPage, JsonLd } from "@/lib/jsonld";
 import { mediaUrl } from "@/lib/media";
 import { outline, RichText } from "@/lib/richtext";
 import { resolveMissing } from "@/lib/missing";
@@ -64,7 +64,7 @@ export default async function PostPage({ params }: Props) {
   const faqs = (post.faqs ?? []).map(({ q, a }) => ({ q, a }));
   const tags = (post.tags ?? []).filter((t): t is Tag => typeof t === "object" && t !== null);
   const cta = (post.cta?.title ? post.cta : (index.blog as unknown as { cta?: Section })?.cta) as Section | undefined;
-  const crumbs = [{ name: "Blog", path: "/blog" }, ...(category ? [{ name: category.title, path: `/blog/category/${category.slug}` }] : []), { name: post.title, path: `/blog/${post.slug}` }];
+  const crumbs = [{ name: "Blog", path: "/blog" }, ...(category ? [{ name: category.title, path: `/blog/category/${category.slug}` }] : []), { name: crumbName(post.meta, post.title), path: `/blog/${post.slug}` }];
 
   return (
     <>
@@ -72,7 +72,7 @@ export default async function PostPage({ params }: Props) {
         data={[
           {
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": articleType(post.meta),
             headline: post.title,
             description: post.meta?.description ?? post.excerpt ?? undefined,
             mainEntityOfPage: absolute(`/blog/${post.slug}`),

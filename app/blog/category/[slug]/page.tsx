@@ -4,7 +4,7 @@ import { BlogTopics } from "@/components/blog/BlogTopics";
 import { PostGrid } from "@/components/blog/PostList";
 import { PageHero } from "@/components/marketing/ui";
 import { blogTopics, findPage, getCategory, getShared, listPosts } from "@/lib/cms";
-import { breadcrumbList, JsonLd } from "@/lib/jsonld";
+import { breadcrumbList, crumbName, JsonLd } from "@/lib/jsonld";
 import { seoFor } from "@/lib/seo-server";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -23,8 +23,8 @@ export default async function CategoryPage({ params }: Props) {
   if (posts.totalDocs === 0) notFound();
   return (
     <>
-      <JsonLd data={breadcrumbList([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: category.title, path: `/blog/category/${category.slug}` }])} />
-      <PageHero breadcrumbs={[{ label: "Blog", href: "/blog" }, { label: category.title }]} title={category.title} intro={category.description ?? ""} />
+      <JsonLd data={breadcrumbList([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: crumbName(category.meta, category.title), path: `/blog/category/${category.slug}` }])} />
+      <PageHero breadcrumbs={[{ label: "Blog", href: "/blog" }, { label: crumbName(category.meta, category.title) }]} title={category.title} intro={category.description ?? ""} />
       <BlogTopics categories={topics} active={category.slug} allLabel={shared?.labels?.blogAll ?? undefined} />
       <section className="section section--white" style={{ paddingTop: 40 }}>
         <div className="container">

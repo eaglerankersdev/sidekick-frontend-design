@@ -10,6 +10,7 @@ import { content, type Section } from "@/lib/cms-section";
 import { industryCardImage, OTHER_SERVICES } from "@/lib/media";
 import { pageMetadata } from "@/lib/seo";
 import s from "./industries.module.css";
+import { PageSchema } from "@/lib/jsonld";
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata((await getPage("industriesOverview")).meta, "/industries");
@@ -24,6 +25,7 @@ export default async function IndustriesPage() {
   const [primary, secondary] = hero.ctas ?? [];
   return (
     <>
+      <PageSchema meta={page.meta} path="/industries" name={page.title} />
       <PageHero
         eyebrow={hero.eyebrow ?? undefined}
         title={hero.title ?? ""}

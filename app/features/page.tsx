@@ -8,7 +8,7 @@ import { Browser } from "@/components/mocks/Mocks";
 import { getPage } from "@/lib/cms";
 import { content, faqItems, type Section } from "@/lib/cms-section";
 import { pageMetadata } from "@/lib/seo";
-import { faqPage, JsonLd } from "@/lib/jsonld";
+import { faqPage, JsonLd, PageSchema } from "@/lib/jsonld";
 import s from "./features.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,6 +21,7 @@ export default async function FeaturesPage() {
   const { hero, modules, modulesAcross, intake, workspaces, billing, billingInvoice, team, more, cta } = c as unknown as Record<string, Section>;
   return (
     <>
+      <PageSchema meta={page.meta} path="/features" name={page.title} />
       <PageHero
         eyebrow={hero.eyebrow ?? undefined}
         title={hero.title ?? ""}

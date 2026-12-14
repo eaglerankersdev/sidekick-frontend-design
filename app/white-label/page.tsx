@@ -7,7 +7,7 @@ import { BrandPreview } from "@/components/marketing/BrandPreview";
 import { getPage } from "@/lib/cms";
 import { content, faqItems, type Section } from "@/lib/cms-section";
 import { pageMetadata } from "@/lib/seo";
-import { faqPage, JsonLd } from "@/lib/jsonld";
+import { faqPage, JsonLd, PageSchema } from "@/lib/jsonld";
 import s from "./white-label.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -17,10 +17,12 @@ export async function generateMetadata(): Promise<Metadata> {
 const pillarIcons = [<Users key="u" />, <Database key="d" />, <Handshake key="h" />, <Server key="s" />];
 
 export default async function WhiteLabelPage() {
-  const c = content(await getPage("whiteLabel"), "whiteLabel");
+  const page = await getPage("whiteLabel");
+  const c = content(page, "whiteLabel");
   const { hero, meaning, pillars, preview, cta } = c as unknown as Record<string, Section>;
   return (
     <>
+      <PageSchema meta={page.meta} path="/white-label" name={page.title} />
       <PageHero
         eyebrow={hero.eyebrow ?? undefined}
         title={hero.title ?? ""}

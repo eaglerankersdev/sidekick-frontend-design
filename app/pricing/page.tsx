@@ -10,7 +10,7 @@ import { btnGhost, btnPrimary, section, wrap } from "@/components/marketing/tw";
 import { getPage } from "@/lib/cms";
 import { content, faqItems, type Section } from "@/lib/cms-section";
 import { pageMetadata } from "@/lib/seo";
-import { faqPage, JsonLd } from "@/lib/jsonld";
+import { faqPage, JsonLd, PageSchema } from "@/lib/jsonld";
 import { getPricing, pricingVisible } from "@/lib/pricing";
 import { parseRef } from "@/lib/signup";
 
@@ -30,7 +30,8 @@ const providerStatus = ["stripeInvoices", "emailSender", "callRail"] as const;
 
 export default async function PricingPage({ searchParams }: { searchParams: Promise<{ ref?: string | string[] }> }) {
   const ref = parseRef((await searchParams).ref);
-  const c = content(await getPage("pricing"), "pricing");
+  const page = await getPage("pricing");
+  const c = content(page, "pricing");
   const copy = c as unknown as PricingCopy;
   if (!pricingVisible()) return <PricingSoon copy={copy} referralCode={ref} />;
   const pricing = await getPricing();
@@ -38,6 +39,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
+      <PageSchema meta={page.meta} path="/pricing" name={page.title} />
       <PageHero
         eyebrow={hero.eyebrow ?? undefined}
         title={hero.title ?? ""}
