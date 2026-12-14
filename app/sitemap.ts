@@ -29,5 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Archive pages exist only while they list at least one published article.
   const usedCategories = new Set(posts.flatMap((p) => (p.categories ?? []).map(String)));
   for (const d of categories.filter((c) => usedCategories.has(String(c.id)) && !c.noindex && indexable(c))) out.push(entry(`/blog/category/${d.slug}`, d.updatedAt, 0.4));
+  // Coded help page (not in the CMS): the public account-deletion URL the app stores link to.
+  out.push({ url: `${SITE_URL}/delete-account`, priority: 0.3 });
   return out;
 }

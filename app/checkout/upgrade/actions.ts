@@ -2,6 +2,7 @@
 
 import { randomUUID } from "node:crypto";
 import { cookies, headers } from "next/headers";
+import { siteApi as api, type Api } from "@/lib/site-api";
 import { ADDON_LIMITS, clampQty } from "@/lib/addons";
 import { EMAIL, UUID } from "@/lib/inquiry";
 import { parsePlanKey, type PlanKey } from "@/lib/pricing";
@@ -22,35 +23,6 @@ import {
 } from "@/lib/upgrade";
 
 type Fail = { ok: false; error: string; expired?: boolean; field?: "email" | "code" };
-
-type Api = { status: number; body: unknown } | null;
-
-/** One call to the SideKick API with the site token, the visitor's IP and, when given, the account token. Null = not reachable. */
-async function api(path: string, init: { body?: unknown; key?: string; account?: string; method?: string }): Promise<Api | "unconfigured"> {
-  const base = process.env.SIDEKICK_API_URL;
-  const token = process.env.SIDEKICK_SITE_TOKEN;
-  if (!base || !token) return "unconfigured";
-  const clientIp = ((await headers()).get("x-forwarded-for") ?? "").split(",")[0].trim();
-  try {
-    const res = await fetch(`${base.replace(/\/+$/, "")}${path}`, {
-      method: init.method ?? "POST",
-      headers: {
-        accept: "application/json",
-        authorization: `Bearer ${token}`,
-        ...(init.body !== undefined ? { "content-type": "application/json" } : {}),
-        ...(init.key ? { "Idempotency-Key": init.key } : {}),
-        ...(init.account ? { "x-sidekick-account-token": init.account } : {}),
-        ...(clientIp ? { "x-sidekick-client-ip": clientIp } : {}),
-      },
-      body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
-      cache: "no-store",
-      signal: AbortSignal.timeout(15_000),
-    });
-    return { status: res.status, body: await res.json().catch(() => null) };
-  } catch {
-    return null;
-  }
-}
 
 const common = (r: Api | "unconfigured"): Fail => {
   if (r === "unconfigured" || r?.status === 503) return { ok: false, error: M.unavailable };
