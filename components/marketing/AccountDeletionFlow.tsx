@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useTransition } from "react";
-import { AlertCircle, AlertTriangle, Check, CheckCircle2, Loader2, Mail, RotateCcw, Trash2 } from "lucide-react";
+import { AlertCircle, AlertTriangle, Check, CheckCircle2, Loader2, Mail, MailCheck, RotateCcw, Trash2 } from "lucide-react";
 import { confirmDeletion, requestDeletionCode, verifyDeletionCode } from "@/app/delete-account/actions";
 import { DELETION_CONFIRMATION } from "@/lib/account-deletion";
 import { RESEND_AFTER_S } from "@/lib/upgrade";
@@ -287,7 +287,9 @@ function CodeStep({
       if (r.ok) return onVerified(r.email);
       if (r.expired) return onExpired(r.error);
       setFail(r);
-      inputRef.current?.select();
+      // A wrong code clears so the person can simply type the right one; the error stays until they do.
+      if (r.field === "code") setCode("");
+      inputRef.current?.focus();
     });
   };
 
@@ -302,37 +304,34 @@ function CodeStep({
       }}
     >
       <div className="grid gap-2">
+        <span aria-hidden className="mb-1 grid size-12 place-items-center rounded-full bg-ice text-cobalt [&>svg]:size-[22px]">
+          <MailCheck />
+        </span>
         <h2 id={`${id}-h`} ref={headingRef} tabIndex={-1} className={h2}>
-          Check your email
+          Enter the code we emailed you
         </h2>
         <p role="status" className="text-navy">
-          If <strong className="break-all">{email.trim()}</strong> has a SideKick account, we sent it a 6-digit code.
+          If <strong className="break-all">{email.trim()}</strong> has a SideKick account, a 6-digit code is on its way.
           {minutes ? ` It works for about ${minutes} minutes.` : ""}
         </p>
       </div>
       {fail && fail.field !== "code" && <Alert>{fail.error}</Alert>}
-      <div className="grid gap-1.5">
+      <div className="grid gap-2">
         <label htmlFor={`${id}-code`} className="text-[0.92rem] font-bold">
           6-digit code
         </label>
-        <input
-          ref={inputRef}
+        <CodeBoxes
           id={`${id}-code`}
-          name="code"
-          autoComplete="one-time-code"
-          inputMode="numeric"
-          autoFocus
+          inputRef={inputRef}
           value={code}
-          onChange={(e) => {
-            // Accepts pasted codes with spaces or dashes; submits on the sixth digit.
-            const digits = e.target.value.replace(/\D/g, "").slice(0, 6);
+          invalid={fail?.field === "code"}
+          busy={pending}
+          describedBy={fail?.field === "code" ? `${id}-err` : undefined}
+          onChange={(digits) => {
             setCode(digits);
-            if (fail?.field === "code") setFail(null);
+            if (fail?.field === "code" && digits) setFail(null);
             if (digits.length === 6 && digits !== code) verify(digits);
           }}
-          aria-invalid={fail?.field === "code"}
-          aria-describedby={fail?.field === "code" ? `${id}-err` : undefined}
-          className={`${input} max-w-[16rem] text-center text-2xl tracking-[0.4em] tabular-nums`}
         />
         {fail?.field === "code" && <FieldError id={`${id}-err`}>{fail.error}</FieldError>}
       </div>
@@ -458,5 +457,86 @@ function ConfirmStep({
         Keep my account
       </button>
     </form>
+  );
+}
+
+/**
+ * Six code boxes drawn over ONE real input, so paste, email/SMS code autofill, password managers, backspace and screen
+ * readers all behave natively. The boxes are presentation only.
+ */
+function CodeBoxes({
+  id,
+  inputRef,
+  value,
+  invalid,
+  busy,
+  describedBy,
+  onChange,
+}: {
+  id: string;
+  inputRef: React.RefObject<HTMLInputElement | null>;
+  value: string;
+  invalid: boolean;
+  busy: boolean;
+  describedBy?: string;
+  onChange: (digits: string) => void;
+}) {
+  const [focused, setFocused] = useState(true);
+  const active = Math.min(value.length, 5);
+  return (
+    <div className="relative w-full" onClick={() => inputRef.current?.focus()}>
+      <input
+        ref={inputRef}
+        id={id}
+        name="code"
+        autoComplete="one-time-code"
+        inputMode="numeric"
+        pattern="[0-9]*"
+        maxLength={6}
+        autoFocus
+        spellCheck={false}
+        value={value}
+        readOnly={busy}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        onChange={(e) => onChange(e.target.value.replace(/\D/g, "").slice(0, 6))}
+        // Keeps the caret at the end so typing always fills the next box.
+        onSelect={(e) => {
+          const el = e.currentTarget;
+          if (el.selectionStart !== el.value.length) el.setSelectionRange(el.value.length, el.value.length);
+        }}
+        aria-invalid={invalid}
+        aria-describedby={describedBy}
+        className="absolute inset-0 z-10 size-full cursor-text appearance-none border-0 bg-transparent text-transparent caret-transparent outline-none! selection:bg-transparent selection:text-transparent"
+      />
+      <div aria-hidden className="grid grid-cols-6 gap-2 sm:gap-2.5">
+        {Array.from({ length: 6 }, (_, i) => {
+          const digit = value[i];
+          const current = focused && !busy && i === active && (value.length < 6 || i === 5);
+          return (
+            <span
+              key={i}
+              className={
+                "relative grid aspect-[5/6] min-h-14 place-items-center rounded-btn border-[1.5px] text-[1.6rem] font-bold text-navy tabular-nums transition-[border-color,background-color,box-shadow] duration-150 " +
+                (invalid
+                  ? "border-danger bg-danger-bg"
+                  : current
+                    ? "border-cobalt bg-white shadow-[0_0_0_4px_rgb(0_98_253/0.14)]"
+                    : digit
+                      ? "border-line-strong bg-white"
+                      : "border-line bg-canvas")
+              }
+            >
+              {digit ?? (current ? <span className="h-7 w-0.5 animate-pulse rounded-full bg-cobalt motion-reduce:animate-none" /> : "")}
+            </span>
+          );
+        })}
+      </div>
+      {busy && (
+        <div className="absolute inset-0 z-20 grid place-items-center rounded-btn bg-white/70">
+          <Loader2 aria-hidden className="size-6 animate-spin text-cobalt motion-reduce:animate-none" />
+        </div>
+      )}
+    </div>
   );
 }
