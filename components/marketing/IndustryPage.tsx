@@ -10,7 +10,7 @@ import { NavIcon } from "./NavIcon";
 import { PointIcon } from "./PointIcon";
 import { Browser, PreviewLabel } from "@/components/mocks/Mocks";
 import { CrmScreen, type CrmScreenName } from "./CrmScreen";
-import { breadcrumbList, faqPage, JsonLd } from "@/lib/jsonld";
+import { breadcrumbList, crumbName, faqPage, JsonLd, PageSchema } from "@/lib/jsonld";
 import s from "./IndustryPage.module.css";
 
 const media = (v: unknown) => (v && typeof v === "object" ? (v as Media) : null);
@@ -95,9 +95,10 @@ export function IndustryPage({ industry: ind, all }: { industry: Industry; all: 
 
   return (
     <>
-      <JsonLd data={[breadcrumbList([{ name: "Home", path: "/" }, { name: "Industries", path: "/industries" }, { name: ind.name, path: `/industries/${ind.slug}` }]), ...(ind.faqs?.length ? [faqPage(ind.faqs)] : [])]} />
+      <PageSchema meta={ind.meta} path={`/industries/${ind.slug}`} name={`${ind.name} CRM`} />
+      <JsonLd data={[breadcrumbList([{ name: "Home", path: "/" }, { name: "Industries", path: "/industries" }, { name: crumbName(ind.meta, ind.name), path: `/industries/${ind.slug}` }]), ...(ind.faqs?.length ? [faqPage(ind.faqs)] : [])]} />
       <PageHero
-        breadcrumbs={[{ label: "Industries", href: "/industries" }, { label: ind.name }]}
+        breadcrumbs={[{ label: "Industries", href: "/industries" }, { label: crumbName(ind.meta, ind.name) }]}
         eyebrow={or(ind.heroEyebrow, `${ind.name} CRM`) ?? undefined}
         title={ind.heroTitle}
         accent={ind.heroAccent ?? undefined}

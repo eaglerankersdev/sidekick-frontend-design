@@ -8,6 +8,7 @@ import { content, type Section } from "@/lib/cms-section";
 import { pageMetadata } from "@/lib/seo";
 import s from "./integrations.module.css";
 import { BrandLogo, BrandBadge, type Brand } from "@/components/marketing/BrandLogo";
+import { PageSchema } from "@/lib/jsonld";
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata((await getPage("integrationsOverview")).meta, "/integrations");
@@ -29,6 +30,7 @@ export default async function IntegrationsPage() {
   const { hero, cards: cardsCopy, cta } = content(page, "integrationsOverview") as unknown as Record<string, Section>;
   return (
     <>
+      <PageSchema meta={page.meta} path="/integrations" name={page.title} />
       <PageHero
         eyebrow={hero.eyebrow ?? undefined}
         title={hero.title ?? ""}

@@ -19,7 +19,7 @@ import { pricingVisible } from "@/lib/pricing";
 import { getPage, getShared, listIndustries, listTestimonials } from "@/lib/cms";
 import { content, type Section } from "@/lib/cms-section";
 import { pageMetadata } from "@/lib/seo";
-import { absolute, JsonLd } from "@/lib/jsonld";
+import { absolute, JsonLd, PageSchema } from "@/lib/jsonld";
 import { getSettings } from "@/lib/cms";
 import { mediaUrl } from "@/lib/media";
 import type { Media } from "@/lib/cms-types";
@@ -38,6 +38,7 @@ export default async function HomePage() {
   const sameAs = (settings.socialProfiles ?? []).map((p) => p.url);
   return (
     <>
+      <PageSchema meta={page.meta} path="/" name={page.title} />
       <JsonLd
         data={[
           {

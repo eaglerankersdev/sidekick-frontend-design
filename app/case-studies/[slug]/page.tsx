@@ -5,7 +5,7 @@ import { FAQ } from "@/components/marketing/SiteFAQ";
 import { findPage, getCaseStudy } from "@/lib/cms";
 import type { Section } from "@/lib/cms-section";
 import type { Media, Testimonial } from "@/lib/cms-types";
-import { breadcrumbList, faqPage, JsonLd } from "@/lib/jsonld";
+import { breadcrumbList, crumbName, faqPage, JsonLd, PageSchema } from "@/lib/jsonld";
 import { mediaUrl } from "@/lib/media";
 import { RichText } from "@/lib/richtext";
 import { resolveMissing } from "@/lib/missing";
@@ -36,10 +36,11 @@ export default async function CaseStudyPage({ params }: Props) {
   ] as const;
   return (
     <>
-      <JsonLd data={[breadcrumbList([{ name: "Home", path: "/" }, { name: "Case studies", path: "/case-studies" }, { name: cs.title, path: `/case-studies/${cs.slug}` }]), ...(faqs.length ? [faqPage(faqs)] : [])]} />
+      <PageSchema meta={cs.meta} path={`/case-studies/${cs.slug}`} name={cs.title} />
+      <JsonLd data={[breadcrumbList([{ name: "Home", path: "/" }, { name: "Case studies", path: "/case-studies" }, { name: crumbName(cs.meta, cs.title), path: `/case-studies/${cs.slug}` }]), ...(faqs.length ? [faqPage(faqs)] : [])]} />
       <article>
         <header className="container pt-6">
-          <Breadcrumbs items={[{ label: "Case studies", href: "/case-studies" }, { label: cs.customer }]} />
+          <Breadcrumbs items={[{ label: "Case studies", href: "/case-studies" }, { label: crumbName(cs.meta, cs.customer) }]} />
           <div className="mt-8 max-w-[880px]">
             <p className="font-bold text-cobalt">{cs.customer}</p>
             <h1 className="mt-3 text-h1 leading-[1.06] font-bold text-navy text-balance">{cs.title}</h1>

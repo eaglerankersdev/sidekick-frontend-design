@@ -9,7 +9,7 @@ import { PageHero, SectionList, CTASection, Guardrail } from "./ui";
 import { FAQ } from "./SiteFAQ";
 import type { CrmScreenName } from "./CrmScreen";
 import { TimelineMock, Phone, JobPhoneMock, Browser, PreviewLabel } from "@/components/mocks/Mocks";
-import { breadcrumbList, faqPage, JsonLd } from "@/lib/jsonld";
+import { breadcrumbList, crumbName, faqPage, JsonLd, PageSchema } from "@/lib/jsonld";
 import s from "./FeatureDetailPage.module.css";
 
 function Visual({ f }: { f: Feature }) {
@@ -43,9 +43,10 @@ export function FeatureDetailPage({ feature: f, all, shared }: { feature: Featur
   const sections = (f.sections ?? []).map((sec) => ({ title: sec.title, body: sec.body, note: sec.note ?? undefined, bullets: sec.bullets?.length ? sec.bullets.map((b) => b.text) : undefined }));
   return (
     <>
-      <JsonLd data={[breadcrumbList([{ name: "Home", path: "/" }, { name: "Features", path: "/features" }, { name: f.eyebrow, path: `/features/${f.slug}` }]), ...(f.faqs?.length ? [faqPage(f.faqs)] : [])]} />
+      <PageSchema meta={f.meta} path={`/features/${f.slug}`} name={f.eyebrow} />
+      <JsonLd data={[breadcrumbList([{ name: "Home", path: "/" }, { name: "Features", path: "/features" }, { name: crumbName(f.meta, f.eyebrow), path: `/features/${f.slug}` }]), ...(f.faqs?.length ? [faqPage(f.faqs)] : [])]} />
       <PageHero
-        breadcrumbs={[{ label: "Features", href: "/features" }, { label: f.eyebrow }]}
+        breadcrumbs={[{ label: "Features", href: "/features" }, { label: crumbName(f.meta, f.eyebrow) }]}
         eyebrow={f.eyebrow}
         title={f.heroTitle}
         accent={f.heroAccent ?? undefined}

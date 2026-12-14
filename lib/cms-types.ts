@@ -38,6 +38,7 @@ export interface Config {
     redirects: Redirect;
     'not-found-hits': NotFoundHit;
     users: User;
+    'custom-roles': CustomRole;
     'service-accounts': ServiceAccount;
     'audit-log': AuditLog;
     reviews: Review;
@@ -65,6 +66,7 @@ export interface Config {
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     'not-found-hits': NotFoundHitsSelect<false> | NotFoundHitsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    'custom-roles': CustomRolesSelect<false> | CustomRolesSelect<true>;
     'service-accounts': ServiceAccountsSelect<false> | ServiceAccountsSelect<true>;
     'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
     reviews: ReviewsSelect<false> | ReviewsSelect<true>;
@@ -1380,9 +1382,28 @@ export interface User {
   id: number;
   name: string;
   /**
-   * Writers draft. SEO Executives optimise and submit. SEO Managers approve and publish.
+   * Writers draft. SEO Executives optimise and submit. SEO Specialists change only the SEO tab, redirects and images. SEO Managers approve, publish and schedule. Custom role: pick one you made under Custom roles.
    */
-  role?: ('admin' | 'seoManager' | 'seoExecutive' | 'writer' | 'designer') | null;
+  role?: ('admin' | 'seoManager' | 'seoExecutive' | 'seoSpecialist' | 'writer' | 'designer' | 'custom') | null;
+  /**
+   * Make or change roles under Administration → Custom roles.
+   */
+  customRole?: (number | null) | CustomRole;
+  permissions?:
+    | (
+        | 'editContent'
+        | 'editAnyContent'
+        | 'editSeo'
+        | 'publish'
+        | 'deleteContent'
+        | 'manageRedirects'
+        | 'editSeoSettings'
+        | 'uploadMedia'
+        | 'manageMedia'
+        | 'readReports'
+        | 'readAudit'
+      )[]
+    | null;
   /**
    * How dates are shown to you. Everything is stored in UTC.
    */
@@ -1408,6 +1429,74 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Make a role with exactly the access someone needs, then pick it for them in Team (Role → Custom role). Team management and protected settings always stay with owners.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "custom-roles".
+ */
+export interface CustomRole {
+  id: number;
+  /**
+   * e.g. Link builder, Blog editor, Freelance writer
+   */
+  name: string;
+  /**
+   * What this person does. Shown to owners only.
+   */
+  description?: string | null;
+  /**
+   * Everyone with a role can sign in and see drafts. Tick what else they may do.
+   */
+  can?: {
+    /**
+     * Create pages and articles and change the words.
+     */
+    editContent?: boolean | null;
+    /**
+     * Change pages and articles written by others.
+     */
+    editAnyContent?: boolean | null;
+    /**
+     * Titles, descriptions, social images and indexing. Page words stay read-only unless they can also edit drafts.
+     */
+    editSeo?: boolean | null;
+    /**
+     * Approve a version, publish it now or schedule it, and unpublish.
+     */
+    publish?: boolean | null;
+    /**
+     * Remove pages for good.
+     */
+    deleteContent?: boolean | null;
+    /**
+     * Send old addresses to new ones.
+     */
+    manageRedirects?: boolean | null;
+    /**
+     * SEO defaults, navigation and footer, shared sections.
+     */
+    editSeoSettings?: boolean | null;
+    /**
+     * Add images and PDFs to the Media Library.
+     */
+    uploadMedia?: boolean | null;
+    /**
+     * Edit and delete any image.
+     */
+    manageMedia?: boolean | null;
+    /**
+     * Content Health and search reports.
+     */
+    readReports?: boolean | null;
+    /**
+     * Who changed what, and when.
+     */
+    readAudit?: boolean | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
@@ -1427,6 +1516,8 @@ export interface Media {
    * Hidden from the public until unticked.
    */
   restricted?: boolean | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -2172,6 +2263,24 @@ export interface LandingPage {
         }[]
       | null;
   };
+  /**
+   * Optional. The full explanation for this search: headings (H2, H3), paragraphs, lists, tables, pictures and callouts. Shown after the benefits. The hero heading stays the only H1.
+   */
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   stepsTitle?: string | null;
   steps?:
     | {
@@ -2869,6 +2978,7 @@ export interface Review {
   approvedBy?: (number | null) | User;
   approvedAt?: string | null;
   publishAt?: string | null;
+  requestedPublishAt?: string | null;
   submittedBy?: (number | null) | User;
   note?: string | null;
   events?:
@@ -3082,6 +3192,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'custom-roles';
+        value: number | CustomRole;
       } | null)
     | ({
         relationTo: 'service-accounts';
@@ -4596,6 +4710,7 @@ export interface LandingPagesSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  content?: T;
   stepsTitle?: T;
   steps?:
     | T
@@ -4965,6 +5080,8 @@ export interface MediaSelect<T extends boolean = true> {
   category?: T;
   approved?: T;
   restricted?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -5054,6 +5171,8 @@ export interface NotFoundHitsSelect<T extends boolean = true> {
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
   role?: T;
+  customRole?: T;
+  permissions?: T;
   timeDisplay?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -5072,6 +5191,31 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "custom-roles_select".
+ */
+export interface CustomRolesSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  can?:
+    | T
+    | {
+        editContent?: T;
+        editAnyContent?: T;
+        editSeo?: T;
+        publish?: T;
+        deleteContent?: T;
+        manageRedirects?: T;
+        editSeoSettings?: T;
+        uploadMedia?: T;
+        manageMedia?: T;
+        readReports?: T;
+        readAudit?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -5122,6 +5266,7 @@ export interface ReviewsSelect<T extends boolean = true> {
   approvedBy?: T;
   approvedAt?: T;
   publishAt?: T;
+  requestedPublishAt?: T;
   submittedBy?: T;
   note?: T;
   events?:

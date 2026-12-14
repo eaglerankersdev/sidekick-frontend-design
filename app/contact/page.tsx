@@ -9,7 +9,7 @@ import { PageHero } from "@/components/marketing/ui";
 import { FAQ } from "@/components/marketing/SiteFAQ";
 import { DemoLeadForm } from "@/components/marketing/DemoLeadForm";
 import { section, textLink, wrap } from "@/components/marketing/tw";
-import { faqPage, JsonLd } from "@/lib/jsonld";
+import { faqPage, JsonLd, PageSchema } from "@/lib/jsonld";
 import { parsePlanKey } from "@/lib/pricing";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -35,11 +35,13 @@ function linkPrivacy(text: string) {
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ audience?: string; industry?: string; plan?: string | string[]; topic?: string }> }) {
   const sp = await searchParams;
-  const c = content(await getPage("contact"), "contact");
+  const page = await getPage("contact");
+  const c = content(page, "contact");
   const { hero, notes: notesCopy } = c as unknown as Record<string, Section>;
   const notes = (notesCopy.items ?? []).map((n, i) => ({ icon: noteIcons[i], title: n.title, body: linkPrivacy(n.body ?? "") }));
   return (
     <>
+      <PageSchema meta={page.meta} path="/contact" name={page.title} />
       <PageHero
         eyebrow={hero.eyebrow ?? undefined}
         title={hero.title ?? ""}

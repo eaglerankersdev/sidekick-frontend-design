@@ -6,6 +6,7 @@ import { blogTopics, findPage, getShared, listPosts } from "@/lib/cms";
 import type { Section } from "@/lib/cms-section";
 import { BlogTopics } from "./BlogTopics";
 import { LeadPost, PostGrid } from "./PostList";
+import { PageSchema } from "@/lib/jsonld";
 
 /** The blog lives only once its index page and at least one article are published. */
 export async function loadBlog(page: number) {
@@ -47,6 +48,7 @@ export async function BlogIndex({ page }: { page: number }) {
   const rest = page === 1 ? posts.docs.slice(1) : posts.docs;
   return (
     <>
+      <PageSchema meta={index.meta} path={page === 1 ? "/blog" : `/blog/page/${page}`} name={index.title} />
       <PageHero eyebrow={hero.eyebrow ?? undefined} title={hero.title ?? ""} accent={hero.accent ?? undefined} intro={hero.body ?? ""} />
       <BlogTopics categories={topics} active={null} allLabel={labels?.blogAll ?? undefined} />
 

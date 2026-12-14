@@ -7,6 +7,7 @@ import { getPage } from "@/lib/cms";
 import { content, type Section } from "@/lib/cms-section";
 import { pageMetadata } from "@/lib/seo";
 import s from "./about.module.css";
+import { PageSchema } from "@/lib/jsonld";
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata((await getPage("about")).meta, "/about");
@@ -16,10 +17,12 @@ const differentIcons = [<Layers3 key="l" />, <Smartphone key="s" />, <Workflow k
 const pathIcons = [<Building2 key="b" />, <Store key="s" />];
 
 export default async function AboutPage() {
-  const c = content(await getPage("about"), "about");
+  const page = await getPage("about");
+  const c = content(page, "about");
   const { hero, purpose, why, different, personality, paths, cta } = c as unknown as Record<string, Section>;
   return (
     <>
+      <PageSchema meta={page.meta} path="/about" name={page.title} />
       <PageHero
         eyebrow={hero.eyebrow ?? undefined}
         title={hero.title ?? ""}

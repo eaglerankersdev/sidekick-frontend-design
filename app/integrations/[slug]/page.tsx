@@ -5,7 +5,7 @@ import { FAQ } from "@/components/marketing/SiteFAQ";
 import { getIntegration } from "@/lib/cms";
 import type { Section } from "@/lib/cms-section";
 import type { Media } from "@/lib/cms-types";
-import { breadcrumbList, faqPage, JsonLd } from "@/lib/jsonld";
+import { breadcrumbList, crumbName, faqPage, JsonLd, PageSchema } from "@/lib/jsonld";
 import { mediaUrl } from "@/lib/media";
 import { resolveMissing } from "@/lib/missing";
 import { seoFor } from "@/lib/seo-server";
@@ -27,9 +27,10 @@ export default async function IntegrationPage({ params }: Props) {
   const faqs = (integration.faqs ?? []).map(({ q, a }) => ({ q, a }));
   return (
     <>
-      <JsonLd data={[breadcrumbList([{ name: "Home", path: "/" }, { name: "Integrations", path: "/integrations" }, { name: integration.title, path: `/integrations/${slug}` }]), ...(faqs.length ? [faqPage(faqs)] : [])]} />
+      <PageSchema meta={integration.meta} path={`/integrations/${slug}`} name={integration.title} />
+      <JsonLd data={[breadcrumbList([{ name: "Home", path: "/" }, { name: "Integrations", path: "/integrations" }, { name: crumbName(integration.meta, integration.title), path: `/integrations/${slug}` }]), ...(faqs.length ? [faqPage(faqs)] : [])]} />
       <PageHero
-        breadcrumbs={[{ label: "Integrations", href: "/integrations" }, { label: integration.title }]}
+        breadcrumbs={[{ label: "Integrations", href: "/integrations" }, { label: crumbName(integration.meta, integration.title) }]}
         eyebrow={hero.eyebrow ?? undefined}
         title={hero.title ?? integration.title}
         accent={hero.accent ?? undefined}

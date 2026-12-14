@@ -10,9 +10,10 @@ import { Browser } from "@/components/mocks/Mocks";
 import { getLandingPage, getShared, landingPaths } from "@/lib/cms";
 import type { Section } from "@/lib/cms-section";
 import type { Feature, Industry, LandingPage, Media, Testimonial } from "@/lib/cms-types";
-import { breadcrumbList, faqPage, JsonLd } from "@/lib/jsonld";
+import { breadcrumbList, crumbName, faqPage, JsonLd, PageSchema } from "@/lib/jsonld";
 import { mediaUrl } from "@/lib/media";
 import { resolveMissing } from "@/lib/missing";
+import { RichText } from "@/lib/richtext";
 import { seoFor } from "@/lib/seo-server";
 
 type Props = { params: Promise<{ path: string[] }> };
@@ -53,7 +54,8 @@ export default async function LandingPageRoute({ params }: Props) {
   const faqs = (page.faqs ?? []).map(({ q, a }) => ({ q, a }));
   return (
     <>
-      <JsonLd data={[breadcrumbList([{ name: "Home", path: "/" }, { name: page.title, path }]), ...(faqs.length ? [faqPage(faqs)] : [])]} />
+      <PageSchema meta={page.meta} path={path} name={page.title} />
+      <JsonLd data={[breadcrumbList([{ name: "Home", path: "/" }, { name: crumbName(page.meta, page.title), path }]), ...(faqs.length ? [faqPage(faqs)] : [])]} />
       <PageHero eyebrow={hero.eyebrow ?? undefined} title={hero.title ?? ""} accent={hero.accent ?? undefined} intro={hero.body ?? ""} actions={<HeroActions ctas={hero.ctas} />}>
         {image && imageSrc ? (
           <Image src={imageSrc} alt={image.alt} width={image.width ?? 1280} height={image.height ?? 800} priority sizes="(max-width: 960px) 92vw, 620px" className="block h-auto w-full rounded-[28px]" />
@@ -80,6 +82,14 @@ export default async function LandingPageRoute({ params }: Props) {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+      )}
+
+      {!!page.content?.root?.children?.length && (
+        <section className="section" aria-label={page.title}>
+          <div className="container">
+            <RichText data={page.content as never} className="mx-auto max-w-[70ch] text-[1.075rem] leading-[1.75]" />
           </div>
         </section>
       )}
