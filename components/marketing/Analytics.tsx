@@ -4,23 +4,28 @@ const GA4 = /^G-[A-Z0-9]{4,15}$/;
 const GTM = /^GTM-[A-Z0-9]{4,12}$/;
 
 /**
- * Google's official tags, built here from IDs only (re-validated), so nothing typed in the CMS can run as code.
- * Rendered only in production and only when an owner has switched analytics on.
+ * The tag loader as one inline script. A browser that sends Global Privacy Control loads nothing (no GA4, no GTM and so
+ * no ad tags inside GTM), as the Privacy Policy promises. IDs are re-validated so nothing typed in the CMS can run as code.
  */
-export function Analytics({ ga4, gtm }: { ga4?: string | null; gtm?: string | null }) {
+export function loaderScript(ga4?: string | null, gtm?: string | null) {
   const g = ga4 && GA4.test(ga4) ? ga4 : null;
   const t = gtm && GTM.test(gtm) ? gtm : null;
+  if (!g && !t) return null;
+  const add = (src: string) => `var s=d.createElement('script');s.async=true;s.src='${src}';d.head.appendChild(s);`;
   return (
-    <>
-      {g && (
-        <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${g}`} strategy="afterInteractive" />
-          <Script id="ga4" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${g}');`}</Script>
-        </>
-      )}
-      {t && (
-        <Script id="gtm" strategy="afterInteractive">{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${t}');`}</Script>
-      )}
-    </>
+    `(function(w,d){if(w.navigator.globalPrivacyControl===true)return;w.dataLayer=w.dataLayer||[];` +
+    (g ? `${add(`https://www.googletagmanager.com/gtag/js?id=${g}`)}w.gtag=function(){w.dataLayer.push(arguments)};w.gtag('js',new Date());w.gtag('config','${g}');` : "") +
+    (t ? `w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});${add(`https://www.googletagmanager.com/gtm.js?id=${t}`)}` : "") +
+    `})(window,document);`
   );
+}
+
+/** Rendered only in production and only when an owner has switched analytics on. */
+export function Analytics({ ga4, gtm }: { ga4?: string | null; gtm?: string | null }) {
+  const code = loaderScript(ga4, gtm);
+  return code ? (
+    <Script id="analytics" strategy="afterInteractive">
+      {code}
+    </Script>
+  ) : null;
 }
